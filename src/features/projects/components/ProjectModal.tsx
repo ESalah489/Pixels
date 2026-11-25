@@ -1,0 +1,151 @@
+"use client";
+
+import type { JSX } from "react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui/Button";
+import { useUiStore } from "@/store/useUiStore";
+import type { ProjectItem, ProjectScopeOption } from "@/types";
+
+export interface ProjectModalProps {
+  readonly project: ProjectItem | null;
+  readonly onClose: () => void;
+}
+
+function mapCategoryToScope(
+  category: ProjectItem["category"]
+): ProjectScopeOption {
+  switch (category) {
+    case "COMMERCIAL":
+      return "COMMERCIAL_INFRASTRUCTURE";
+    case "INDUSTRIAL":
+      return "INDUSTRIAL_TELEMETRY";
+    case "DIGITAL":
+      return "STRUCTURAL_WEB_PLATFORM";
+  }
+}
+
+export default function ProjectModal({
+  project,
+  onClose,
+}: ProjectModalProps): JSX.Element {
+  const openContact = useUiStore((s) => s.openContact);
+
+  return (
+    <Modal
+      isOpen={Boolean(project)}
+      onClose={onClose}
+      title={project?.title ?? "PROJECT DOSSIER"}
+      badge={project ? `${project.code} // ${project.category}` : undefined}
+    >
+      {project ? (
+        <div className="space-y-5 sm:space-y-6">
+          <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#1C1C1C] bg-[#1C1C1C]">
+            <Image
+              src={project.imageSrc}
+              alt={project.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 860px"
+              placeholder="blur"
+              blurDataURL={project.blurDataURL}
+              className="object-cover grayscale contrast-125"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 border-y border-[#1C1C1C] py-4 font-mono text-xs sm:grid-cols-3 sm:gap-4">
+            <div>
+              <span className="block text-[10px] tracking-[0.16em] text-[#1C1C1C]/60 uppercase">
+                CLIENT AUTHORITY
+              </span>
+              <span className="font-bold text-[#1C1C1C] uppercase">
+                {project.client}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] tracking-[0.16em] text-[#1C1C1C]/60 uppercase">
+                DEPLOYMENT SECTOR
+              </span>
+              <span className="font-bold text-[#1C1C1C] uppercase">
+                {project.location}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] tracking-[0.16em] text-[#1C1C1C]/60 uppercase">
+                COMPLETION YEAR
+              </span>
+              <span className="font-bold text-[#1C1C1C] uppercase">
+                {project.year}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+            {project.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="on-terracotta bg-[#E65132] p-3.5 text-[#FFFFFF] sm:p-4"
+              >
+                <span className="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
+                  {metric.label}
+                </span>
+                <span className="mt-1 block font-display text-xl font-bold text-[#FFFFFF] sm:text-2xl md:text-3xl">
+                  {metric.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
+                ARCHITECTURAL &amp; SYSTEMS BRIEF
+              </h3>
+              <p className="mt-2 font-mono text-xs leading-relaxed text-[#1C1C1C]/85">
+                {project.architecturalBrief}
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
+                DELIVERED INFRASTRUCTURE
+              </h3>
+              <ul className="mt-2 space-y-2 font-mono text-xs text-[#1C1C1C]">
+                {project.deliverables.map((item, idx) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 border border-[#C8C8C8] bg-[#FFFFFF] px-3 py-2"
+                  >
+                    <span className="bg-[#1C1C1C] px-1.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
+                      0{idx + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 border-t border-[#1C1C1C] pt-5 sm:flex-row sm:items-center">
+            <p className="font-mono text-xs text-[#1C1C1C]/75">
+              Need comparable precision for an upcoming deployment?
+            </p>
+            <Button
+              variant="terracotta"
+              chamfer
+              className="w-full sm:w-auto"
+              onClick={() => {
+                const scope = mapCategoryToScope(project.category);
+                onClose();
+                openContact(scope);
+              }}
+            >
+              <span className="text-[#FFFFFF]">COMMISSION SIMILAR SYSTEM</span>
+              <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      ) : null}
+    </Modal>
+  );
+}

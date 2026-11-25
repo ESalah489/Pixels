@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f4f4f2;
+  --charcoal: #1c1c1c;
+  --concrete: #c8c8c8;
+  --terracotta: #e65132;
+  --pure-white: #ffffff;
+
+  --chamfer-sm: 10px;
+  --chamfer-md: 20px;
+  --chamfer-lg: 36px;
+  --chamfer-xl: 56px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: #f4f4f2;
+  --color-charcoal: #1c1c1c;
+  --color-concrete: #c8c8c8;
+  --color-terracotta: #e65132;
+  --font-sans: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img,
+svg,
+picture,
+video,
+canvas {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html {
+  background-color: #f4f4f2;
+  color: #1c1c1c;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f2;
+  color: #1c1c1c;
+  font-family: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #e65132;
+  color: #ffffff;
+}
+
+/* Accessible high-contrast keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #e65132;
+  outline-offset: 2px;
+}
+
+.on-terracotta :focus-visible,
+.focus-white:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* 45-degree Chamfered Corner Utilities */
+.chamfer-tl {
+  clip-path: polygon(
+    var(--chamfer-size, 24px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--chamfer-size, 24px)
+  );
+}
+
+.chamfer-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-size, 24px)) 0,
+    100% var(--chamfer-size, 24px),
+    100% 100%,
+    0 100%
+  );
+}
+
+.chamfer-br {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-size, 24px)),
+    calc(100% - var(--chamfer-size, 24px)) 100%,
+    0 100%
+  );
+}
+
+.chamfer-bl {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--chamfer-size, 24px) 100%,
+    0 calc(100% - var(--chamfer-size, 24px))
+  );
+}
+
+.chamfer-tl-br {
+  clip-path: polygon(
+    var(--chamfer-size, 24px) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-size, 24px)),
+    calc(100% - var(--chamfer-size, 24px)) 100%,
+    0 100%,
+    0 var(--chamfer-size, 24px)
+  );
+}
+
+.chamfer-tr-bl {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-size, 24px)) 0,
+    100% var(--chamfer-size, 24px),
+    100% 100%,
+    var(--chamfer-size, 24px) 100%,
+    0 calc(100% - var(--chamfer-size, 24px))
+  );
+}
+
+.chamfer-all {
+  clip-path: polygon(
+    var(--chamfer-size, 20px) 0,
+    calc(100% - var(--chamfer-size, 20px)) 0,
+    100% var(--chamfer-size, 20px),
+    100% calc(100% - var(--chamfer-size, 20px)),
+    calc(100% - var(--chamfer-size, 20px)) 100%,
+    var(--chamfer-size, 20px) 100%,
+    0 calc(100% - var(--chamfer-size, 20px)),
+    0 var(--chamfer-size, 20px)
+  );
+}
+
+/* Technical Blueprint Overlays */
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(28, 28, 28, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 28, 28, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-white {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

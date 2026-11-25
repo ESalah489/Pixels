@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="18,0 102,0 120,18 120,102 102,120 18,120 0,102 0,18" fill="#E65132"/>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M32 20H74L92 38V58L74 76H50V100H32V20ZM50 36V60H67L74 53V43L67 36H50Z"
+    fill="#FFFFFF"
+  />
+</svg>
