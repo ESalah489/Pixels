@@ -16,7 +16,6 @@ export function CtaBannerSection(): JSX.Element {
       aria-labelledby="cta-heading"
       className="relative overflow-hidden bg-[#161616] text-[#FFFFFF]"
     >
-      {/* Monochrome Upward Perspective Skyscraper Background */}
       <div className="absolute inset-0">
         <Image
           src="/images/cta-architecture.jpg"
@@ -30,7 +29,7 @@ export function CtaBannerSection(): JSX.Element {
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1C1C]/45 via-[#1C1C1C]/35 to-[#141414]/80" />
       </div>
 
-      {/* Subtle 1px Architectural Crosslines */}
+      {/* Architectural Crosslines */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute top-0 bottom-0 left-1/2 hidden w-px bg-[#FFFFFF]/12 lg:block" />
         <div className="absolute top-[52%] right-0 left-0 h-px bg-[#FFFFFF]/12" />
@@ -38,7 +37,7 @@ export function CtaBannerSection(): JSX.Element {
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto flex min-h-[460px] max-w-[1920px] flex-col justify-between px-5 pt-10 pb-16 sm:min-h-[560px] sm:px-10 sm:pt-14 sm:pb-22 lg:min-h-[620px] lg:px-12 lg:pb-24">
-        {/* Top-Left Commitment Statement */}
+        {/* Top-Left */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -52,7 +51,7 @@ export function CtaBannerSection(): JSX.Element {
           </p>
         </motion.div>
 
-        {/* Right-Half Bold Headline & Rectangular #E65132 CTA Button */}
+        {/* Right-Half */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}

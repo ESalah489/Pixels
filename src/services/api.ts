@@ -1,9 +1,3 @@
-import type {
-  ContactApiResponse,
-  ContactApiSuccessResponse,
-  ContactFormValues,
-} from "@/types";
-
 export class ApiClientError extends Error {
   public readonly status: number;
   public readonly fieldErrors?: Readonly<Record<string, string[]>>;
@@ -20,10 +14,11 @@ export class ApiClientError extends Error {
   }
 }
 
-export async function submitContactInquiry(
-  payload: ContactFormValues
-): Promise<ContactApiSuccessResponse> {
-  const response = await fetch("/api/contact", {
+export async function postJson<TPayload, TResponse>(
+  endpoint: string,
+  payload: TPayload
+): Promise<{ readonly status: number; readonly ok: boolean; readonly data: TResponse }> {
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,15 +27,11 @@ export async function submitContactInquiry(
     body: JSON.stringify(payload),
   });
 
-  const data = (await response.json()) as ContactApiResponse;
+  const data = (await response.json()) as TResponse;
 
-  if (!response.ok || !data.ok) {
-    const errorMessage = data.ok
-      ? "Transmission rejected by server."
-      : data.error;
-    const fieldErrors = data.ok ? undefined : data.fieldErrors;
-    throw new ApiClientError(errorMessage, response.status, fieldErrors);
-  }
-
-  return data;
+  return {
+    status: response.status,
+    ok: response.ok,
+    data,
+  };
 }

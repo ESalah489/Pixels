@@ -9,7 +9,7 @@ import { PRINCIPLES_LIST } from "@/features/home/data/studioData";
 
 export function PrinciplesAccordionSection(): JSX.Element {
   const [activePrincipleId, setActivePrincipleId] = useState<string>(
-    PRINCIPLES_LIST[0].id
+    PRINCIPLES_LIST[0].id,
   );
   const prefersReducedMotion = useReducedMotion();
 
@@ -74,9 +74,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activePrinciple.id}
-                  initial={
-                    prefersReducedMotion ? false : { opacity: 0, y: 10 }
-                  }
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={
                     prefersReducedMotion ? undefined : { opacity: 0, y: -8 }

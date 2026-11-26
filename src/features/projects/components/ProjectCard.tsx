@@ -34,7 +34,6 @@ export function ProjectCard({
         chamferSize="24px"
         className="group flex h-full flex-col border border-[#1C1C1C] bg-[#FFFFFF] transition-all duration-200 hover:border-[#E65132] hover:shadow-lg"
       >
-        {/* Explicit 4/3 aspect ratio prevents Cumulative Layout Shift (CLS = 0.00) */}
         <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#1C1C1C] bg-[#1C1C1C]">
           <Image
             src={project.imageSrc}

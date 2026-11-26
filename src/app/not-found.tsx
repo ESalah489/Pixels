@@ -1,30 +1,20 @@
 import type { JSX } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PixelsMonogram } from "@/assets/PixelsMonogram";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SITE_CONFIG } from "@/utils/seo";
 
 export default function NotFound(): JSX.Element {
   return (
-    <main className="relative flex min-h-screen flex-col justify-between bg-[#F4F4F2] text-[#1C1C1C]">
+    <main
+      id="main-content"
+      className="relative flex flex-1 flex-col justify-between bg-[#F4F4F2] text-[#1C1C1C]"
+    >
       <BlueprintGrid tone="light" />
 
-      {/* Top Structural Header Strip */}
-      <div className="relative z-10 border-b border-[#1C1C1C] bg-[#F4F4F2]">
-        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-4 sm:px-8 lg:px-12">
-          <Link href="/" aria-label="PIXELS Studio Home">
-            <PixelsMonogram variant="terracotta" className="h-11 w-11" />
-          </Link>
-          <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#1C1C1C] uppercase">
-            HTTP STATUS // 404 NOT_FOUND
-          </span>
-        </div>
-      </div>
-
-      {/* Central Brutalist 404 Diagnostic Panel */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 items-center px-4 py-16 sm:px-8">
+      {/* Central Brutalist 404 Diagnostic Panel (Header & SplitFooter provided by RootLayout) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 items-center px-4 pt-28 pb-16 sm:px-8 sm:pt-36 lg:pt-48">
         <ChamferedBox
           chamfer="tr-bl"
           chamferSize="36px"
@@ -74,22 +64,25 @@ export default function NotFound(): JSX.Element {
               className="on-terracotta chamfer-tr-bl focus-white inline-flex h-13 items-center gap-3 bg-[#E65132] px-7 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#d14325]"
             >
               <span className="text-[#FFFFFF]">RETURN TO BASE -&gt;</span>
-              <ArrowRight
-                className="h-4 w-4 text-[#FFFFFF]"
-                aria-hidden="true"
-              />
+              <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
             </Link>
           </div>
         </ChamferedBox>
       </div>
 
-      {/* Bottom Technical Bar */}
-      <div className="relative z-10 border-t border-[#1C1C1C] bg-[#1C1C1C] px-4 py-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2">
-          <span>PIXELS DIGITAL STUDIO</span>
-          <span>
-            {SITE_CONFIG.email} | {SITE_CONFIG.phones[0]}
-          </span>
+      {/* Stepped Transition Seam into Shared SplitFooter */}
+      <div className="relative z-20 bg-[#1C1C1C]">
+        <div className="flex h-5 w-full items-end sm:h-7">
+          <div className="h-full w-[42%] bg-[#E65132] sm:w-[38.2%]" />
+          <div
+            className="h-5 w-5 shrink-0 bg-[#E65132] sm:h-7 sm:w-7"
+            style={{ clipPath: "polygon(0 0, 100% 100%, 0 100%)" }}
+            aria-hidden="true"
+          />
+          <div
+            className="h-[4px] flex-1 bg-[#FFFFFF] sm:h-[5px]"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </main>

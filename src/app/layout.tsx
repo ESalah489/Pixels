@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import type { JSX, ReactNode } from "react";
+import { Header } from "@/components/layout/Header";
+import { PixelPreloader } from "@/components/layout/PixelPreloader";
+import { SplitFooter } from "@/components/layout/SplitFooter";
 import { AppProviders } from "@/providers/AppProviders";
 import { buildRootMetadata, buildStructuredDataJson } from "@/utils/seo";
 import "./globals.css";
@@ -40,17 +43,36 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${chakraPetch.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${chakraPetch.variable} ${jetbrainsMono.variable} antialiased`}
     >
+      <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;}::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important;}",
+          }}
+        />
+      </head>
       <body
         suppressHydrationWarning
-        className="flex min-h-full select-none flex-col bg-[#F4F4F2] text-[#1C1C1C]"
+        className="relative flex min-h-screen select-none flex-col bg-[#F4F4F2] text-[#1C1C1C]"
       >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString }}
         />
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          <PixelPreloader />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#E65132] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#FFFFFF]"
+          >
+            SKIP TO MAIN CONTENT
+          </a>
+          <Header />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <SplitFooter />
+        </AppProviders>
       </body>
     </html>
   );

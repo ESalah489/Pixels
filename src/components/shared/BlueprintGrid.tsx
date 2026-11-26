@@ -8,7 +8,9 @@ export interface BlueprintGridProps {
   readonly className?: string;
 }
 
-const TONE_CLASS: Readonly<Record<NonNullable<BlueprintGridProps["tone"]>, string>> = {
+const TONE_CLASS: Readonly<
+  Record<NonNullable<BlueprintGridProps["tone"]>, string>
+> = {
   light: "blueprint-grid-light text-[#1C1C1C]/35",
   dark: "blueprint-grid-dark text-[#FFFFFF]/35",
   white: "blueprint-grid-white text-[#FFFFFF]",
@@ -24,7 +26,7 @@ export function BlueprintGrid({
       className={cn(
         "pointer-events-none absolute inset-0 select-none",
         TONE_CLASS[tone],
-        className
+        className,
       )}
       aria-hidden="true"
     >

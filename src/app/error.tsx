@@ -44,7 +44,10 @@ export default function ErrorBoundaryPage({
   const message = extractMessage(error);
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[#F4F4F2] p-4 text-[#1C1C1C] sm:p-8">
+    <main
+      id="main-content"
+      className="relative flex flex-1 items-center justify-center bg-[#F4F4F2] px-4 pt-28 pb-16 text-[#1C1C1C] sm:px-8 sm:pt-36 lg:pt-48"
+    >
       <BlueprintGrid tone="light" />
 
       <ChamferedBox

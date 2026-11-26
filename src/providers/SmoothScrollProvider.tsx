@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, type JSX, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 import {
   acquireOverlayLenisLock,
   clearStudioLenisInstance,
   createStudioLenis,
+  smoothScrollToHash,
 } from "@/lib/lenis";
 import { ensureGsapRegistered, ScrollTrigger } from "@/lib/gsap-registry";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useSectionHashSync } from "@/hooks/useSectionHashSync";
 import { useUiStore } from "@/store/useUiStore";
 
 export interface SmoothScrollProviderProps {
@@ -18,6 +21,7 @@ export interface SmoothScrollProviderProps {
 export function SmoothScrollProvider({
   children,
 }: SmoothScrollProviderProps): JSX.Element {
+  const pathname = usePathname();
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isMenuOpen = useUiStore((s) => s.isMenuOpen);
   const isContactOpen = useUiStore((s) => s.isContactOpen);
@@ -26,6 +30,8 @@ export function SmoothScrollProvider({
 
   const isAnyStoreOverlayOpen =
     isMenuOpen || isContactOpen || Boolean(selectedProjectId);
+
+  useSectionHashSync(pathname);
 
   useEffect(() => {
     const gsapInstance = ensureGsapRegistered();
@@ -45,6 +51,14 @@ export function SmoothScrollProvider({
     gsapInstance.ticker.add(updateTicker);
     gsapInstance.ticker.lagSmoothing(0);
 
+    // Smoothly scroll to initial URL hash if navigated from a subpage (e.g. /privacy-policy -> /#services)
+    if (window.location.hash) {
+      const targetHash = window.location.hash;
+      window.setTimeout(() => {
+        smoothScrollToHash(targetHash);
+      }, 80);
+    }
+
     return () => {
       gsapInstance.ticker.remove(updateTicker);
       lenis.destroy();
@@ -52,6 +66,17 @@ export function SmoothScrollProvider({
       lenisRef.current = null;
     };
   }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (pathname === "/" && window.location.hash) {
+      const targetHash = window.location.hash;
+      const timer = window.setTimeout(() => {
+        smoothScrollToHash(targetHash);
+      }, 90);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [pathname]);
 
   useEffect(() => {
     if (!isAnyStoreOverlayOpen) {

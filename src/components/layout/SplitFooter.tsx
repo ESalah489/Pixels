@@ -1,8 +1,11 @@
 "use client";
 
-import type { JSX } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, type JSX } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Minus, Plus } from "lucide-react";
 import { PixelsMonogram } from "@/assets/PixelsMonogram";
+import { useSmoothSectionNav } from "@/hooks/useSmoothSectionNav";
 import { SITE_CONFIG } from "@/utils/seo";
 import { formatPhoneHref } from "@/utils/formatters";
 import { useUiStore } from "@/store/useUiStore";
@@ -26,6 +29,8 @@ const FOOTER_DIRECTORY: readonly FooterDirectoryItem[] = [
 export function SplitFooter(): JSX.Element {
   const openContact = useUiStore((s) => s.openContact);
   const prefersReducedMotion = useReducedMotion();
+  const { navigateToSection } = useSmoothSectionNav();
+  const [isMobileLinksOpen, setIsMobileLinksOpen] = useState<boolean>(false);
 
   return (
     <footer className="on-terracotta relative bg-[#E65132] text-[#FFFFFF]">
@@ -83,7 +88,7 @@ export function SplitFooter(): JSX.Element {
           </div>
 
           {/* Oversized Pure #FFFFFF Geometric P Monogram Anchored at Bottom-Left */}
-          <div className="mt-12 pt-4 sm:mt-16 lg:mt-24">
+          <div className="mt-10 pt-4 sm:mt-16 lg:mt-24">
             <PixelsMonogram
               variant="white"
               className="h-28 w-24 sm:h-40 sm:w-34 lg:h-48 lg:w-40"
@@ -92,10 +97,91 @@ export function SplitFooter(): JSX.Element {
           </div>
         </div>
 
-        {/* Right Column: Full-Width Stacked Links Separated by rgba(255,255,255,0.35), White Social Squares, Bottom Legal Strip */}
-        <div className="mt-10 flex flex-col justify-between lg:col-span-7 lg:mt-0">
+        {/* Right Column: Mobile QUICK LINKS Accordion + Desktop Full Stacked Links */}
+        <div className="mt-8 flex flex-col justify-between lg:col-span-7 lg:mt-0">
           <div>
-            <nav aria-label="Footer directory" className="w-full">
+            {/* MOBILE ONLY (< md): Collapsible QUICK LINKS Accordion */}
+            <div className="border-y border-[rgba(255,255,255,0.35)] md:hidden">
+              <button
+                id="mobile-quick-links-trigger"
+                type="button"
+                aria-expanded={isMobileLinksOpen}
+                aria-controls="mobile-quick-links-panel"
+                onClick={() => setIsMobileLinksOpen((prev) => !prev)}
+                className="focus-white flex w-full cursor-pointer items-center justify-between py-4 text-left font-display text-sm font-bold tracking-[0.12em] text-[#FFFFFF] uppercase"
+              >
+                <span className="text-[#FFFFFF]">QUICK LINKS</span>
+                <span
+                  className="inline-flex h-6 w-6 items-center justify-center text-[#FFFFFF]"
+                  aria-hidden="true"
+                >
+                  {isMobileLinksOpen ? (
+                    <Minus className="h-4 w-4 text-[#FFFFFF]" />
+                  ) : (
+                    <Plus className="h-4 w-4 text-[#FFFFFF]" />
+                  )}
+                </span>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isMobileLinksOpen ? (
+                  <motion.nav
+                    id="mobile-quick-links-panel"
+                    role="region"
+                    aria-labelledby="mobile-quick-links-trigger"
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-[rgba(255,255,255,0.35)]"
+                  >
+                    <ul className="divide-y divide-[rgba(255,255,255,0.28)]">
+                      {FOOTER_DIRECTORY.map((item) => (
+                        <li key={item.label}>
+                          {item.action === "contact" ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsMobileLinksOpen(false);
+                                openContact();
+                              }}
+                              className="focus-white flex w-full cursor-pointer items-center py-3.5 pl-2 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
+                            >
+                              <span className="text-[#FFFFFF]">{item.label}</span>
+                            </button>
+                          ) : (
+                            <a
+                              href={item.href ? `/${item.href}` : "/"}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                setIsMobileLinksOpen(false);
+                                if (item.href) {
+                                  navigateToSection(item.href);
+                                }
+                              }}
+                              className="focus-white flex w-full items-center py-3.5 pl-2 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
+                            >
+                              <span className="text-[#FFFFFF]">{item.label}</span>
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.nav>
+                ) : null}
+              </AnimatePresence>
+            </div>
+
+            {/* TABLET & DESKTOP (md+): Full-Width Stacked Smooth-Scroll Links */}
+            <nav aria-label="Footer directory" className="hidden w-full md:block">
               <ul className="divide-y divide-[rgba(255,255,255,0.35)] border-y border-[rgba(255,255,255,0.35)]">
                 {FOOTER_DIRECTORY.map((item) => (
                   <li key={item.label}>
@@ -103,14 +189,20 @@ export function SplitFooter(): JSX.Element {
                       <button
                         type="button"
                         onClick={() => openContact()}
-                        className="focus-white flex w-full cursor-pointer items-center py-3.5 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
+                        className="focus-white flex w-full cursor-pointer items-center py-4 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
                       >
                         <span className="text-[#FFFFFF]">{item.label}</span>
                       </button>
                     ) : (
                       <a
-                        href={item.href}
-                        className="focus-white flex w-full items-center py-3.5 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
+                        href={item.href ? `/${item.href}` : "/"}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          if (item.href) {
+                            navigateToSection(item.href);
+                          }
+                        }}
+                        className="focus-white flex w-full items-center py-4 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
                       >
                         <span className="text-[#FFFFFF]">{item.label}</span>
                       </a>
@@ -148,18 +240,18 @@ export function SplitFooter(): JSX.Element {
             <span>© 2026 PIXELS. ALL RIGHTS RESERVED.</span>
 
             <div className="flex items-center gap-6">
-              <a
-                href="#top"
+              <Link
+                href="/privacy-policy"
                 className="focus-white text-[#FFFFFF] hover:underline"
               >
                 PRIVACY POLICY
-              </a>
-              <a
-                href="#top"
+              </Link>
+              <Link
+                href="/terms"
                 className="focus-white text-[#FFFFFF] hover:underline"
               >
-                TERMS
-              </a>
+                TERMS &amp; CONDITIONS
+              </Link>
             </div>
           </div>
         </div>

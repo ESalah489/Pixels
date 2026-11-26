@@ -4,6 +4,7 @@ import { useEffect, useRef, type JSX } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PixelsMonogram } from "@/assets/PixelsMonogram";
 import { acquireOverlayLenisLock } from "@/lib/lenis";
+import { useSmoothSectionNav } from "@/hooks/useSmoothSectionNav";
 import { useUiStore } from "@/store/useUiStore";
 import { SITE_CONFIG } from "@/utils/seo";
 import { formatPhoneHref } from "@/utils/formatters";
@@ -32,6 +33,7 @@ export default function MenuDrawer(): JSX.Element {
   const closeMenu = useUiStore((s) => s.closeMenu);
   const openContact = useUiStore((s) => s.openContact);
   const prefersReducedMotion = useReducedMotion();
+  const { navigateToSection } = useSmoothSectionNav();
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -59,7 +61,7 @@ export default function MenuDrawer(): JSX.Element {
 
       if (event.key === "Tab" && overlayRef.current) {
         const focusable = Array.from(
-          overlayRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+          overlayRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
         );
         if (focusable.length === 0) return;
 
@@ -103,7 +105,10 @@ export default function MenuDrawer(): JSX.Element {
           {/* Top Navigation Header Strip */}
           <div className="mx-auto flex w-full max-w-[1760px] items-center justify-between gap-3 border-b border-[#FFFFFF]/10 pb-5 sm:pb-6">
             <div className="flex items-center gap-2.5 sm:gap-3.5">
-              <PixelsMonogram variant="terracotta" className="h-7 w-6 sm:h-8 sm:w-7" />
+              <PixelsMonogram
+                variant="terracotta"
+                className="h-7 w-6 sm:h-8 sm:w-7"
+              />
               <span className="font-display text-base font-bold tracking-[0.2em] text-[#FFFFFF] uppercase sm:text-xl sm:tracking-[0.22em]">
                 PIXELS
               </span>
@@ -153,8 +158,13 @@ export default function MenuDrawer(): JSX.Element {
                     </button>
                   ) : (
                     <a
-                      href={item.href}
-                      onClick={closeMenu}
+                      href={item.href ? `/${item.href}` : "/"}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        if (item.href) {
+                          navigateToSection(item.href, closeMenu);
+                        }
+                      }}
                       className="focus-white group flex w-full items-baseline gap-2.5 py-5 font-display text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-all duration-200 hover:translate-x-2 hover:text-[#E65132] sm:gap-3 sm:py-7 sm:text-4xl lg:py-8 lg:text-[46px]"
                     >
                       <span>{item.number}</span>

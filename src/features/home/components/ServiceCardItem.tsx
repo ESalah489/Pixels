@@ -39,12 +39,13 @@ export function ServiceCardItem({
         chamfer="tr-bl"
         chamferSize="24px"
         className={cn(
-          "relative flex flex-1 flex-col justify-between p-5 transition-shadow duration-200 group-hover:shadow-lg sm:p-7 xl:p-8",
+          "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-lg sm:p-7 xl:p-8",
           isFeatured
-            ? "on-terracotta bg-[#E65132] text-[#FFFFFF]"
-            : "bg-[#1C1C1C] text-[#FFFFFF]"
+            ? "on-terracotta bg-[#E65132] text-[#FFFFFF] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
+            : "bg-[#1C1C1C] text-[#FFFFFF] hover:bg-[#E65132] hover:text-[#FFFFFF]",
         )}
       >
+        {/* + icon in the card */}
         <BlueprintGrid
           tone={isFeatured ? "white" : "dark"}
           showCorners
@@ -56,7 +57,7 @@ export function ServiceCardItem({
           <span>ACTIVE</span>
         </div>
 
-        {/* Custom Architectural Wireframe Inline SVG */}
+        {/* SVGs or Images */}
         <div className="relative z-10 my-5 flex items-center justify-center py-2 transition-transform duration-300 group-hover:scale-[1.04] sm:my-6">
           <ServiceWireframe
             kind={service.wireframe}
@@ -72,7 +73,7 @@ export function ServiceCardItem({
           <p
             className={cn(
               "font-mono text-xs leading-relaxed",
-              isFeatured ? "text-[#FFFFFF]" : "text-[#C8C8C8]"
+              isFeatured ? "text-[#FFFFFF]" : "text-[#C8C8C8]",
             )}
           >
             {service.description}
@@ -86,7 +87,7 @@ export function ServiceCardItem({
                   "px-2 py-1 font-mono text-[10px] font-semibold tracking-[0.11em] uppercase",
                   isFeatured
                     ? "border border-[#FFFFFF] text-[#FFFFFF]"
-                    : "border border-[#FFFFFF]/25 text-[#C8C8C8]"
+                    : "border border-[#FFFFFF]/25 text-[#C8C8C8]",
                 )}
               >
                 {spec}
@@ -103,8 +104,8 @@ export function ServiceCardItem({
         className={cn(
           "flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:px-4 sm:text-[11px]",
           isFeatured
-            ? "on-terracotta bg-[#E65132] text-[#FFFFFF]"
-            : "border border-[#1C1C1C] bg-[#C8C8C8]/55 text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
+            ? "bg-[#E65132] text-[#FFFFFF] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
+            : "border border-[#1C1C1C] bg-[#C8C8C8]/55 text-[#1C1C1C] group-hover:bg-[#E65132] group-hover:text-[#FFFFFF]",
         )}
       >
         <span className="truncate">{service.tag}</span>

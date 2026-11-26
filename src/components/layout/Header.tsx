@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, type JSX } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PixelsMonogram } from "@/assets/PixelsMonogram";
+import { smoothScrollToHash } from "@/lib/lenis";
 import { useUiStore } from "@/store/useUiStore";
 import { cn } from "@/utils/cn";
 
@@ -12,6 +14,7 @@ const TOP_HERO_THRESHOLD = 72;
 const SCROLL_DIRECTION_DELTA = 6;
 
 export function Header(): JSX.Element {
+  const pathname = usePathname();
   const openMenu = useUiStore((s) => s.openMenu);
   const openContact = useUiStore((s) => s.openContact);
   const prefersReducedMotion = useReducedMotion();
@@ -36,11 +39,9 @@ export function Header(): JSX.Element {
         setIsVisible(true);
         lastScrollYRef.current = currentY;
       } else if (diff > SCROLL_DIRECTION_DELTA) {
-        // Scrolling down -> hide navbar
         setIsVisible(false);
         lastScrollYRef.current = currentY;
       } else if (diff < -SCROLL_DIRECTION_DELTA) {
-        // Scrolling up -> reveal navbar
         setIsVisible(true);
         lastScrollYRef.current = currentY;
       }
@@ -81,35 +82,43 @@ export function Header(): JSX.Element {
     >
       <div
         className={cn(
-          "relative mx-auto flex max-w-[1920px] items-center justify-between px-4 transition-all duration-250 sm:px-8 lg:px-10 xl:px-12",
+          "relative mx-auto flex max-w-[1920px] items-center justify-between px-4 transition-all duration-250 sm:px-8 md:px-8 lg:px-10 xl:px-12",
           isScrolled
-            ? "h-16 sm:h-[72px]"
-            : "h-24 items-start pt-4 sm:h-28 sm:pt-6 lg:h-48 lg:pt-8"
+            ? "h-16 sm:h-[70px]"
+            : "h-20 items-start pt-4 sm:h-24 sm:pt-5 md:h-36 md:pt-6 lg:h-48 lg:pt-8"
         )}
       >
         {/* Top-left: Bold orange (#E65132) geometric chamfered P monogram SVG */}
         <Link
           href="/"
           aria-label="PIXELS Studio Home"
-          className="pointer-events-auto inline-flex shrink-0 items-center justify-center transition-transform duration-200 hover:scale-[1.03]"
+          onClick={(event) => {
+            if (pathname === "/") {
+              event.preventDefault();
+              smoothScrollToHash("#top");
+            }
+          }}
+          className="pointer-events-auto inline-flex shrink-0 items-center justify-center"
         >
           <PixelsMonogram
             variant="terracotta"
             className={cn(
               "transition-all duration-250",
               isScrolled
-                ? "h-9 w-8 sm:h-11 sm:w-9"
-                : "h-12 w-10 sm:h-16 sm:w-14 lg:h-28 lg:w-24 xl:h-36 xl:w-[122px]"
+                ? "h-9 w-8 sm:h-10 sm:w-9"
+                : "h-11 w-9 sm:h-14 sm:w-12 md:h-20 md:w-[70px] lg:h-28 lg:w-24 xl:h-36 xl:w-[122px]"
             )}
           />
         </Link>
 
-        {/* Responsive Actions: Compact on mobile, anchored to 62.5% vertical grid line on lg+ */}
+        {/* Actions: Compact on mobile, anchored to 60% (md) / 62.5% (lg+) vertical grid line */}
         <nav
           aria-label="Primary actions"
           className={cn(
-            "pointer-events-auto flex items-center gap-2 sm:gap-3 lg:absolute lg:right-10 lg:left-[62.5%] lg:justify-between lg:pl-4 xl:right-12",
-            isScrolled ? "lg:top-1/2 lg:-translate-y-1/2" : "lg:top-8"
+            "pointer-events-auto flex items-center gap-2 sm:gap-2.5 md:absolute md:right-8 md:left-[60%] md:justify-between md:pl-3 lg:right-10 lg:left-[62.5%] lg:pl-4 xl:right-12",
+            isScrolled
+              ? "md:top-1/2 md:-translate-y-1/2"
+              : "md:top-6 lg:top-8"
           )}
         >
           {/* Rectangular #E65132 button MENU = (strictly #FFFFFF text & double lines) */}
@@ -118,12 +127,12 @@ export function Header(): JSX.Element {
             onClick={openMenu}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open studio navigation menu"
-            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 bg-[#E65132] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#d14325] sm:h-10 sm:min-w-[128px] sm:px-5 sm:text-xs sm:tracking-[0.16em] xl:min-w-[144px]"
+            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 bg-[#E65132] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#d14325] sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
           >
             <span className="text-[#FFFFFF]">MENU</span>
             <span className="flex flex-col gap-[5px]" aria-hidden="true">
-              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-[2px] sm:w-[22px]" />
-              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:-translate-x-[2px] sm:w-[22px]" />
+              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-[2px] lg:w-[20px]" />
+              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:-translate-x-[2px] lg:w-[20px]" />
             </span>
           </motion.button>
 
@@ -134,7 +143,7 @@ export function Header(): JSX.Element {
             whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open project inquiry drawer"
             className={cn(
-              "group inline-flex h-9 cursor-pointer items-center justify-between gap-2 bg-[#F4F4F2] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C1C] uppercase shadow-xs transition-colors duration-200 hover:bg-[#1C1C1C] hover:text-[#FFFFFF] sm:h-10 sm:min-w-[134px] sm:px-5 sm:text-xs sm:tracking-[0.16em] xl:min-w-[156px]",
+              "group inline-flex h-9 cursor-pointer items-center justify-between gap-2 bg-[#F4F4F2] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C1C] uppercase shadow-xs transition-colors duration-200 hover:bg-[#1C1C1C] hover:text-[#FFFFFF] sm:h-10 sm:min-w-[122px] sm:px-4 lg:min-w-[134px] lg:px-5 lg:text-xs xl:min-w-[156px]",
               isScrolled && "border border-[#1C1C1C]/25"
             )}
           >

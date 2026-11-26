@@ -8,6 +8,11 @@ export interface CreateLenisOptions {
 
 let activeLenisInstance: Lenis | null = null;
 let activeOverlayLocks = 0;
+let programmaticScrollUntil = 0;
+
+export function isProgrammaticScrollActive(): boolean {
+  return Date.now() < programmaticScrollUntil;
+}
 
 export function createStudioLenis({
   prefersReducedMotion,
@@ -57,10 +62,6 @@ function applyScrollLockDomState(locked: boolean): void {
   }
 }
 
-/**
- * Acquires a global overlay lock that immediately stops Lenis smooth scrolling
- * and prevents background document scrolling until the returned release callback runs.
- */
 export function acquireOverlayLenisLock(): () => void {
   activeOverlayLocks += 1;
   applyScrollLockDomState(true);
@@ -74,4 +75,70 @@ export function acquireOverlayLenisLock(): () => void {
       applyScrollLockDomState(false);
     }
   };
+}
+
+export function smoothScrollToHash(hashSelector: string, offset = 0): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  const cleanHash = hashSelector.startsWith("#")
+    ? hashSelector
+    : `#${hashSelector}`;
+
+  const performScroll = (): void => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    programmaticScrollUntil = Date.now() + (prefersReduced ? 100 : 1200);
+
+    if (cleanHash === "#top") {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search
+      );
+      if (activeLenisInstance && !prefersReduced) {
+        activeLenisInstance.start();
+        activeLenisInstance.scrollTo(0, {
+          duration: 1.15,
+          easing: (t: number): number => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      }
+      return;
+    }
+
+    const targetElement = document.querySelector<HTMLElement>(cleanHash);
+    if (!targetElement) return;
+
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${window.location.search}${cleanHash}`
+    );
+
+    if (activeLenisInstance && !prefersReduced) {
+      activeLenisInstance.start();
+      activeLenisInstance.scrollTo(targetElement, {
+        offset,
+        duration: 1.15,
+        easing: (t: number): number => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+    } else {
+      targetElement.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  };
+
+  // If an overlay just closed on this tick, wait two animation frames for lock cleanup
+  if (activeOverlayLocks > 0) {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(performScroll);
+    });
+  } else {
+    performScroll();
+  }
 }

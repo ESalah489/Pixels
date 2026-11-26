@@ -19,10 +19,11 @@ import type { ProjectItem } from "@/types";
 
 const LazyProjectModal = dynamic(
   () => import("@/features/projects/components/ProjectModal"),
-  { ssr: false }
+  { ssr: false },
 );
 
-const categoryParser = parseAsStringLiteral(PROJECT_CATEGORIES).withDefault("ALL");
+const categoryParser =
+  parseAsStringLiteral(PROJECT_CATEGORIES).withDefault("ALL");
 
 export function ProjectsExplorer(): JSX.Element {
   const prefersReducedMotion = useReducedMotion();
@@ -33,7 +34,7 @@ export function ProjectsExplorer(): JSX.Element {
     {
       history: "replace",
       scroll: false,
-    }
+    },
   );
 
   const [activeProjectParam, setActiveProjectParam] = useQueryState(
@@ -42,7 +43,7 @@ export function ProjectsExplorer(): JSX.Element {
     {
       history: "replace",
       scroll: false,
-    }
+    },
   );
 
   const setSelectedProjectId = useUiStore((s) => s.setSelectedProjectId);
@@ -63,7 +64,7 @@ export function ProjectsExplorer(): JSX.Element {
       return FEATURED_PROJECTS;
     }
     return FEATURED_PROJECTS.filter(
-      (project) => project.category === activeCategory
+      (project) => project.category === activeCategory,
     );
   }, [activeCategory]);
 
@@ -89,7 +90,8 @@ export function ProjectsExplorer(): JSX.Element {
             const count =
               category === "ALL"
                 ? FEATURED_PROJECTS.length
-                : FEATURED_PROJECTS.filter((p) => p.category === category).length;
+                : FEATURED_PROJECTS.filter((p) => p.category === category)
+                    .length;
 
             return (
               <motion.button
@@ -103,7 +105,7 @@ export function ProjectsExplorer(): JSX.Element {
                   "inline-flex h-10 cursor-pointer items-center justify-between gap-2 px-3 font-mono text-[11px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:h-11 sm:justify-center sm:gap-2.5 sm:px-4 sm:text-xs",
                   isSelected
                     ? "bg-[#E65132] text-[#FFFFFF] focus-white"
-                    : "border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
+                    : "border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]",
                 )}
               >
                 <span className={isSelected ? "text-[#FFFFFF]" : undefined}>
@@ -114,7 +116,7 @@ export function ProjectsExplorer(): JSX.Element {
                     "px-1.5 py-0.5 text-[10px]",
                     isSelected
                       ? "bg-[#FFFFFF]/20 text-[#FFFFFF]"
-                      : "bg-[#C8C8C8]/60 text-[#1C1C1C]"
+                      : "bg-[#C8C8C8]/60 text-[#1C1C1C]",
                   )}
                 >
                   0{count}
