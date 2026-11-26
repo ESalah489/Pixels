@@ -32,7 +32,7 @@ export function ProjectCard({
         as="article"
         chamfer="tr-bl"
         chamferSize="24px"
-        className="group flex h-full flex-col border border-[#1C1C1C] bg-[#FFFFFF] transition-all duration-200 hover:border-[#E65132] hover:shadow-lg"
+        className="group flex h-full flex-col border border-[#1C1C1C] bg-[#FFFFFF] transition-all duration-200 hover:border-terracotta hover:shadow-lg"
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#1C1C1C] bg-[#1C1C1C]">
           <Image
@@ -49,7 +49,7 @@ export function ProjectCard({
             <span className="bg-[#1C1C1C] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.code}
             </span>
-            <span className="bg-[#E65132] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
+            <span className="bg-terracotta px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.category}
             </span>
           </div>
@@ -62,7 +62,7 @@ export function ProjectCard({
               <span className="shrink-0">{project.year}</span>
             </div>
 
-            <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#1C1C1C] uppercase transition-colors duration-200 group-hover:text-[#E65132] sm:text-2xl">
+            <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#1C1C1C] uppercase transition-colors duration-200 group-hover:text-terracotta sm:text-2xl">
               {project.title}
             </h3>
 
@@ -89,7 +89,7 @@ export function ProjectCard({
               type="button"
               onClick={() => onInspect(project)}
               aria-label={`Inspect technical dossier for ${project.title}`}
-              className="focus-white inline-flex h-11 w-full cursor-pointer items-center justify-between bg-[#1C1C1C] px-4 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 group-hover:bg-[#E65132]"
+              className="focus-white inline-flex h-11 w-full cursor-pointer items-center justify-between bg-[#1C1C1C] px-4 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 group-hover:bg-terracotta"
             >
               <span className="text-[#FFFFFF]">INSPECT DOSSIER</span>
               <ArrowUpRight

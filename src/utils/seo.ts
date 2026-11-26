@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
   locale: "en_US",
-  themeColor: "#E65132",
+  themeColor: "#69984b",
   canvasColor: "#F4F4F2",
 } as const;
 

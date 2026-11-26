@@ -61,12 +61,12 @@ export function StatsPhilosophySection(): JSX.Element {
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:mb-10 sm:text-xs">
-          <span>01 // VERIFIED STUDIO TELEMETRY</span>
-          <span className="hidden sm:inline">AUDITED PRODUCTION BENCHMARKS</span>
+          <span>01 // DIGITAL CREATIVE STUDIO</span>
+          <span className="hidden sm:inline">DESIGNING · DEVELOPING · DELIVERING</span>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left 2x2 Grid of #E65132 Chamfered Cards with Pure #FFFFFF Numbers & Labels */}
+          {/* Left 2x2 Grid of #69984b Chamfered Cards with Pure #FFFFFF Numbers & Labels */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
             {STATS_METRICS.map((stat, idx) => (
               <motion.div
@@ -85,7 +85,7 @@ export function StatsPhilosophySection(): JSX.Element {
                   as="article"
                   chamfer="tr-bl"
                   chamferSize="22px"
-                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-[#E65132] p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-[210px] sm:p-7"
+                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-terracotta p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-[210px] sm:p-7"
                 >
                   <div className="flex items-center justify-between border-b border-[#FFFFFF]/35 pb-2.5 font-mono text-[11px] font-bold text-[#FFFFFF] sm:text-xs">
                     <span>METRIC // {stat.index}</span>
@@ -135,36 +135,38 @@ export function StatsPhilosophySection(): JSX.Element {
 
               <div className="relative z-10 space-y-5 sm:space-y-6">
                 <span className="inline-block bg-[#1C1C1C] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-[#FFFFFF] uppercase sm:text-[11px]">
-                  STUDIO DOCTRINE // 2010–2026
+                  STUDIO DOCTRINE // 2025–2026
+
                 </span>
 
                 <h2
                   id="stats-heading"
                   className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-5xl"
                 >
-                  CONSTRUCTION EXPERTISE BACKED BY EXPERIENCE.
+                  CREATIVE THINKING. ENGINEERED DIGITAL EXPERIENCES.
                 </h2>
 
                 <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/90 sm:text-sm">
-                  PIXELS bridges structural architectural thinking with
-                  enterprise software engineering. Just as brutalist
-                  architecture celebrates honest load-bearing geometry, our
-                  platforms expose crisp systemic clarity—zero bloated
-                  abstractions, deterministic URL state, and rock-solid
-                  resilience.
+                  PIXELS bridges creative thinking with software engineering.
+                  We combine purposeful design, thoughtful user experiences,
+                  and reliable development to transform ideas into digital
+                  products. From websites and mobile applications to brand
+                  identities and UI/UX, we build with clarity, precision,
+                  and purpose — no unnecessary complexity, just meaningful
+                  digital solutions.
                 </p>
               </div>
 
               <div className="relative z-10 mt-8 flex flex-col justify-between gap-4 border-t border-[#1C1C1C]/30 pt-6 sm:mt-10 sm:flex-row sm:items-center">
                 <div className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
-                  ISO-GRADE CODE HYGIENE // ZERO TECH DEBT
+                  CLEAN CODE // BUILT TO SCALE
                 </div>
 
                 <motion.button
                   type="button"
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   onClick={() => openContact()}
-                  className="focus-white group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 bg-[#1C1C1C] px-5 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#E65132] sm:h-12 sm:w-auto sm:px-6"
+                  className="focus-white group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 bg-[#1C1C1C] px-5 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-terracotta  sm:h-12 sm:w-auto sm:px-6"
                 >
                   <span className="text-[#FFFFFF]">REQUEST TECHNICAL AUDIT</span>
                   <ArrowUpRight

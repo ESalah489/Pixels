@@ -129,7 +129,7 @@ export function Drawer({
             >
               <div>
                 {subtitle ? (
-                  <p className="font-mono text-[11px] tracking-[0.18em] text-[#E65132] uppercase">
+                  <p className="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase">
                     {subtitle}
                   </p>
                 ) : null}
@@ -142,7 +142,7 @@ export function Drawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-[#E65132] text-[#FFFFFF] transition-colors hover:bg-[#d14325] focus-white"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-terracotta text-[#FFFFFF] transition-colors hover:bg-bhover focus-white"
               >
                 <X className="h-5 w-5 text-[#FFFFFF]" aria-hidden="true" />
               </button>

@@ -17,9 +17,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
-  // Strict Contrast Rule: #E65132 strictly paired with #FFFFFF text/icons
+  // Strict Contrast Rule: #69984b strictly paired with #FFFFFF text/icons
   terracotta:
-    "bg-[#E65132] text-[#FFFFFF] hover:bg-[#d14325] active:bg-[#bf3b1f] focus-white",
+    "bg-terracotta text-[#FFFFFF] hover:bg-bhover active:bg-[#bf3b1f] focus-white",
   charcoal:
     "bg-[#1C1C1C] text-[#FFFFFF] hover:bg-[#2d2d2d] active:bg-[#111111] focus-white",
   canvas:

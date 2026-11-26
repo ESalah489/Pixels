@@ -13,8 +13,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 1. Identity & Design System (PIXELS Brutalist-Geometric)
 
 - **Brand:** PIXELS (`PIXLES.INQUIRY@GMAIL.COM` | `+201017244898` | `+201011654789`).
-- **Aesthetic:** Light-mode Brutalist-Geometric architectural grid (`#F4F4F2` off-white canvas, `#1C1C1C` dark charcoal, `#C8C8C8` concrete gray, `#E65132` vibrant terracotta orange).
-- **Strict Contrast Rule:** Any text, icon, border, or monogram placed over `#E65132` (Orange) MUST strictly be `#FFFFFF` (Pure White).
+- **Aesthetic:** Light-mode Brutalist-Geometric architectural grid (`#F4F4F2` off-white canvas, `#1C1C1C` dark charcoal, `#C8C8C8` concrete gray, `#69984b` vibrant terracotta orange).
+- **Strict Contrast Rule:** Any text, icon, border, or monogram placed over `#69984b` (Orange) MUST strictly be `#FFFFFF` (Pure White).
 - **Geometry:** 45-degree chamfered corners via custom CSS `clip-path` utilities (`chamfer-tl`, `chamfer-tr`, `chamfer-bl`, `chamfer-br`, `chamfer-all`), crisp 1px structural grid borders, and technical blueprint grid overlays.
 - **Typography:**
   - Display: `Chakra Petch` (Bold/SemiBold, uppercase, tight tracking).

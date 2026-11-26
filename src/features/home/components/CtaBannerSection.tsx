@@ -76,7 +76,7 @@ export function CtaBannerSection(): JSX.Element {
               whileHover={prefersReducedMotion ? undefined : { y: -2 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
               onClick={() => openContact()}
-              className="focus-white inline-flex h-12 w-full cursor-pointer items-center justify-center bg-[#E65132] px-8 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#d14325] sm:w-auto"
+              className="focus-white inline-flex h-12 w-full cursor-pointer items-center justify-center bg-terracotta px-8 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:w-auto"
             >
               <span className="text-[#FFFFFF]">START A PROJECT</span>
             </motion.button>
@@ -86,11 +86,11 @@ export function CtaBannerSection(): JSX.Element {
 
       {/* Diagonal Stepped Bottom Transition Seam into SplitFooter */}
       <div className="relative z-20 flex h-5 w-full items-end sm:h-7">
-        {/* Left Elevated #E65132 Terrace */}
-        <div className="h-full w-[42%] bg-[#E65132] sm:w-[38.2%]" />
+        {/* Left Elevated #69984b Terrace */}
+        <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%]" />
         {/* 45-Degree Diagonal Chamfer Step Down */}
         <div
-          className="h-5 w-5 shrink-0 bg-[#E65132] sm:h-7 sm:w-7"
+          className="h-5 w-5 shrink-0 bg-terracotta sm:h-7 sm:w-7"
           style={{ clipPath: "polygon(0 0, 100% 100%, 0 100%)" }}
           aria-hidden="true"
         />

@@ -56,7 +56,7 @@ export default function ErrorBoundaryPage({
         className="relative z-10 w-full max-w-3xl border border-[#1C1C1C] bg-[#FFFFFF] p-8 shadow-xl sm:p-12"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C] pb-4 font-mono text-xs">
-          <span className="on-terracotta bg-[#E65132] px-3 py-1 font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
+          <span className="on-terracotta bg-terracotta px-3 py-1 font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
             SYSTEM EXCEPTION // RUNTIME BOUNDARY
           </span>
           <span className="font-semibold text-[#1C1C1C]">
@@ -76,7 +76,7 @@ export default function ErrorBoundaryPage({
           <button
             type="button"
             onClick={() => reset()}
-            className="on-terracotta focus-white inline-flex h-12 cursor-pointer items-center justify-center bg-[#E65132] px-6 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#d14325]"
+            className="on-terracotta focus-white inline-flex h-12 cursor-pointer items-center justify-center bg-terracotta px-6 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-bhover"
           >
             <span className="text-[#FFFFFF]">REINITIALIZE SYSTEM</span>
           </button>
@@ -94,7 +94,7 @@ export default function ErrorBoundaryPage({
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="font-semibold text-[#E65132] underline"
+              className="font-semibold text-terracotta underline"
             >
               {SITE_CONFIG.email}
             </a>

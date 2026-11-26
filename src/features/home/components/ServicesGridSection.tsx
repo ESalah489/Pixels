@@ -12,14 +12,15 @@ export function ServicesGridSection(): JSX.Element {
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Heading Column with 1px Right Structural Grid Border */}
+
         <div className="border-b border-[#1C1C1C] p-5 py-12 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
           <div className="lg:sticky lg:top-24">
             <div id="services-heading">
               <SectionHeader
                 index="02"
                 eyebrow="CAPABILITIES MATRIX"
-                title="ARCHITECTURAL DIGITAL SERVICES."
-                description="Four specialized engineering disciplines built on strict modular boundaries, custom wireframe visualization, and verifiable Core Web Vitals."
+                title="DIGITAL PRODUCTS. DISTINCTIVE IDENTITIES."
+                description="Four specialized creative and technical disciplines combining software engineering, user-centered design, and strategic brand development to transform ideas into impactful digital experiences."
               />
             </div>
 
@@ -27,13 +28,14 @@ export function ServicesGridSection(): JSX.Element {
               <p className="font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
                 STANDARD DELIVERABLE SPECS
               </p>
-              <p>• STRICT TYPESCRIPT (ZERO ANY)</p>
-              <p>• BESPOKE ZERO-LIBRARY UI PRIMITIVES</p>
-              <p>• AUTOMATED CSP &amp; RATE LIMITING</p>
-              <p>• 100/100 LIGHTHOUSE BENCHMARK</p>
+              <p>• MODERN WEB &amp; MOBILE ARCHITECTURES</p>
+              <p>• RESPONSIVE &amp; USER-CENTERED INTERFACES</p>
+              <p>• SCALABLE SOFTWARE DEVELOPMENT</p>
+              <p>• CONSISTENT BRAND IDENTITY SYSTEMS</p>
             </div>
           </div>
         </div>
+
 
         {/* Right 2x2 Chamfered Cards with Blueprint Overlays, Custom Wireframe SVGs & Bottom Caption Tags */}
         <div className="grid grid-cols-1 gap-5 p-5 py-12 sm:grid-cols-2 sm:gap-6 sm:p-10 lg:col-span-8 lg:p-10 xl:p-12">

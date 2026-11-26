@@ -43,7 +43,7 @@ export default function OpenGraphImage(): ImageResponse {
               style={{
                 width: "48px",
                 height: "48px",
-                backgroundColor: "#E65132",
+                backgroundColor: "#69984b",
                 color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
@@ -103,7 +103,7 @@ export default function OpenGraphImage(): ImageResponse {
                 fontSize: "16px",
                 fontWeight: 700,
                 letterSpacing: "0.2em",
-                color: "#E65132",
+                color: "#69984b",
                 marginBottom: "16px",
               }}
             >
@@ -131,7 +131,7 @@ export default function OpenGraphImage(): ImageResponse {
           <div
             style={{
               width: "38%",
-              backgroundColor: "#E65132",
+              backgroundColor: "#69984b",
               color: "#FFFFFF",
               display: "flex",
               flexDirection: "column",
@@ -163,7 +163,7 @@ export default function OpenGraphImage(): ImageResponse {
                   color: "#FFFFFF",
                 }}
               >
-                250+ BUILDS
+                3+ BUILDS
               </span>
               <span
                 style={{

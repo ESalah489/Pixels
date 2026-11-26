@@ -70,7 +70,7 @@ export function HeroSection(): JSX.Element {
           aria-hidden="true"
         />
 
-        {/* Upper Horizontal 1px structural grid line meeting the top edge of the #E65132 polygon */}
+        {/* Upper Horizontal 1px structural grid line meeting the top edge of the #69984b polygon */}
         <div
           className="pointer-events-none absolute right-0 left-0 z-20 hidden h-px bg-[#FFFFFF]/60 md:top-[165px] md:block lg:top-[215px] xl:top-[250px]"
           aria-hidden="true"
@@ -109,8 +109,7 @@ export function HeroSection(): JSX.Element {
             className="mt-7 flex items-end justify-between gap-4 sm:mt-8 md:mt-0"
           >
             <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs">
-              From commercial developments to large-scale infrastructure, PIXELS
-              brings expertise, accountability, and execution to every project.
+              From innovative ideas to powerful digital products, PIXELS transforms concepts into smart software solutions that drive growth.
             </p>
 
             <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1C1C1C] uppercase sm:text-xs">
@@ -123,21 +122,18 @@ export function HeroSection(): JSX.Element {
         <div className="bg-[#1C1C1C] md:hidden">
           <div
             style={HERO_MOBILE_STEP_STYLE}
-            className="on-terracotta relative z-20 flex flex-col bg-[#E65132] text-[#FFFFFF]"
+            className="on-terracotta relative z-20 flex flex-col bg-terracotta text-[#FFFFFF]"
           >
             {/* Full-Width Edge-to-Edge Top Metadata Row */}
             <div className="flex items-center justify-between border-b border-[#FFFFFF]/40 px-5 py-3.5 font-mono text-[11px] font-medium tracking-[0.12em] text-[#FFFFFF] uppercase sm:px-8 sm:py-4 sm:text-xs">
-              <span>ZÜRICH, CH</span>
+              <span>CAIRO, EG</span>
               <span>EST.2026</span>
             </div>
 
             {/* Body Copy */}
             <div className="px-5 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7">
               <p className="max-w-lg font-mono text-xs leading-[1.65] text-[#FFFFFF] sm:text-[13px]">
-                Every project runs on one operating system — shared schedules,
-                shared accountability, shared standards — so commercial,
-                industrial, and infrastructure work all ship at the same level
-                of precision.
+                Every project is powered by smart technology, thoughtful design, and seamless execution — delivering scalable software solutions that turn complex ideas into meaningful digital experiences.
               </p>
             </div>
 
@@ -152,11 +148,11 @@ export function HeroSection(): JSX.Element {
         <div
           data-hero-reveal
           style={HERO_SPLIT_POLYGON_STYLE}
-          className="on-terracotta hidden bg-[#E65132] text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px]"
+          className="on-terracotta hidden bg-terracotta text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px]"
         >
           {/* Upper Portion of Orange Polygon (Ends Precisely at Photo/White-Panel Horizon Line) */}
           <div className="flex shrink-0 items-start justify-between border-b border-[#FFFFFF]/45 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-medium tracking-[0.08em] text-[#FFFFFF] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs">
-            <span>ZÜRICH, CH</span>
+            <span>CAIRO, EG</span>
             <span>EST.2026</span>
           </div>
 

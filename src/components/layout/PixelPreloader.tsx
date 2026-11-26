@@ -538,7 +538,7 @@ export function PixelPreloader(): JSX.Element | null {
           __html: `
             @keyframes pixelPopOrange {
               0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }
-              100% { background-color: #E65132; box-shadow: 0 0 9px rgba(230, 81, 50, 0.75); }
+              100% { background-color: #69984b; box-shadow: 0 0 9px rgba(230, 81, 50, 0.75); }
             }
             @keyframes pixelPopWhite {
               0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }
@@ -669,7 +669,7 @@ export function PixelPreloader(): JSX.Element | null {
           }`}
         >
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 bg-[#E65132]" />
+            <span className="inline-block h-2 w-2 bg-terracotta" />
             <span className="text-[#F4F4F2] font-semibold">
               PIXELS // MATRIX_BUILD
             </span>
@@ -681,7 +681,7 @@ export function PixelPreloader(): JSX.Element | null {
             type="button"
             onClick={dismiss}
             aria-label="Skip preloader animation"
-            className="pointer-events-auto cursor-pointer border border-[#333333] bg-[#1C1C1C] px-3 py-1.5 text-[10px] text-[#A0A0A0] transition-colors hover:border-[#E65132] hover:text-[#FFFFFF]"
+            className="pointer-events-auto cursor-pointer border border-[#333333] bg-[#1C1C1C] px-3 py-1.5 text-[10px] text-[#A0A0A0] transition-colors hover:border-terracotta hover:text-[#FFFFFF]"
           >
             SKIP [ESC]
           </button>
@@ -776,12 +776,12 @@ export function PixelPreloader(): JSX.Element | null {
               <div className="h-1.5 w-36 overflow-hidden bg-[#262626]">
                 <div
                   id="pixels-preloader-bar"
-                  className="h-full bg-[#E65132] preloader-bar-fill"
+                  className="h-full bg-terracotta preloader-bar-fill"
                 />
               </div>
               <span
                 id="pixels-preloader-pct"
-                className="text-[#E65132] font-semibold"
+                className="text-terracotta font-semibold"
               >
                 0%
               </span>

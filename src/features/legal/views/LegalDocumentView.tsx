@@ -26,7 +26,7 @@ export function LegalDocumentView({
             <div className="space-y-5 lg:col-span-8">
               <Link
                 href="/"
-                className="focus-white inline-flex items-center gap-2 border border-[#FFFFFF]/30 bg-[#FFFFFF]/5 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#E65132] hover:bg-[#E65132]"
+                className="focus-white inline-flex items-center gap-2 border border-[#FFFFFF]/30 bg-[#FFFFFF]/5 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-terracotta hover:bg-terracotta"
               >
                 <ArrowLeft
                   className="h-3.5 w-3.5 text-[#FFFFFF]"
@@ -48,7 +48,7 @@ export function LegalDocumentView({
               <ChamferedBox
                 chamfer="tl-br"
                 chamferSize="24px"
-                className="on-terracotta bg-[#E65132] p-6 text-[#FFFFFF]"
+                className="on-terracotta bg-terracotta  p-6 text-[#FFFFFF]"
               >
                 <div className="flex items-center justify-between border-b border-[#FFFFFF]/35 pb-3 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
                   <span>{doc.code}</span>
@@ -95,10 +95,10 @@ export function LegalDocumentView({
                       event.preventDefault();
                       smoothScrollToHash(`#${clause.id}`, -92);
                     }}
-                    className="group flex items-center justify-between gap-3 py-3.5 font-mono text-xs font-semibold text-[#1C1C1C] uppercase transition-colors hover:text-[#E65132]"
+                    className="group flex items-center justify-between gap-3 py-3.5 font-mono text-xs font-semibold text-[#1C1C1C] uppercase transition-colors hover:text-terracotta"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="bg-[#1C1C1C] px-1.5 py-0.5 text-[10px] font-bold text-[#FFFFFF] transition-colors group-hover:bg-[#E65132]">
+                      <span className="bg-[#1C1C1C] px-1.5 py-0.5 text-[10px] font-bold text-[#FFFFFF] transition-colors group-hover:bg-terracotta">
                         {clause.index}
                       </span>
                       <span>{clause.title}</span>
@@ -123,7 +123,7 @@ export function LegalDocumentView({
               className="p-6 py-10 sm:p-10 xl:p-12"
             >
               <div className="flex items-center gap-3 font-mono text-xs font-bold tracking-[0.16em] uppercase">
-                <span className="on-terracotta bg-[#E65132] px-2.5 py-0.5 text-[#FFFFFF]">
+                <span className="on-terracotta bg-terracotta px-2.5 py-0.5 text-[#FFFFFF]">
                   CLAUSE {clause.index}
                 </span>
               </div>
@@ -139,10 +139,10 @@ export function LegalDocumentView({
               </div>
 
               {clause.bullets ? (
-                <ul className="mt-5 space-y-2.5 border-l-2 border-[#E65132] bg-[#FFFFFF] p-4 font-mono text-xs text-[#1C1C1C] sm:p-5">
+                <ul className="mt-5 space-y-2.5 border-l-2 border-terracotta bg-[#FFFFFF] p-4 font-mono text-xs text-[#1C1C1C] sm:p-5">
                   {clause.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2.5">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-[#E65132]" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-terracotta" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -156,9 +156,9 @@ export function LegalDocumentView({
       {/* Stepped Transition Seam into Shared SplitFooter */}
       <div className="bg-[#1C1C1C]">
         <div className="relative z-20 flex h-5 w-full items-end sm:h-7">
-          <div className="h-full w-[42%] bg-[#E65132] sm:w-[38.2%]" />
+          <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%]" />
           <div
-            className="h-5 w-5 shrink-0 bg-[#E65132] sm:h-7 sm:w-7"
+            className="h-5 w-5 shrink-0 bg-terracotta sm:h-7 sm:w-7"
             style={{ clipPath: "polygon(0 0, 100% 100%, 0 100%)" }}
             aria-hidden="true"
           />

@@ -109,7 +109,7 @@ export function ProjectsExplorer(): JSX.Element {
                 className={cn(
                   "inline-flex h-10 cursor-pointer items-center justify-between gap-2 px-3 font-mono text-[11px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:h-11 sm:justify-center sm:gap-2.5 sm:px-4 sm:text-xs",
                   isSelected
-                    ? "bg-[#E65132] text-[#FFFFFF] focus-white"
+                    ? "bg-terracotta text-[#FFFFFF] focus-white"
                     : "border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]",
                 )}
               >

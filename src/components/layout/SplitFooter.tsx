@@ -33,7 +33,7 @@ export function SplitFooter(): JSX.Element {
   const [isMobileLinksOpen, setIsMobileLinksOpen] = useState<boolean>(false);
 
   return (
-    <footer className="on-terracotta relative bg-[#E65132] text-[#FFFFFF]">
+    <footer className="on-terracotta relative bg-terracotta text-[#FFFFFF]">
       <div className="mx-auto grid max-w-[1920px] grid-cols-1 px-5 pt-10 pb-9 sm:px-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pt-16">
         {/* Left Column: Brand Spaced Label, Mission Text, Dark CONTACT US Button, Contacts, & Large White P Monogram */}
         <div className="flex flex-col justify-between lg:col-span-5">

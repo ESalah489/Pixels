@@ -91,7 +91,7 @@ export default function ProjectModal({
             {activeProject.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="on-terracotta bg-[#E65132] p-3.5 text-[#FFFFFF] sm:p-4"
+                className="on-terracotta bg-terracotta p-3.5 text-[#FFFFFF] sm:p-4"
               >
                 <span className="block font-mono text-[10px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
                   {metric.label}

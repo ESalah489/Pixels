@@ -51,7 +51,7 @@ export default function ContactDrawer(): JSX.Element {
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#C8C8C8] pt-2.5 text-[11px] font-semibold">
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="text-[#E65132] underline underline-offset-2"
+              className="text-terracotta underline underline-offset-2"
             >
               {SITE_CONFIG.email}
             </a>
@@ -65,7 +65,7 @@ export default function ContactDrawer(): JSX.Element {
         {lastReference ? (
           <div
             role="status"
-            className="on-terracotta bg-[#E65132] p-5 font-mono text-xs text-[#FFFFFF]"
+            className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#FFFFFF]"
           >
             <p className="font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
               TRANSMISSION CONFIRMED // {lastReference}

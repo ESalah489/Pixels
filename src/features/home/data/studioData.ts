@@ -4,164 +4,191 @@ import type { PrincipleItem, ServiceItem, StatMetric } from "@/types";
 export const MONOCHROME_BLUR_DATA_URL =
   "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAP/xAAeEAACAQQDAQAAAAAAAAAAAAABAgADBAUSESExgf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwClXPrTuaoUu6jlQNDr771J4K8taF6qs7KpQjZxwB9iIH//2Q==";
 
+
 export const STATS_METRICS: readonly StatMetric[] = [
   {
     id: "stat-projects",
     index: "01",
-    numericTarget: 250,
+    numericTarget: 3,
     suffix: "+",
-    label: "DELIVERED BUILDS",
-    sublabel: "ENTERPRISE DIGITAL & SPATIAL SYSTEMS",
+    label: "PROJECTS DELIVERED",
+    sublabel: "DIGITAL SOLUTIONS BUILT FOR BUSINESSES",
   },
   {
-    id: "stat-years",
+    id: "stat-experience",
     index: "02",
-    numericTarget: 16,
+    numericTarget: 3,
     suffix: "+",
-    label: "YEARS EXPERIENCE",
-    sublabel: "ARCHITECTURAL & SYSTEMS MASTERY",
+    label: "YEARS OF EXPERIENCE",
+    sublabel: "DESIGN & DEVELOPMENT EXPERTISE",
   },
   {
-    id: "stat-precision",
+    id: "stat-products",
     index: "03",
-    numericTarget: 98,
-    suffix: "%",
-    label: "ON-TIME PRECISION",
-    sublabel: "DETERMINISTIC MILESTONE EXECUTION",
+    numericTarget: 4,
+    suffix: "+",
+    label: "DIGITAL PRODUCTS",
+    sublabel: "WEBSITES & MOBILE APPLICATIONS",
   },
   {
-    id: "stat-deployments",
+    id: "stat-branding",
     index: "04",
-    numericTarget: 500,
+    numericTarget: 3,
     suffix: "+",
-    label: "GLOBAL AUDITS",
-    sublabel: "MISSION-CRITICAL INFRASTRUCTURE NODES",
+    label: "BRAND IDENTITIES",
+    sublabel: "LOGO DESIGN & VISUAL EXPERIENCES",
   },
 ];
 
+
 export const SERVICES_LIST: readonly ServiceItem[] = [
   {
-    id: "srv-structural-web",
+    id: "srv-web-development",
     index: "01",
-    tag: "SYS.01 // CORE DIGITAL ARCHITECTURE",
-    title: "STRUCTURAL WEB PLATFORMS",
+    tag: "SYS.01 // WEB DEVELOPMENT",
+    title: "WEB DEVELOPMENT",
     description:
-      "Server-first Next.js ecosystems, modular TypeScript architectures, and zero-CLS interfaces engineered for sub-second global velocity.",
-    specs: ["100/100 CORE WEB VITALS", "MODULAR RSC ARCHITECTURE", "EDGE SECURITY"],
-    wireframe: "structural",
+      "From corporate websites and high-converting landing pages to complex e-commerce platforms, custom web applications, and scalable SaaS products — engineered for performance, usability, and growth.",
+    specs: [
+      "REACT & NEXT.JS ECOSYSTEMS",
+      "RESPONSIVE WEB ARCHITECTURE",
+      "SCALABLE API INTEGRATION",
+    ],
+    wireframe: "web",
     featured: true,
   },
   {
-    id: "srv-commercial-infra",
+    id: "srv-mobile-development",
     index: "02",
-    tag: "SYS.02 // ENTERPRISE PORTALS",
-    title: "COMMERCIAL INFRASTRUCTURE",
+    tag: "SYS.02 // MOBILE ENGINEERING",
+    title: "MOBILE APP DEVELOPMENT",
     description:
-      "High-conversion commercial towers, interactive BIM/spatial configurators, and resilient B2B transaction pipelines.",
-    specs: ["SPATIAL CONFIGURATORS", "TYPED API CONTRACTS", "MULTI-REGION CDN"],
-    wireframe: "commercial",
+      "Transforming ideas into intuitive mobile experiences through cross-platform and native development, delivering functional applications tailored to business needs and user expectations.",
+    specs: [
+      "REACT NATIVE & FLUTTER",
+      "NATIVE IOS & ANDROID",
+      "CROSS-PLATFORM EXPERIENCES",
+    ],
+    wireframe: "mobile",
   },
   {
-    id: "srv-industrial-ops",
+    id: "srv-brand-identity",
     index: "03",
-    tag: "SYS.03 // TELEMETRY & COMMAND",
-    title: "INDUSTRIAL TELEMETRY UI",
+    tag: "SYS.03 // BRAND IDENTITY",
+    title: "BRANDING & VISUAL IDENTITY",
     description:
-      "High-contrast operational command centers, real-time logistics dashboards, and predictive twin interfaces for heavy industry.",
-    specs: ["REAL-TIME TELEMETRY", "WCAG AAA CONTRAST", "SUB-50MS INP"],
-    wireframe: "industrial",
+      "Building distinctive brand identities through strategic logo design, typography, color systems, brand guidelines, and cohesive visual assets that make businesses recognizable.",
+    specs: [
+      "LOGO & BRAND IDENTITY",
+      "TYPOGRAPHY & COLOR SYSTEMS",
+      "BRAND GUIDELINES & ASSETS",
+    ],
+    wireframe: "branding",
   },
   {
-    id: "srv-geometric-brand",
+    id: "srv-uiux-design",
     index: "04",
-    tag: "SYS.04 // VISUAL SYSTEMS & MOTION",
-    title: "BRUTALIST DESIGN SYSTEMS",
+    tag: "SYS.04 // PRODUCT DESIGN",
+    title: "UI/UX DESIGN",
     description:
-      "Mathematical grid governance, custom geometric iconography, and GPU-composited GSAP & Framer Motion choreography.",
-    specs: ["DESIGN TOKEN GOVERNANCE", "GPU MOTION CHOREOGRAPHY", "BESPOKE SVG"],
-    wireframe: "geometric",
+      "Designing meaningful digital experiences through user research, intuitive user flows, detailed wireframes, high-fidelity interfaces, and interactive prototypes.",
+    specs: [
+      "UX RESEARCH & USER FLOWS",
+      "HIGH-FIDELITY UI DESIGN",
+      "PROTOTYPING & DESIGN SYSTEMS",
+    ],
+    wireframe: "uiux",
   },
 ];
+
 
 export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
   {
     id: "prc-01",
     index: "01",
-    code: "PRINCIPLE 01 // LOAD-BEARING CODE",
-    title: "STRUCTURAL INTEGRITY BEFORE ORNAMENT",
-    leftHeadline: "LOAD-BEARING ARCHITECTURE ENGINEERED FIRST.",
+    code: "PRINCIPLE 01 // BRAND & PURPOSE",
+    title: "BRANDING AND PURPOSE FIRST",
+    leftHeadline: "STRONG BRANDING GIVES EVERY PRODUCT A CLEAR IDENTITY.",
     leftDescription:
-      "We treat digital infrastructure like reinforced concrete: strict type contracts, resilient state boundaries, and verified API schemas come before surface decoration.",
+      "At PIXELS, we start with brand strategy and business purpose before writing a single line of code. We shape distinct visual identities and clear positioning so your product stands out and speaks directly to your audience.",
     summary:
-      "Every layout grid, API boundary, and data schema is stress-tested under real operational load so interfaces never fracture at scale.",
+      "From brand voice and visual identity to product direction, we align every decision with your business goals so your brand feels memorable, cohesive, and built to last.",
     protocolSteps: [
-      "End-to-end TypeScript strictness with zero runtime assumptions",
-      "Shared Zod contract validation across client forms and server routes",
-      "Isolated fault-tolerant error boundaries per architectural module",
+      "Defining brand identity, tone, and core value proposition",
+      "Aligning visual direction with target audience and market goals",
+      "Creating a cohesive foundation for web, mobile, and product touchpoints",
     ],
-    technicalNote: "ZERO RUNTIME ANY // STRICT ZOD VALIDATION // DETERMINISTIC GRIDS",
+    technicalNote:
+      "BRAND IDENTITY // VISUAL POSITIONING // PURPOSE-LED STRATEGY",
     imageSrc: "/images/principle-01.jpg",
-    imageAlt: "Monochrome cantilevered brutalist concrete atrium structure",
+    imageAlt:
+      "Minimalist geometric composition representing brand identity and strategic foundation",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
   },
   {
     id: "prc-02",
     index: "02",
-    code: "PRINCIPLE 02 // MATHEMATICAL CLARITY",
-    title: "45-DEGREE GEOMETRIC DISCIPLINE",
-    leftHeadline: "MATHEMATICAL PROPORTION ACROSS EVERY PIXEL.",
+    code: "PRINCIPLE 02 // UI/UX & PRODUCT DESIGN",
+    title: "INTUITIVE UI/UX IN EVERY DETAIL",
+    leftHeadline: "THOUGHTFUL INTERFACES THAT MAKE COMPLEX FLOWS EFFORTLESS.",
     leftDescription:
-      "Every chamfered edge, 1px structural rule, and typographic ratio follows a strict blueprint coordinate system—eliminating visual ambiguity.",
+      "Great UI/UX turns user needs into clear, intuitive journeys. We design structured wireframes, scalable design systems, and clean interfaces across web and mobile that feel natural from the first tap or click.",
     summary:
-      "Precision geometry guides operator attention effortlessly across complex industrial data, spatial twins, and enterprise workflows.",
+      "Every screen, component, and interaction is crafted for usability, accessibility, and visual consistency—bridging aesthetic polish with practical product workflows.",
     protocolSteps: [
-      "Crisp 45-degree polygon chamfers and 1px structural grid lines",
-      "WCAG AAA high-contrast token pairing (#FFFFFF strictly over #E65132)",
-      "Responsive fluid scaling from 320px handhelds to 4K command walls",
+      "User flows, wireframes, and interactive UI/UX prototypes",
+      "Scalable design systems, typography, and component libraries",
+      "Consistent interfaces across web apps, mobile apps, and responsive screens",
     ],
-    technicalNote: "1PX STRUCTURAL BORDERS // CHAKRA PETCH + JETBRAINS MONO",
+    technicalNote:
+      "UI/UX SYSTEMS // USER FLOWS // RESPONSIVE INTERFACES",
     imageSrc: "/images/principle-02.jpg",
-    imageAlt: "Monochrome industrial concrete vault ribs in sharp daylight",
+    imageAlt:
+      "Minimalist structured grid representing UI/UX layout hierarchy and precision",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
   },
   {
     id: "prc-03",
     index: "03",
-    code: "PRINCIPLE 03 // SUB-SECOND VELOCITY",
-    title: "ZERO-COMPROMISE PERFORMANCE BUDGETS",
-    leftHeadline: "SUB-SECOND SPEED AS A NON-NEGOTIABLE SPEC.",
+    code: "PRINCIPLE 03 // WEB & APP ENGINEERING",
+    title: "SCALABLE WEBSITES AND APPS",
+    leftHeadline: "RELIABLE SOFTWARE ENGINEERING BUILT FOR SPEED AND GROWTH.",
     leftDescription:
-      "Speed is structural trust. Server-first rendering, surgical dynamic imports, and GPU-composited motion keep every interaction instantaneous.",
+      "We turn design systems into fast, maintainable websites and mobile/web applications. Using modern engineering practices and clean architecture, we build products ready to scale with your users and features.",
     summary:
-      "Off-screen drawers and modals split cleanly out of the initial bundle so Largest Contentful Paint stays under 1.2s and INP remains below 50ms.",
+      "Whether launching a marketing website, a web platform, or a full-featured app, we prioritize performance, clean code, and long-term technical stability.",
     protocolSteps: [
-      "React Server Components first with minimal leaf client islands",
-      "AVIF/WebP priority asset pipeline with zero layout shift (CLS 0.00)",
-      "GPU-only transform & opacity choreography synced with Lenis",
+      "Modern front-end and back-end architecture for web and apps",
+      "Clean, modular, and maintainable codebases built to scale",
+      "Performance optimization, reliability, and smooth integrations",
     ],
-    technicalNote: "LCP < 1.2S // CLS 0.00 // INP < 50MS // NEXT.JS APP ROUTER",
+    technicalNote:
+      "WEB & APP DEVELOPMENT // CLEAN ARCHITECTURE // SCALABLE PERFORMANCE",
     imageSrc: "/images/principle-03.jpg",
-    imageAlt: "Monochrome brutalist high-rise facade with geometric grid rhythm",
+    imageAlt:
+      "Minimalist modular blocks representing scalable software architecture and growth",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
   },
   {
     id: "prc-04",
     index: "04",
-    code: "PRINCIPLE 04 // ACCOUNTABLE DELIVERY",
-    title: "TRANSPARENT TELEMETRY & EXECUTION",
-    leftHeadline: "DIRECT PRINCIPAL ACCOUNTABILITY TO COMPLETION.",
+    code: "PRINCIPLE 04 // COLLABORATION & LAUNCH",
+    title: "FROM CONCEPT TO PRODUCTION LAUNCH",
+    leftHeadline: "BUILT TOGETHER FROM IDEA TO LIVE PRODUCT.",
     leftDescription:
-      "Every engagement runs on shared schedules, documented milestones, and direct access to the senior engineers building your system.",
+      "We work side by side with founders and teams from discovery and branding through UI/UX, development, and launch. Clear milestones and transparent iteration keep every release focused and on track.",
     summary:
-      "No black-box handoffs or bloated layers—each sprint delivers production-hardened code, security headers, and measurable Lighthouse scores.",
+      "Every stage—from initial concept and prototypes to QA, deployment, and post-launch growth—is structured for clarity, momentum, and confident delivery.",
     protocolSteps: [
-      "Direct communication with principal systems & UI architects",
-      "Hardened CSP, HSTS, rate limiting, and XSS sanitization by default",
-      "98% on-schedule delivery rate backed by auditable benchmarks",
+      "Clear roadmaps, milestones, and collaborative design-to-dev handoffs",
+      "Iterative feedback across branding, UI/UX, and software builds",
+      "Smooth testing, launch execution, and post-release support",
     ],
-    technicalNote: "98% ON-SCHEDULE PRECISION // DIRECT PRINCIPAL ACCESS",
+    technicalNote:
+      "COLLABORATIVE WORKFLOW // ITERATIVE DELIVERY // PRODUCTION LAUNCH",
     imageSrc: "/images/principle-04.jpg",
-    imageAlt: "Stepped monochrome brutalist concrete monument under high contrast",
+    imageAlt:
+      "Minimalist aligned forms representing collaboration and launch readiness",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
   },
 ];

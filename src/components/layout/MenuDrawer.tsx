@@ -127,7 +127,7 @@ export default function MenuDrawer(): JSX.Element {
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="focus-white inline-flex h-9 cursor-pointer items-center justify-center bg-[#E65132] px-4 font-mono text-[11px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#d14325] sm:h-10 sm:px-5 sm:text-xs"
+              className="focus-white inline-flex h-9 cursor-pointer items-center justify-center bg-terracotta px-4 font-mono text-[11px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:h-10 sm:px-5 sm:text-xs"
             >
               <span className="text-[#FFFFFF]">CLOSE [×]</span>
             </motion.button>
@@ -155,7 +155,7 @@ export default function MenuDrawer(): JSX.Element {
                     <button
                       type="button"
                       onClick={() => openContact()}
-                      className="focus-white group flex w-full cursor-pointer items-baseline gap-2.5 py-5 text-left font-display text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-all duration-200 hover:translate-x-2 hover:text-[#E65132] sm:gap-3 sm:py-7 sm:text-4xl lg:py-8 lg:text-[46px]"
+                      className="focus-white group flex w-full cursor-pointer items-baseline gap-2.5 py-5 text-left font-display text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-all duration-200 hover:translate-x-2 hover:text-terracotta sm:gap-3 sm:py-7 sm:text-4xl lg:py-8 lg:text-[46px]"
                     >
                       <span>{item.number}</span>
                       <span>/</span>
@@ -170,7 +170,7 @@ export default function MenuDrawer(): JSX.Element {
                           navigateToSection(item.href, closeMenu);
                         }
                       }}
-                      className="focus-white group flex w-full items-baseline gap-2.5 py-5 font-display text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-all duration-200 hover:translate-x-2 hover:text-[#E65132] sm:gap-3 sm:py-7 sm:text-4xl lg:py-8 lg:text-[46px]"
+                      className="focus-white group flex w-full items-baseline gap-2.5 py-5 font-display text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-all duration-200 hover:translate-x-2 hover:text-terracotta sm:gap-3 sm:py-7 sm:text-4xl lg:py-8 lg:text-[46px]"
                     >
                       <span>{item.number}</span>
                       <span>/</span>

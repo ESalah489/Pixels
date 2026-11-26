@@ -34,10 +34,10 @@ export interface StatMetric {
 }
 
 export type WireframeKind =
-  | "structural"
-  | "commercial"
-  | "industrial"
-  | "geometric";
+  | "web"
+  | "mobile"
+  | "branding"
+  | "uiux";
 
 export interface ServiceItem {
   readonly id: string;

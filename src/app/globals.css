@@ -4,7 +4,8 @@
   --canvas: #f4f4f2;
   --charcoal: #1c1c1c;
   --concrete: #c8c8c8;
-  --terracotta: #e65132;
+  --terracotta: #69984b;
+  --bhover: #4b6b36;
   --pure-white: #ffffff;
 
   --chamfer-sm: 10px;
@@ -17,7 +18,8 @@
   --color-canvas: #f4f4f2;
   --color-charcoal: #1c1c1c;
   --color-concrete: #c8c8c8;
-  --color-terracotta: #e65132;
+  --color-terracotta: #69984b;
+  --color-bhover: #4b6b36;
   --font-sans: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
   --font-display:
     var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
@@ -111,13 +113,13 @@ body {
 }
 
 ::selection {
-  background-color: #e65132;
+  background-color: #69984b;
   color: #ffffff;
 }
 
 /* Accessible high-contrast keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #e65132;
+  outline: 2px solid #69984b;
   outline-offset: 2px;
 }
 
@@ -129,78 +131,64 @@ body {
 
 /* 45-degree Chamfered Corner Utilities */
 .chamfer-tl {
-  clip-path: polygon(
-    var(--chamfer-size, 24px) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 var(--chamfer-size, 24px)
-  );
+  clip-path: polygon(var(--chamfer-size, 24px) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 var(--chamfer-size, 24px));
 }
 
 .chamfer-tr {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--chamfer-size, 24px)) 0,
-    100% var(--chamfer-size, 24px),
-    100% 100%,
-    0 100%
-  );
+  clip-path: polygon(0 0,
+      calc(100% - var(--chamfer-size, 24px)) 0,
+      100% var(--chamfer-size, 24px),
+      100% 100%,
+      0 100%);
 }
 
 .chamfer-br {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - var(--chamfer-size, 24px)),
-    calc(100% - var(--chamfer-size, 24px)) 100%,
-    0 100%
-  );
+  clip-path: polygon(0 0,
+      100% 0,
+      100% calc(100% - var(--chamfer-size, 24px)),
+      calc(100% - var(--chamfer-size, 24px)) 100%,
+      0 100%);
 }
 
 .chamfer-bl {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    var(--chamfer-size, 24px) 100%,
-    0 calc(100% - var(--chamfer-size, 24px))
-  );
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 100%,
+      var(--chamfer-size, 24px) 100%,
+      0 calc(100% - var(--chamfer-size, 24px)));
 }
 
 .chamfer-tl-br {
-  clip-path: polygon(
-    var(--chamfer-size, 24px) 0,
-    100% 0,
-    100% calc(100% - var(--chamfer-size, 24px)),
-    calc(100% - var(--chamfer-size, 24px)) 100%,
-    0 100%,
-    0 var(--chamfer-size, 24px)
-  );
+  clip-path: polygon(var(--chamfer-size, 24px) 0,
+      100% 0,
+      100% calc(100% - var(--chamfer-size, 24px)),
+      calc(100% - var(--chamfer-size, 24px)) 100%,
+      0 100%,
+      0 var(--chamfer-size, 24px));
 }
 
 .chamfer-tr-bl {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--chamfer-size, 24px)) 0,
-    100% var(--chamfer-size, 24px),
-    100% 100%,
-    var(--chamfer-size, 24px) 100%,
-    0 calc(100% - var(--chamfer-size, 24px))
-  );
+  clip-path: polygon(0 0,
+      calc(100% - var(--chamfer-size, 24px)) 0,
+      100% var(--chamfer-size, 24px),
+      100% 100%,
+      var(--chamfer-size, 24px) 100%,
+      0 calc(100% - var(--chamfer-size, 24px)));
 }
 
 .chamfer-all {
-  clip-path: polygon(
-    var(--chamfer-size, 20px) 0,
-    calc(100% - var(--chamfer-size, 20px)) 0,
-    100% var(--chamfer-size, 20px),
-    100% calc(100% - var(--chamfer-size, 20px)),
-    calc(100% - var(--chamfer-size, 20px)) 100%,
-    var(--chamfer-size, 20px) 100%,
-    0 calc(100% - var(--chamfer-size, 20px)),
-    0 var(--chamfer-size, 20px)
-  );
+  clip-path: polygon(var(--chamfer-size, 20px) 0,
+      calc(100% - var(--chamfer-size, 20px)) 0,
+      100% var(--chamfer-size, 20px),
+      100% calc(100% - var(--chamfer-size, 20px)),
+      calc(100% - var(--chamfer-size, 20px)) 100%,
+      var(--chamfer-size, 20px) 100%,
+      0 calc(100% - var(--chamfer-size, 20px)),
+      0 var(--chamfer-size, 20px));
 }
 
 /* Technical Blueprint Overlays */
@@ -226,6 +214,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

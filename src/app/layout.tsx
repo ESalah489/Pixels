@@ -29,7 +29,7 @@ export const metadata: Metadata = buildRootMetadata();
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#E65132",
+  themeColor: "#69984b",
 };
 
 export interface RootLayoutProps {
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
           <PixelPreloader />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#E65132] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#FFFFFF]"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-terracotta focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#FFFFFF]"
           >
             SKIP TO MAIN CONTENT
           </a>

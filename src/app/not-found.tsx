@@ -61,7 +61,7 @@ export default function NotFound(): JSX.Element {
             <Link
               href="/"
               style={{ ["--chamfer-size" as string]: "14px" }}
-              className="on-terracotta chamfer-tr-bl focus-white inline-flex h-13 items-center gap-3 bg-[#E65132] px-7 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#d14325]"
+              className="on-terracotta chamfer-tr-bl focus-white inline-flex h-13 items-center gap-3 bg-terracotta px-7 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-bhover"
             >
               <span className="text-[#FFFFFF]">RETURN TO BASE -&gt;</span>
               <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
@@ -73,9 +73,9 @@ export default function NotFound(): JSX.Element {
       {/* Stepped Transition Seam into Shared SplitFooter */}
       <div className="relative z-20 bg-[#1C1C1C]">
         <div className="flex h-5 w-full items-end sm:h-7">
-          <div className="h-full w-[42%] bg-[#E65132] sm:w-[38.2%]" />
+          <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%]" />
           <div
-            className="h-5 w-5 shrink-0 bg-[#E65132] sm:h-7 sm:w-7"
+            className="h-5 w-5 shrink-0 bg-terracotta sm:h-7 sm:w-7"
             style={{ clipPath: "polygon(0 0, 100% 100%, 0 100%)" }}
             aria-hidden="true"
           />

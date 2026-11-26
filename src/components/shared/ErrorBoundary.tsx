@@ -48,7 +48,7 @@ export class SectionErrorBoundary extends Component<
           <button
             type="button"
             onClick={this.handleReset}
-            className="mt-4 bg-[#E65132] px-4 py-2 font-mono text-xs font-bold tracking-wider text-[#FFFFFF] uppercase"
+            className="mt-4 bg-terracotta px-4 py-2 font-mono text-xs font-bold tracking-wider text-[#FFFFFF] uppercase"
           >
             RELOAD MODULE
           </button>

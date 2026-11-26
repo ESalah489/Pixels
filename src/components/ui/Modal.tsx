@@ -119,7 +119,7 @@ export function Modal({
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#1C1C1C] bg-[#F4F4F2] px-6 py-4 sm:px-8">
               <div className="flex flex-wrap items-center gap-3">
                 {badge ? (
-                  <span className="bg-[#E65132] px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
+                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
                     {badge}
                   </span>
                 ) : null}
@@ -132,7 +132,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-[#1C1C1C] text-[#FFFFFF] transition-colors hover:bg-[#E65132] focus-white"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-[#1C1C1C] text-[#FFFFFF] transition-colors hover:bg-terracotta focus-white"
               >
                 <X className="h-5 w-5 text-[#FFFFFF]" aria-hidden="true" />
               </button>

@@ -88,7 +88,7 @@ export function Header(): JSX.Element {
             : "h-20 items-start pt-4 sm:h-24 sm:pt-5 md:h-36 md:pt-6 lg:h-48 lg:pt-8"
         )}
       >
-        {/* Top-left: Bold orange (#E65132) geometric chamfered P monogram SVG */}
+        {/* Top-left: Bold orange (#69984b) geometric chamfered P monogram SVG */}
         <Link
           href="/"
           aria-label="PIXELS Studio Home"
@@ -121,13 +121,13 @@ export function Header(): JSX.Element {
               : "md:top-6 lg:top-8"
           )}
         >
-          {/* Rectangular #E65132 button MENU = (strictly #FFFFFF text & double lines) */}
+          {/* Rectangular #69984b button MENU = (strictly #FFFFFF text & double lines) */}
           <motion.button
             type="button"
             onClick={openMenu}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open studio navigation menu"
-            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 bg-[#E65132] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#d14325] sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
+            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 bg-terracotta px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
           >
             <span className="text-[#FFFFFF]">MENU</span>
             <span className="flex flex-col gap-[5px]" aria-hidden="true">

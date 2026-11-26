@@ -62,7 +62,7 @@ export default function GlobalError({
           <div
             style={{
               display: "inline-block",
-              backgroundColor: "#E65132",
+              backgroundColor: "#69984b",
               color: "#FFFFFF",
               padding: "6px 12px",
               fontSize: "11px",
@@ -107,7 +107,7 @@ export default function GlobalError({
             style={{
               height: "48px",
               padding: "0 28px",
-              backgroundColor: "#E65132",
+              backgroundColor: "#69984b",
               color: "#FFFFFF",
               border: "none",
               cursor: "pointer",

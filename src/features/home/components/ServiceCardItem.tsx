@@ -41,8 +41,8 @@ export function ServiceCardItem({
         className={cn(
           "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-lg sm:p-7 xl:p-8",
           isFeatured
-            ? "on-terracotta bg-[#E65132] text-[#FFFFFF] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
-            : "bg-[#1C1C1C] text-[#FFFFFF] hover:bg-[#E65132] hover:text-[#FFFFFF]",
+            ? "on-terracotta bg-terracotta text-[#FFFFFF] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
+            : "bg-[#1C1C1C] text-[#FFFFFF] hover:bg-terracotta hover:text-[#FFFFFF]",
         )}
       >
         {/* + icon in the card */}
@@ -58,7 +58,7 @@ export function ServiceCardItem({
         </div>
 
         {/* SVGs or Images */}
-        <div className="relative z-10 my-5 flex items-center justify-center py-2 transition-transform duration-300 group-hover:scale-[1.04] sm:my-6">
+        <div className="relative z-10 border bordedr-1 my-5 flex items-center justify-center py-2 transition-transform duration-300 group-hover:scale-[1.04] sm:my-6">
           <ServiceWireframe
             kind={service.wireframe}
             strokeColor="#FFFFFF"
@@ -104,8 +104,8 @@ export function ServiceCardItem({
         className={cn(
           "flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:px-4 sm:text-[11px]",
           isFeatured
-            ? "bg-[#E65132] text-[#FFFFFF] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
-            : "border border-[#1C1C1C] bg-[#C8C8C8]/55 text-[#1C1C1C] group-hover:bg-[#E65132] group-hover:text-[#FFFFFF]",
+            ? "bg-terracotta text-[#FFFFFF] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
+            : "border border-[#1C1C1C] bg-[#C8C8C8]/55 text-[#1C1C1C] group-hover:bg-terracotta group-hover:text-[#FFFFFF]",
         )}
       >
         <span className="truncate">{service.tag}</span>

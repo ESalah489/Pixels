@@ -12,8 +12,8 @@
 | **Canvas** | `#F4F4F2` | Primary architectural light-mode surface |
 | **Charcoal** | `#1C1C1C` | Structural typography, borders, and dark monolith panels |
 | **Concrete** | `#C8C8C8` | Secondary structural panels and hairline dividers |
-| **Terracotta** | `#E65132` | Primary brand accent (strictly paired with `#FFFFFF` foregrounds) |
-| **Pure White** | `#FFFFFF` | High-contrast foreground over `#E65132` and `#1C1C1C` |
+| **Terracotta** | `#69984b` | Primary brand accent (strictly paired with `#FFFFFF` foregrounds) |
+| **Pure White** | `#FFFFFF` | High-contrast foreground over `#69984b` and `#1C1C1C` |
 
 - **Typography:** `Chakra Petch` (uppercase display headings) + `JetBrains Mono` (technical coordinates, indices, and telemetry metadata) loaded via `next/font/google` with `display: "swap"`.
 - **Geometry:** Custom 45-degree CSS `clip-path` chamfers (`chamfer-tl`, `chamfer-tr`, `chamfer-br`, `chamfer-bl`, `chamfer-tl-br`, `chamfer-tr-bl`, `chamfer-all`) and 1px structural blueprint grids.
