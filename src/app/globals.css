@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* PIXELS Studio Primary Theme Color: #69984b */
 :root {
   --canvas: #f4f4f2;
   --charcoal: #1c1c1c;
