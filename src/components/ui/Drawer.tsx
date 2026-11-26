@@ -84,29 +84,35 @@ export function Drawer({
   return (
     <AnimatePresence>
       {isOpen ? (
-        <div
+        <motion.div
+          key="drawer-overlay"
           className="fixed inset-0 z-50 flex"
           role="dialog"
           aria-modal="true"
           aria-label={title}
         >
           <motion.div
+            key="drawer-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1C1C1C]/75 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#1C1C1C]/75 backdrop-blur-[3px]"
             aria-hidden="true"
           />
 
           <motion.div
+            key="drawer-panel"
             ref={panelRef}
             data-lenis-prevent
             initial={{ x: side === "right" ? "100%" : "-100%" }}
             animate={{ x: 0 }}
-            exit={{ x: side === "right" ? "100%" : "-100%" }}
-            transition={{ type: "tween", duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            exit={{
+              x: side === "right" ? "100%" : "-100%",
+              transition: { duration: 0.28, ease: [0.32, 0, 0.67, 0] },
+            }}
+            transition={{ type: "tween", duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
               "relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-[#1C1C1C]",
               side === "right" ? "ml-auto border-l" : "mr-auto border-r",
@@ -144,7 +150,7 @@ export function Drawer({
 
             <div className="flex-1 px-6 py-6 sm:px-8 sm:py-8">{children}</div>
           </motion.div>
-        </div>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   );

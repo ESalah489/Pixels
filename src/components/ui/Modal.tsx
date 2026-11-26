@@ -82,30 +82,38 @@ export function Modal({
   return (
     <AnimatePresence>
       {isOpen ? (
-        <div
+        <motion.div
+          key="modal-overlay"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={title}
         >
           <motion.div
+            key="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1C1C1C]/80 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#1C1C1C]/80 backdrop-blur-[3px]"
             aria-hidden="true"
           />
 
           <motion.div
+            key="modal-content"
             ref={modalRef}
             data-lenis-prevent
             style={chamferStyle}
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            exit={{
+              opacity: 0,
+              y: 18,
+              scale: 0.96,
+              transition: { duration: 0.2, ease: [0.32, 0, 0.67, 0] },
+            }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="chamfer-tr-bl relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] shadow-2xl"
           >
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#1C1C1C] bg-[#F4F4F2] px-6 py-4 sm:px-8">
@@ -132,7 +140,7 @@ export function Modal({
 
             <div className="p-6 sm:p-8">{children}</div>
           </motion.div>
-        </div>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   );

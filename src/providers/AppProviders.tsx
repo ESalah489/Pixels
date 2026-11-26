@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { JSX, ReactNode } from "react";
+import { useEffect, useState, type JSX, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
@@ -22,10 +22,25 @@ function DeferredOverlays(): JSX.Element {
   const isMenuOpen = useUiStore((s) => s.isMenuOpen);
   const isContactOpen = useUiStore((s) => s.isContactOpen);
 
+  const [hasMountedMenu, setHasMountedMenu] = useState(false);
+  const [hasMountedContact, setHasMountedContact] = useState(false);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      setHasMountedMenu(true);
+    }
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (isContactOpen) {
+      setHasMountedContact(true);
+    }
+  }, [isContactOpen]);
+
   return (
     <>
-      {isMenuOpen ? <LazyMenuDrawer /> : null}
-      {isContactOpen ? <LazyContactDrawer /> : null}
+      {hasMountedMenu ? <LazyMenuDrawer /> : null}
+      {hasMountedContact ? <LazyContactDrawer /> : null}
     </>
   );
 }

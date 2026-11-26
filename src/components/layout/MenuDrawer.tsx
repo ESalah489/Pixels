@@ -91,15 +91,20 @@ export default function MenuDrawer(): JSX.Element {
     <AnimatePresence>
       {isMenuOpen ? (
         <motion.div
+          key="menu-drawer-overlay"
           ref={overlayRef}
           data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="PIXELS Studio Navigation"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          initial={{ opacity: 0, y: -24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{
+            opacity: 0,
+            y: -20,
+            transition: { duration: 0.22, ease: [0.32, 0, 0.67, 0] },
+          }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#171717] px-5 py-6 text-[#FFFFFF] sm:px-10 sm:py-8 lg:px-16 lg:py-9"
         >
           {/* Top Navigation Header Strip */}

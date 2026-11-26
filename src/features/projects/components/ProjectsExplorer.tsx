@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, type JSX } from "react";
+import { useEffect, useMemo, useState, type JSX } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   parseAsString,
@@ -55,8 +55,13 @@ export function ProjectsExplorer(): JSX.Element {
     );
   }, [activeProjectParam]);
 
+  const [hasOpenedModal, setHasOpenedModal] = useState(false);
+
   useEffect(() => {
     setSelectedProjectId(selectedProject ? selectedProject.id : null);
+    if (selectedProject) {
+      setHasOpenedModal(true);
+    }
   }, [selectedProject, setSelectedProjectId]);
 
   const filteredProjects = useMemo(() => {
@@ -145,8 +150,8 @@ export function ProjectsExplorer(): JSX.Element {
         </AnimatePresence>
       </div>
 
-      {/* Lazy-Loaded Off-Screen Project Detail Modal */}
-      {selectedProject ? (
+      {/* Lazy-Loaded Off-Screen Project Detail Modal with Full Enter & Exit Animations */}
+      {hasOpenedModal ? (
         <LazyProjectModal
           project={selectedProject}
           onClose={handleCloseModal}

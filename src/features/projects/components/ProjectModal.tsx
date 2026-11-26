@@ -1,6 +1,6 @@
 "use client";
 
-import type { JSX } from "react";
+import { useRef, type JSX } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
@@ -31,24 +31,31 @@ export default function ProjectModal({
   onClose,
 }: ProjectModalProps): JSX.Element {
   const openContact = useUiStore((s) => s.openContact);
+  const previousProjectRef = useRef<ProjectItem | null>(project);
+
+  if (project) {
+    previousProjectRef.current = project;
+  }
+
+  const activeProject = project ?? previousProjectRef.current;
 
   return (
     <Modal
       isOpen={Boolean(project)}
       onClose={onClose}
-      title={project?.title ?? "PROJECT DOSSIER"}
-      badge={project ? `${project.code} // ${project.category}` : undefined}
+      title={activeProject?.title ?? "PROJECT DOSSIER"}
+      badge={activeProject ? `${activeProject.code} // ${activeProject.category}` : undefined}
     >
-      {project ? (
+      {activeProject ? (
         <div className="space-y-5 sm:space-y-6">
           <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#1C1C1C] bg-[#1C1C1C]">
             <Image
-              src={project.imageSrc}
-              alt={project.imageAlt}
+              src={activeProject.imageSrc}
+              alt={activeProject.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 860px"
               placeholder="blur"
-              blurDataURL={project.blurDataURL}
+              blurDataURL={activeProject.blurDataURL}
               className="object-cover grayscale contrast-125"
             />
           </div>
@@ -59,7 +66,7 @@ export default function ProjectModal({
                 CLIENT AUTHORITY
               </span>
               <span className="font-bold text-[#1C1C1C] uppercase">
-                {project.client}
+                {activeProject.client}
               </span>
             </div>
             <div>
@@ -67,7 +74,7 @@ export default function ProjectModal({
                 DEPLOYMENT SECTOR
               </span>
               <span className="font-bold text-[#1C1C1C] uppercase">
-                {project.location}
+                {activeProject.location}
               </span>
             </div>
             <div>
@@ -75,13 +82,13 @@ export default function ProjectModal({
                 COMPLETION YEAR
               </span>
               <span className="font-bold text-[#1C1C1C] uppercase">
-                {project.year}
+                {activeProject.year}
               </span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-            {project.metrics.map((metric) => (
+            {activeProject.metrics.map((metric) => (
               <div
                 key={metric.label}
                 className="on-terracotta bg-[#E65132] p-3.5 text-[#FFFFFF] sm:p-4"
@@ -102,7 +109,7 @@ export default function ProjectModal({
                 ARCHITECTURAL &amp; SYSTEMS BRIEF
               </h3>
               <p className="mt-2 font-mono text-xs leading-relaxed text-[#1C1C1C]/85">
-                {project.architecturalBrief}
+                {activeProject.architecturalBrief}
               </p>
             </div>
 
@@ -111,7 +118,7 @@ export default function ProjectModal({
                 DELIVERED INFRASTRUCTURE
               </h3>
               <ul className="mt-2 space-y-2 font-mono text-xs text-[#1C1C1C]">
-                {project.deliverables.map((item, idx) => (
+                {activeProject.deliverables.map((item, idx) => (
                   <li
                     key={item}
                     className="flex items-center gap-2.5 border border-[#C8C8C8] bg-[#FFFFFF] px-3 py-2"
@@ -135,7 +142,7 @@ export default function ProjectModal({
               chamfer
               className="w-full sm:w-auto"
               onClick={() => {
-                const scope = mapCategoryToScope(project.category);
+                const scope = mapCategoryToScope(activeProject.category);
                 onClose();
                 openContact(scope);
               }}
