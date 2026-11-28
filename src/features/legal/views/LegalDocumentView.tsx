@@ -154,7 +154,7 @@ export function LegalDocumentView({
       </section>
 
       {/* Stepped Transition Seam into Shared SplitFooter */}
-      <div className="bg-[#1C1C1C]">
+      <div className="bg-canvas">
         <div className="relative z-20 flex h-5 w-full items-end sm:h-7">
           <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%]" />
           <div
@@ -163,7 +163,7 @@ export function LegalDocumentView({
             aria-hidden="true"
           />
           <div
-            className="h-[4px] flex-1 bg-[#FFFFFF] sm:h-[5px]"
+            className="flex-1 bg-[#FFFFFF] h-[3px]"
             aria-hidden="true"
           />
         </div>

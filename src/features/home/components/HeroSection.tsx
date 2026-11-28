@@ -66,29 +66,35 @@ export function HeroSection(): JSX.Element {
       <div className="relative mx-auto max-w-[1920px] md:h-[780px] lg:h-[940px] xl:h-[1050px]">
         {/* Vertical 1px structural grid line at 60% (md) / 62.5% (lg+) */}
         <div
-          className="pointer-events-none absolute top-0 bottom-0 z-20 hidden w-px bg-[#FFFFFF]/65 md:left-[60%] md:block lg:left-[62.5%]"
+          className="pointer-events-none absolute top-0 bottom-0 z-20 hidden w-px bg-[#FFFFFF]/40 md:left-[60%] md:block lg:left-[62.5%]"
           aria-hidden="true"
         />
 
         {/* Upper Horizontal 1px structural grid line meeting the top edge of the #69984b polygon */}
         <div
-          className="pointer-events-none absolute right-0 left-0 z-20 hidden h-px bg-[#FFFFFF]/60 md:top-[165px] md:block lg:top-[215px] xl:top-[250px]"
+          className="pointer-events-none absolute right-0 left-0 z-20 hidden h-px bg-[#FFFFFF]/40 md:top-[165px] md:block lg:top-[215px] xl:top-[250px]"
           aria-hidden="true"
         />
 
         {/* Upper Full-Bleed Monochrome Brutalist Concrete Monument Photo */}
-        <div className="relative h-[260px] w-full overflow-hidden bg-[#C8C8C8] sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
-          <Image
-            src="/images/hero-brutalist.jpg"
-            alt="Monochrome brutalist board-formed concrete monument"
-            fill
-            priority
-            fetchPriority="high"
-            quality={85}
-            sizes="100vw"
-            placeholder="blur"
-            blurDataURL={MONOCHROME_BLUR_DATA_URL}
-            className="object-cover object-center grayscale contrast-115"
+        <div className="relative h-[260px] w-full overflow-hidden bg-charcoal sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
+          <div
+            aria-hidden="true"
+            style={{
+              backgroundImage: `url('/images/noise-transparent.png')`,
+              backgroundRepeat: "repeat",
+              backgroundSize: "auto",
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full grayscale contrast-115"
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              backgroundImage: `url('/images/e.svg')`,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full  sm:bg-[length:220px_auto] md:bg-auto md:bg-repeat grayscale contrast-115"
           />
         </div>
 

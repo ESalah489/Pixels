@@ -48,15 +48,16 @@ export default function ProjectModal({
     >
       {activeProject ? (
         <div className="space-y-5 sm:space-y-6">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#1C1C1C] bg-[#1C1C1C]">
+          <div className="relative w-full overflow-hidden bg-[#1C1C1C]">
             <Image
               src={activeProject.imageSrc}
               alt={activeProject.imageAlt}
-              fill
+              width={0}
+              height={0}
               sizes="(max-width: 1024px) 100vw, 860px"
               placeholder="blur"
               blurDataURL={activeProject.blurDataURL}
-              className="object-cover grayscale contrast-125"
+              className="h-auto w-full object-cover contrast-125"
             />
           </div>
 

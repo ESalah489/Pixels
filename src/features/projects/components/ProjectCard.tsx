@@ -32,19 +32,18 @@ export function ProjectCard({
         as="article"
         chamfer="tr-bl"
         chamferSize="24px"
-        className="group flex h-full flex-col border border-[#1C1C1C] bg-[#FFFFFF] transition-all duration-200 hover:border-terracotta hover:shadow-lg"
+        className="group flex h-full flex-col  bg-[#FFFFFF] transition-all duration-200 hover:border-terracotta hover:shadow-lg"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#1C1C1C] bg-[#1C1C1C]">
+        <div className="relative aspect-[2/1] w-full overflow-hidden  bg-[#1C1C1C]">
           <Image
             src={project.imageSrc}
             alt={project.imageAlt}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            sizes="(max-width: 768px) 70vw, (max-width: 1280px) 50vw, 33vw"
             placeholder="blur"
             blurDataURL={project.blurDataURL}
-            className="object-cover grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
+            className="  contrast-125 transition-transform duration-500 group-hover:scale-105"
           />
-
           <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span className="bg-[#1C1C1C] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.code}

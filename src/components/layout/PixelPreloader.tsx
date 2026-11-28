@@ -674,9 +674,9 @@ export function PixelPreloader(): JSX.Element | null {
               PIXELS // MATRIX_BUILD
             </span>
           </div>
-          <div className="hidden sm:block text-[#666666]">
+          {/* <div className="hidden sm:block text-[#666666]">
             LAT: 30.0444° N / LON: 31.2357° E
-          </div>
+          </div> */}
           <button
             type="button"
             onClick={dismiss}
@@ -790,10 +790,10 @@ export function PixelPreloader(): JSX.Element | null {
 
           <div className="text-right">
             <div className="text-[#A0A0A0] font-semibold">
-              BRUTALIST DIGITAL STUDIO
+              SOFTWARE COPANY
             </div>
             <div className="text-[10px] text-[#555555]">
-              ZÜRICH // CAIRO — EST. 2026
+              EGYPT // CAIRO — EST. 2026
             </div>
           </div>
         </footer>

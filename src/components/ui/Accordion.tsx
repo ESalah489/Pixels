@@ -32,14 +32,14 @@ export function Accordion({
         const panelId = `accordion-panel-${item.id}`;
 
         return (
-          <div key={item.id} className="bg-[#F4F4F2]">
+          <div key={item.id} className="bg-[#F4F4F2] ">
             <h3>
               <button
                 id={triggerId}
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => onSelect(item.id)}
+                onClick={() => onSelect(isOpen ? "" : item.id)}
                 className={cn(
                   "group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-7 sm:py-6",
                   isOpen

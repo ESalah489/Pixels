@@ -38,13 +38,13 @@ export function ProjectsSection(): JSX.Element {
         >
           <SectionHeader
             index="04"
-            eyebrow="DEPLOYED INFRASTRUCTURE"
-            title="FEATURED ARCHITECTURAL & DIGITAL WORKS."
-            description="Filter verified deployments across commercial developments, heavy industrial telemetry, and modular digital design systems."
+            eyebrow="DEPLOYED PROJECTS"
+            title="GOOD IDEAS. GREAT EXECUTION."
+            description="A collection of websites, applications, brand identities, and creative work built through thoughtful design, technology, and attention to detail."
           />
 
           <p className="font-mono text-xs tracking-[0.16em] text-[#1C1C1C]/70 uppercase">
-            DEEP-LINKABLE FILTER STATE // PARAMSYNC ENGINE
+            OUR WORK // SELECTED PROJECTS
           </p>
         </div>
 

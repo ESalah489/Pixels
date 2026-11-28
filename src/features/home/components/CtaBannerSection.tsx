@@ -18,13 +18,13 @@ export function CtaBannerSection(): JSX.Element {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/cta-architecture.jpg"
+          src="/images/looking.jpg"
           alt=""
           fill
           sizes="100vw"
           placeholder="blur"
           blurDataURL={MONOCHROME_BLUR_DATA_URL}
-          className="object-cover object-center opacity-75 grayscale contrast-125"
+          className="object-cover  object-[center_35%] opacity-75 grayscale contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1C1C]/45 via-[#1C1C1C]/35 to-[#141414]/80" />
       </div>
@@ -46,8 +46,7 @@ export function CtaBannerSection(): JSX.Element {
           className="max-w-sm"
         >
           <p className="font-mono text-[11px] leading-[1.7] tracking-[0.12em] text-[#FFFFFF]/90 uppercase sm:text-xs">
-            COMMITTED TO DELIVERING QUALITY, SAFETY, AND LONG-TERM VALUE FROM
-            GROUNDBREAKING TO COMPLETION.
+            WE COMBINE CREATIVE THINKING, STRATEGIC DESIGN, AND SMART TECHNOLOGY TO BUILD WHAT&apos;S NEXT.
           </p>
         </motion.div>
 
@@ -63,11 +62,7 @@ export function CtaBannerSection(): JSX.Element {
             id="cta-heading"
             className="max-w-3xl font-display text-3xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl xl:text-[60px]"
           >
-            BUILD WITH AN
-            <br />
-            INDUSTRIALIZED AND DIGITAL
-            <br />
-            SYSTEM
+            LET&apos;S TURN YOUR <br />  IDEAS INTO SOMETHING <br /> EXTRAORDINARY.
           </h2>
 
           <div className="mt-6 sm:mt-7">
@@ -85,9 +80,9 @@ export function CtaBannerSection(): JSX.Element {
       </div>
 
       {/* Diagonal Stepped Bottom Transition Seam into SplitFooter */}
-      <div className="relative z-20 flex h-5 w-full items-end sm:h-7">
+      <div className="relative z-20 flex h-5 w-full  items-end sm:h-7">
         {/* Left Elevated #69984b Terrace */}
-        <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%]" />
+        <div className="h-full w-[42%] bg-terracotta sm:w-[38.2%] " />
         {/* 45-Degree Diagonal Chamfer Step Down */}
         <div
           className="h-5 w-5 shrink-0 bg-terracotta sm:h-7 sm:w-7"
@@ -95,10 +90,10 @@ export function CtaBannerSection(): JSX.Element {
           aria-hidden="true"
         />
         {/* Crisp White Horizontal Top Rule Extending to Right Edge */}
-        <div
-          className="h-[4px] flex-1 bg-[#FFFFFF] sm:h-[5px]"
+        {/* <div
+          className=" flex-1 bg-[#FFFFFF] h-[3px]"
           aria-hidden="true"
-        />
+        /> */}
       </div>
     </section>
   );

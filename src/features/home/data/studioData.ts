@@ -12,7 +12,7 @@ export const STATS_METRICS: readonly StatMetric[] = [
     numericTarget: 3,
     suffix: "+",
     label: "PROJECTS DELIVERED",
-    sublabel: "DIGITAL SOLUTIONS BUILT FOR BUSINESSES",
+    sublabel: "DIGITAL SOLUTIONS FOR BUSINESSES",
   },
   {
     id: "stat-experience",
@@ -120,7 +120,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "BRAND IDENTITY // VISUAL POSITIONING // PURPOSE-LED STRATEGY",
-    imageSrc: "/images/principle-01.jpg",
+    imageSrc: "/images/principle-01.png",
     imageAlt:
       "Minimalist geometric composition representing brand identity and strategic foundation",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -142,7 +142,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "UI/UX SYSTEMS // USER FLOWS // RESPONSIVE INTERFACES",
-    imageSrc: "/images/principle-02.jpg",
+    imageSrc: "/images/principle-02.png",
     imageAlt:
       "Minimalist structured grid representing UI/UX layout hierarchy and precision",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -164,7 +164,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "WEB & APP DEVELOPMENT // CLEAN ARCHITECTURE // SCALABLE PERFORMANCE",
-    imageSrc: "/images/principle-03.jpg",
+    imageSrc: "/images/principle-03.png",
     imageAlt:
       "Minimalist modular blocks representing scalable software architecture and growth",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -186,7 +186,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "COLLABORATIVE WORKFLOW // ITERATIVE DELIVERY // PRODUCTION LAUNCH",
-    imageSrc: "/images/principle-04.jpg",
+    imageSrc: "/images/principle-04.png",
     imageAlt:
       "Minimalist aligned forms representing collaboration and launch readiness",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,

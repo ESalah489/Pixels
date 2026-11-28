@@ -14,7 +14,7 @@ export function StatsPhilosophySection(): JSX.Element {
   const counterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const prefersReducedMotion = useReducedMotion();
   const openContact = useUiStore((s) => s.openContact);
-
+  const chamferCorners = ["br", "bl", "tr", "tl"];
   useEffect(() => {
     if (prefersReducedMotion || !sectionRef.current) return;
 
@@ -83,16 +83,16 @@ export function StatsPhilosophySection(): JSX.Element {
               >
                 <ChamferedBox
                   as="article"
-                  chamfer="tr-bl"
+                  chamfer={chamferCorners[idx]}
                   chamferSize="22px"
-                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-terracotta p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-[210px] sm:p-7"
+                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-terracotta p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-full sm:p-7"
                 >
-                  <div className="flex items-center justify-between border-b border-[#FFFFFF]/35 pb-2.5 font-mono text-[11px] font-bold text-[#FFFFFF] sm:text-xs">
+                  <div className="   flex items-center justify-between border-b border-[#FFFFFF]/35  font-mono text-[11px] font-bold text-[#FFFFFF] sm:text-xs ">
                     <span>METRIC // {stat.index}</span>
                     <span>VERIFIED</span>
                   </div>
 
-                  <div className="my-3 sm:my-4">
+                  <div className="">
                     <span
                       ref={(el) => {
                         counterRefs.current[idx] = el;
@@ -105,7 +105,7 @@ export function StatsPhilosophySection(): JSX.Element {
                     </span>
                   </div>
 
-                  <div>
+                  <div className="">
                     <h3 className="font-display text-sm font-bold tracking-wider text-[#FFFFFF] uppercase sm:text-base">
                       {stat.label}
                     </h3>

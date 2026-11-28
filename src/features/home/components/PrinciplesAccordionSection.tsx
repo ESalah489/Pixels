@@ -9,8 +9,8 @@ import { PRINCIPLES_LIST } from "@/features/home/data/studioData";
 
 export function PrinciplesAccordionSection(): JSX.Element {
   const [activePrincipleId, setActivePrincipleId] = useState<string>(
-    PRINCIPLES_LIST[0].id,
-  );
+  PRINCIPLES_LIST[0]?.id ?? "",
+);
   const prefersReducedMotion = useReducedMotion();
 
   const activePrinciple =
@@ -50,7 +50,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
     <section
       id="principles"
       aria-labelledby="principles-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2]"
+      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] "
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
         {/* Left Dynamic Column: Both Text (Title + Description + Badge) AND Image Update on Tab Click */}
@@ -103,8 +103,8 @@ export function PrinciplesAccordionSection(): JSX.Element {
           <div className="mt-6 sm:mt-8">
             <ChamferedBox
               chamfer="tl-br"
-              chamferSize="26px"
-              className="relative aspect-[4/3] w-full overflow-hidden border border-[#1C1C1C] bg-[#1C1C1C]"
+              chamferSize="0px"
+              className="relative aspect-[4/3] w-full overflow-hidden "
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -140,7 +140,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
         </div>
 
         {/* Right Interactive Accessible Accordion Tabs */}
-        <div className="flex flex-col justify-center p-5 py-12 sm:p-10 lg:col-span-7 lg:p-10 xl:p-12">
+        <div className="flex flex-col p-5 py-12 sm:p-10 lg:col-span-7 lg:p-10 xl:p-12">
           <Accordion
             items={accordionItems}
             activeId={activePrincipleId}

@@ -43,8 +43,8 @@ export function SplitFooter(): JSX.Element {
             </p>
 
             <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#FFFFFF] uppercase sm:text-[15px]">
-              BUILDING STRONGER FOUNDATIONS FOR BUSINESSES, COMMUNITIES, AND
-              FUTURE GROWTH.
+              WE TURN CREATIVE IDEAS INTO DIGITAL EXPERIENCES, SMART SOLUTIONS, AND
+              MEANINGFUL BUSINESS GROWTH.
             </p>
 
             <div>
@@ -236,10 +236,10 @@ export function SplitFooter(): JSX.Element {
           </div>
 
           {/* Bottom Legal & Copyright Divider Row */}
-          <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[rgba(255,255,255,0.35)] pt-5 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#FFFFFF] uppercase sm:mt-12 sm:flex-row sm:items-center sm:text-[11px]">
+          <div className="mt-10 flex flex-col justify-end gap-3 border-t border-[rgba(255,255,255,0.35)] pt-5 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#FFFFFF] uppercase sm:mt-12 sm:flex-row sm:items-center sm:text-[11px]">
             <span>© 2026 PIXELS. ALL RIGHTS RESERVED.</span>
 
-            <div className="flex items-center gap-6">
+            {/* <div className="flex items-center gap-6">
               <Link
                 href="/privacy-policy"
                 className="focus-white text-[#FFFFFF] hover:underline"
@@ -252,7 +252,7 @@ export function SplitFooter(): JSX.Element {
               >
                 TERMS &amp; CONDITIONS
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
