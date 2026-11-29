@@ -9,10 +9,10 @@ export const STATS_METRICS: readonly StatMetric[] = [
   {
     id: "stat-projects",
     index: "01",
-    numericTarget: 3,
+    numericTarget: 7,
     suffix: "+",
     label: "PROJECTS DELIVERED",
-    sublabel: "DIGITAL SOLUTIONS FOR BUSINESSES",
+    sublabel: "SCALABLE DIGITAL SOLUTIONS",
   },
   {
     id: "stat-experience",
@@ -25,18 +25,18 @@ export const STATS_METRICS: readonly StatMetric[] = [
   {
     id: "stat-products",
     index: "03",
-    numericTarget: 4,
+    numericTarget: 10,
     suffix: "+",
-    label: "DIGITAL PRODUCTS",
-    sublabel: "WEBSITES & MOBILE APPLICATIONS",
+    label: "DIGITAL PLATFORMS",
+    sublabel: "WEBSITES & MOBILE EXPERIENCES",
   },
   {
     id: "stat-branding",
     index: "04",
-    numericTarget: 3,
+    numericTarget: 8,
     suffix: "+",
     label: "BRAND IDENTITIES",
-    sublabel: "LOGO DESIGN & VISUAL EXPERIENCES",
+    sublabel: "VISUAL SYSTEMS & DESIGN TOKENS",
   },
 ];
 

@@ -127,7 +127,8 @@ export function Header(): JSX.Element {
             onClick={openMenu}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open studio navigation menu"
-            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 bg-terracotta px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
+            style={{ backgroundColor: "#69984b" }}
+            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#4b6b36] sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
           >
             <span className="text-[#FFFFFF]">MENU</span>
             <span className="flex flex-col gap-[5px]" aria-hidden="true">

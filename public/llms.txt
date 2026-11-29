@@ -2,13 +2,28 @@
 
 > Building with precision. Delivering with confidence. PIXELS is an enterprise digital engineering, architectural visualization, and structural web systems studio crafting zero-compromise digital infrastructure, industrial-grade platforms, and brutalist-geometric brand experiences.
 
+## Core Pages
+
+- [Home & Portfolio Overview](https://pixels-studio.vercel.app/): Main studio overview, structural digital systems, architectural portfolio, interactive case studies, and engineering inquiry portal.
+- [Commercial Architecture Projects](https://pixels-studio.vercel.app/?category=COMMERCIAL): Scalable B2B portals, interactive spatial twins, CAD/BIM web viewers, and commercial enterprise infrastructure.
+- [Industrial Telemetry Projects](https://pixels-studio.vercel.app/?category=INDUSTRIAL): Real-time crane telemetry, supervisory dashboards, automated logistics scheduling, and high-reliability operational control interfaces.
+- [Digital & Systems Projects](https://pixels-studio.vercel.app/?category=DIGITAL): Zero-latency design systems, micro-frontend frameworks, and high-frequency edge platforms.
+- [Privacy Policy](https://pixels-studio.vercel.app/privacy-policy): Studio privacy practices, zero-tracking philosophy, and data protection guidelines.
+- [Terms of Service](https://pixels-studio.vercel.app/terms): Contractual terms, IP transfer policies, and SLA commitments.
+
+## Machine-Readable Resources
+
+- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
+- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
+- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.
+
 ## Studio Identity & Contact Channels
 
 - **Official Name:** PIXELS Digital Engineering & Creative Studio
-- **Primary Email:** PIXLES.INQUIRY@GMAIL.COM
-- **Direct Engineering Desk (Line 01):** +201017244898
-- **Project Operations Desk (Line 02):** +201011654789
-- **Design System:** Brutalist-Geometric Light Mode (`#F4F4F2` Canvas, `#1C1C1C` Charcoal, `#C8C8C8` Concrete, `#69984b` Terracotta Orange)
+- **Primary Email:** [PIXLES.INQUIRY@GMAIL.COM](mailto:PIXLES.INQUIRY@GMAIL.COM)
+- **Direct Engineering Desk (Line 01):** [+201017244898](tel:+201017244898)
+- **Project Operations Desk (Line 02):** [+201011654789](tel:+201011654789)
+- **Design System:** Brutalist-Geometric Light Mode (`#F4F4F2` Canvas, `#1C1C1C` Charcoal, `#C8C8C8` Concrete, `#69984b` Terracotta Green)
 - **Performance Standard:** 100/100 Lighthouse Core Web Vitals (LCP < 1.2s, CLS 0.00, INP < 50ms, WCAG AAA Contrast)
 
 ## Verified Track Record & Metrics
@@ -34,18 +49,9 @@
 
 ## Featured Portfolio Works
 
-- **MONOLITH CIVIC ATRIUM** (`COMMERCIAL` | Cairo / Zurich | 2026): Integrated spatial twin and public visitor portal for a 42,000 m² cantilevered concrete cultural complex.
-- **VORTEX LOGISTICS TERMINAL** (`INDUSTRIAL` | Rotterdam / Alexandria | 2026): Real-time crane telemetry and automated berth scheduling command platform processing 1.4M TEU annually.
-- **KINETIC GRID OS** (`DIGITAL` | Global Edge | 2025): Zero-latency design system and micro-frontend architecture powering 18 enterprise engineering subsidiaries.
-- **AXIS COMMERCIAL TOWER** (`COMMERCIAL` | Dubai / Riyadh | 2025): Interactive leasing matrix, structural sun-path simulator, and investor data room for a 64-story brutalist tower.
-- **HELIOS SOLAR FOUNDRY** (`INDUSTRIAL` | Aswan / Munich | 2025): High-reliability supervisory interface and predictive maintenance engine for a 900MW photovoltaic manufacturing plant.
-- **VECTOR PROTOCOL STUDIO** (`DIGITAL` | London / Cairo | 2026): High-throughput WebAssembly CAD inspection suite and parametric documentation portal.
-
-## Direct Navigation Endpoints
-
-- `/` — Studio Overview, Capabilities, Principles, & URL-Synced Project Archive
-- `/?category=COMMERCIAL` — Commercial Architecture & Enterprise Platforms
-- `/?category=INDUSTRIAL` — Industrial Telemetry & Infrastructure Systems
-- `/?category=DIGITAL` — Digital Systems, Design Systems & Web Engineering
-- `/sitemap.xml` — XML Search Sitemap
-- `/robots.txt` — Search & AI Crawler Directives
+- [Monolith Civic Atrium](https://pixels-studio.vercel.app/?project=monolith-civic-atrium): Commercial spatial twin and public visitor portal for a 42,000 m² cantilevered concrete cultural complex in Cairo / Zurich.
+- [Vortex Logistics Terminal](https://pixels-studio.vercel.app/?project=vortex-logistics-terminal): Industrial crane telemetry and automated berth scheduling command platform processing 1.4M TEU annually.
+- [Kinetic Grid OS](https://pixels-studio.vercel.app/?project=kinetic-grid-os): Digital zero-latency design system and micro-frontend architecture powering 18 enterprise engineering subsidiaries.
+- [Axis Commercial Tower](https://pixels-studio.vercel.app/?project=axis-commercial-tower): Commercial interactive leasing matrix, structural sun-path simulator, and investor data room for a 64-story brutalist tower.
+- [Helios Solar Foundry](https://pixels-studio.vercel.app/?project=helios-solar-foundry): Industrial high-reliability supervisory interface and predictive maintenance engine for a 900MW photovoltaic plant.
+- [Vector Protocol Studio](https://pixels-studio.vercel.app/?project=vector-protocol-studio): Digital high-throughput WebAssembly CAD inspection suite and parametric documentation portal.

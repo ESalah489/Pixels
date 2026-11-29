@@ -2,7 +2,7 @@
 
 import { useRef, type JSX } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useUiStore } from "@/store/useUiStore";
@@ -17,12 +17,14 @@ function mapCategoryToScope(
   category: ProjectItem["category"]
 ): ProjectScopeOption {
   switch (category) {
-    case "COMMERCIAL":
-      return "COMMERCIAL_INFRASTRUCTURE";
-    case "INDUSTRIAL":
-      return "INDUSTRIAL_TELEMETRY";
-    case "DIGITAL":
-      return "STRUCTURAL_WEB_PLATFORM";
+    case "WEBSITE DEVELOPMENT":
+      return "WEB_DEVELOPMENT";
+    case "MOBILE APPS":
+      return "MOBILE_DEVELOPMENT";
+    case "UI/UX DESIGN":
+      return "UIUX_DESIGN";
+    case "BRANDING & IDENTITY":
+      return "BRANDING_IDENTITY";
   }
 }
 
@@ -61,7 +63,7 @@ export default function ProjectModal({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-y border-[#1C1C1C] py-4 font-mono text-xs sm:grid-cols-3 sm:gap-4">
+          <div className="grid grid-cols-1 gap-3 border-y border-[#1C1C1C] py-4 font-mono text-xs sm:grid-cols-4 sm:gap-4">
             <div>
               <span className="block text-[10px] tracking-[0.16em] text-[#1C1C1C]/60 uppercase">
                 CLIENT AUTHORITY
@@ -85,6 +87,24 @@ export default function ProjectModal({
               <span className="font-bold text-[#1C1C1C] uppercase">
                 {activeProject.year}
               </span>
+            </div>
+            <div>
+              <span className="block text-[10px] tracking-[0.16em] text-[#1C1C1C]/60 uppercase">
+                LIVE DEMO
+              </span>
+              {activeProject.demoUrl ? (
+                <a
+                  href={activeProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-terracotta hover:underline uppercase"
+                >
+                  <span>LAUNCH DEMO</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="font-mono text-[#1C1C1C]/50 uppercase">PRIVATE</span>
+              )}
             </div>
           </div>
 
@@ -116,7 +136,7 @@ export default function ProjectModal({
 
             <div>
               <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
-                DELIVERED INFRASTRUCTURE
+                SYSTEM DELIVERABLES &amp; SCOPE
               </h3>
               <ul className="mt-2 space-y-2 font-mono text-xs text-[#1C1C1C]">
                 {activeProject.deliverables.map((item, idx) => (
@@ -138,19 +158,32 @@ export default function ProjectModal({
             <p className="font-mono text-xs text-[#1C1C1C]/75">
               Need comparable precision for an upcoming deployment?
             </p>
-            <Button
-              variant="terracotta"
-              chamfer
-              className="w-full sm:w-auto"
-              onClick={() => {
-                const scope = mapCategoryToScope(activeProject.category);
-                onClose();
-                openContact(scope);
-              }}
-            >
-              <span className="text-[#FFFFFF]">COMMISSION SIMILAR SYSTEM</span>
-              <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
-            </Button>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              {activeProject.demoUrl ? (
+                <a
+                  href={activeProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-white inline-flex h-11 w-full sm:w-auto cursor-pointer items-center justify-center gap-2 border border-[#1C1C1C] bg-[#FFFFFF] px-5 font-mono text-xs font-bold tracking-[0.14em] text-[#1C1C1C] uppercase transition-colors duration-200 hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
+                >
+                  <span>VIEW LIVE DEMO</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
+              <Button
+                variant="terracotta"
+                chamfer
+                className="w-full sm:w-auto"
+                onClick={() => {
+                  const scope = mapCategoryToScope(activeProject.category);
+                  onClose();
+                  openContact(scope);
+                }}
+              >
+                <span className="text-[#FFFFFF]">COMMISSION SIMILAR SYSTEM</span>
+                <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </div>
       ) : null}

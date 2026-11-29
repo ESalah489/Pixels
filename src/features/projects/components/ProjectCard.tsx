@@ -3,7 +3,7 @@
 import type { JSX } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import type { ProjectItem } from "@/types";
 
@@ -48,7 +48,10 @@ export function ProjectCard({
             <span className="bg-[#1C1C1C] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.code}
             </span>
-            <span className="bg-terracotta px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
+            <span
+              style={{ backgroundColor: "#69984b" }}
+              className="px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase"
+            >
               {project.category}
             </span>
           </div>
@@ -84,18 +87,37 @@ export function ProjectCard({
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => onInspect(project)}
-              aria-label={`Inspect technical dossier for ${project.title}`}
-              className="focus-white inline-flex h-11 w-full cursor-pointer items-center justify-between bg-[#1C1C1C] px-4 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 group-hover:bg-terracotta"
-            >
-              <span className="text-[#FFFFFF]">INSPECT DOSSIER</span>
-              <ArrowUpRight
-                className="h-4 w-4 text-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onInspect(project)}
+                aria-label={`Inspect technical dossier for ${project.title}`}
+                className="focus-white flex-1 inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 bg-[#1C1C1C] px-3 font-mono text-xs font-bold tracking-[0.12em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#2a2a2a]"
+              >
+                <span>DOSSIER</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </button>
+
+              {project.demoUrl ? (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Launch live demo for ${project.title}`}
+                  style={{ backgroundColor: "#69984b" }}
+                  className="focus-white on-terracotta flex-1 inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 px-3 font-mono text-xs font-bold tracking-[0.12em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#4b6b36]"
+                >
+                  <span className="text-[#FFFFFF]">LIVE DEMO</span>
+                  <ExternalLink
+                    className="h-3.5 w-3.5 text-[#FFFFFF] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
       </ChamferedBox>

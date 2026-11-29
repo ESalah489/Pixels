@@ -20,7 +20,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   isMenuOpen: false,
   isContactOpen: false,
   selectedProjectId: null,
-  prefilledScope: "STRUCTURAL_WEB_PLATFORM",
+  prefilledScope: "WEB_DEVELOPMENT",
   openMenu: (): void =>
     set({
       isMenuOpen: true,

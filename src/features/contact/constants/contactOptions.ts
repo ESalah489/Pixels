@@ -1,29 +1,32 @@
 import type { SelectOptionItem } from "@/components/ui/Input";
 
-export const DEFAULT_BUDGET_BRACKET = "$35K - $75K";
+export const DEFAULT_BUDGET_BRACKET = "$15K - $35K";
 
 export const CONTACT_SCOPE_OPTIONS: readonly SelectOptionItem[] = [
   {
-    value: "STRUCTURAL_WEB_PLATFORM",
-    label: "01 // STRUCTURAL WEB PLATFORM (NEXT.JS)",
+    value: "WEB_DEVELOPMENT",
+    label: "01 // WEB DEVELOPMENT & PLATFORMS",
   },
   {
-    value: "COMMERCIAL_INFRASTRUCTURE",
-    label: "02 // COMMERCIAL PORTAL & CONFIGURATOR",
+    value: "MOBILE_DEVELOPMENT",
+    label: "02 // MOBILE APP DEVELOPMENT (IOS & ANDROID)",
   },
   {
-    value: "INDUSTRIAL_TELEMETRY",
-    label: "03 // INDUSTRIAL TELEMETRY & OPS UI",
+    value: "UIUX_DESIGN",
+    label: "03 // UI/UX DESIGN & DESIGN SYSTEMS",
   },
   {
-    value: "ARCHITECTURAL_BRAND_SYSTEM",
-    label: "04 // BRUTALIST DESIGN SYSTEM & IDENTITY",
+    value: "BRANDING_IDENTITY",
+    label: "04 // BRANDING & VISUAL IDENTITY",
   },
 ];
 
 export const CONTACT_BUDGET_OPTIONS: readonly SelectOptionItem[] = [
-  { value: "$15K - $35K", label: "TIER 01 // $15,000 – $35,000" },
-  { value: "$35K - $75K", label: "TIER 02 // $35,000 – $75,000" },
-  { value: "$75K - $150K", label: "TIER 03 // $75,000 – $150,000" },
-  { value: "$150K+ ENTERPRISE", label: "TIER 04 // $150,000+ ENTERPRISE" },
+  { value: "$5K - $15K", label: "TIER 01 // $5,000 – $15,000 (STARTUP / MVP)" },
+  {
+    value: "$15K - $35K",
+    label: "TIER 02 // $15,000 – $35,000 (GROWTH PLATFORM)",
+  },
+  { value: "$35K - $75K", label: "TIER 03 // $35,000 – $75,000 (ENTERPRISE)" },
+  { value: "$75K+ CUSTOM", label: "TIER 04 // $75,000+ (FULL TRANSFORMATION)" },
 ];
