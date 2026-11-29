@@ -28,6 +28,23 @@
     var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Explicit Brand Green (#69984b) Utility Overrides */
+.bg-terracotta {
+  background-color: #69984b !important;
+}
+
+.text-terracotta {
+  color: #69984b !important;
+}
+
+.border-terracotta {
+  border-color: #69984b !important;
+}
+
+.hover\:bg-bhover:hover {
+  background-color: #4b6b36 !important;
+}
+
 *,
 *::before,
 *::after {
@@ -132,64 +149,78 @@ body {
 
 /* 45-degree Chamfered Corner Utilities */
 .chamfer-tl {
-  clip-path: polygon(var(--chamfer-size, 24px) 0,
-      100% 0,
-      100% 100%,
-      0 100%,
-      0 var(--chamfer-size, 24px));
+  clip-path: polygon(
+    var(--chamfer-size, 24px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--chamfer-size, 24px)
+  );
 }
 
 .chamfer-tr {
-  clip-path: polygon(0 0,
-      calc(100% - var(--chamfer-size, 24px)) 0,
-      100% var(--chamfer-size, 24px),
-      100% 100%,
-      0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-size, 24px)) 0,
+    100% var(--chamfer-size, 24px),
+    100% 100%,
+    0 100%
+  );
 }
 
 .chamfer-br {
-  clip-path: polygon(0 0,
-      100% 0,
-      100% calc(100% - var(--chamfer-size, 24px)),
-      calc(100% - var(--chamfer-size, 24px)) 100%,
-      0 100%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-size, 24px)),
+    calc(100% - var(--chamfer-size, 24px)) 100%,
+    0 100%
+  );
 }
 
 .chamfer-bl {
-  clip-path: polygon(0 0,
-      100% 0,
-      100% 100%,
-      var(--chamfer-size, 24px) 100%,
-      0 calc(100% - var(--chamfer-size, 24px)));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--chamfer-size, 24px) 100%,
+    0 calc(100% - var(--chamfer-size, 24px))
+  );
 }
 
 .chamfer-tl-br {
-  clip-path: polygon(var(--chamfer-size, 24px) 0,
-      100% 0,
-      100% calc(100% - var(--chamfer-size, 24px)),
-      calc(100% - var(--chamfer-size, 24px)) 100%,
-      0 100%,
-      0 var(--chamfer-size, 24px));
+  clip-path: polygon(
+    var(--chamfer-size, 24px) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-size, 24px)),
+    calc(100% - var(--chamfer-size, 24px)) 100%,
+    0 100%,
+    0 var(--chamfer-size, 24px)
+  );
 }
 
 .chamfer-tr-bl {
-  clip-path: polygon(0 0,
-      calc(100% - var(--chamfer-size, 24px)) 0,
-      100% var(--chamfer-size, 24px),
-      100% 100%,
-      var(--chamfer-size, 24px) 100%,
-      0 calc(100% - var(--chamfer-size, 24px)));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-size, 24px)) 0,
+    100% var(--chamfer-size, 24px),
+    100% 100%,
+    var(--chamfer-size, 24px) 100%,
+    0 calc(100% - var(--chamfer-size, 24px))
+  );
 }
 
 .chamfer-all {
-  clip-path: polygon(var(--chamfer-size, 20px) 0,
-      calc(100% - var(--chamfer-size, 20px)) 0,
-      100% var(--chamfer-size, 20px),
-      100% calc(100% - var(--chamfer-size, 20px)),
-      calc(100% - var(--chamfer-size, 20px)) 100%,
-      var(--chamfer-size, 20px) 100%,
-      0 calc(100% - var(--chamfer-size, 20px)),
-      0 var(--chamfer-size, 20px));
+  clip-path: polygon(
+    var(--chamfer-size, 20px) 0,
+    calc(100% - var(--chamfer-size, 20px)) 0,
+    100% var(--chamfer-size, 20px),
+    100% calc(100% - var(--chamfer-size, 20px)),
+    calc(100% - var(--chamfer-size, 20px)) 100%,
+    var(--chamfer-size, 20px) 100%,
+    0 calc(100% - var(--chamfer-size, 20px)),
+    0 var(--chamfer-size, 20px)
+  );
 }
 
 /* Technical Blueprint Overlays */
@@ -215,7 +246,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

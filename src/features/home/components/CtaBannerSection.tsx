@@ -18,13 +18,13 @@ export function CtaBannerSection(): JSX.Element {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/looking.jpg"
-          alt=""
+          src="/images/cta-architecture.jpg"
+          alt="Brutalist architectural perspective"
           fill
           sizes="100vw"
           placeholder="blur"
           blurDataURL={MONOCHROME_BLUR_DATA_URL}
-          className="object-cover  object-[center_35%] opacity-75 grayscale contrast-125"
+          className="object-cover object-center opacity-75 grayscale contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1C1C]/45 via-[#1C1C1C]/35 to-[#141414]/80" />
       </div>
@@ -71,7 +71,9 @@ export function CtaBannerSection(): JSX.Element {
               whileHover={prefersReducedMotion ? undefined : { y: -2 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
               onClick={() => openContact()}
-              className="focus-white inline-flex h-12 w-full cursor-pointer items-center justify-center bg-terracotta px-8 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:w-auto"
+              aria-label="Start a project with PIXELS studio"
+              style={{ backgroundColor: "#69984b" }}
+              className="focus-white inline-flex h-12 w-full cursor-pointer items-center justify-center px-8 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#4b6b36] sm:w-auto"
             >
               <span className="text-[#FFFFFF]">START A PROJECT</span>
             </motion.button>

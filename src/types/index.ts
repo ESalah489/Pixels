@@ -1,4 +1,9 @@
-export type ProjectCategory = "ALL" | "COMMERCIAL" | "INDUSTRIAL" | "DIGITAL";
+export type ProjectCategory =
+  | "ALL"
+  | "WEBSITE DEVELOPMENT"
+  | "MOBILE APPS"
+  | "UI/UX DESIGN"
+  | "BRANDING & IDENTITY";
 
 export type ConcreteProjectCategory = Exclude<ProjectCategory, "ALL">;
 
@@ -22,6 +27,7 @@ export interface ProjectItem {
   readonly imageSrc: string;
   readonly imageAlt: string;
   readonly blurDataURL: string;
+  readonly demoUrl?: string;
 }
 
 export interface StatMetric {
@@ -73,10 +79,10 @@ export interface NavItem {
 }
 
 export type ProjectScopeOption =
-  | "STRUCTURAL_WEB_PLATFORM"
-  | "COMMERCIAL_INFRASTRUCTURE"
-  | "INDUSTRIAL_TELEMETRY"
-  | "ARCHITECTURAL_BRAND_SYSTEM";
+  | "WEB_DEVELOPMENT"
+  | "MOBILE_DEVELOPMENT"
+  | "UIUX_DESIGN"
+  | "BRANDING_IDENTITY";
 
 export interface ContactFormValues {
   name: string;

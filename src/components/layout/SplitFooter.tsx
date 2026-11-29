@@ -107,6 +107,7 @@ export function SplitFooter(): JSX.Element {
                 type="button"
                 aria-expanded={isMobileLinksOpen}
                 aria-controls="mobile-quick-links-panel"
+                aria-label="Toggle navigation quick links menu"
                 onClick={() => setIsMobileLinksOpen((prev) => !prev)}
                 className="focus-white flex w-full cursor-pointer items-center justify-between py-4 text-left font-display text-sm font-bold tracking-[0.12em] text-[#FFFFFF] uppercase"
               >
@@ -149,6 +150,7 @@ export function SplitFooter(): JSX.Element {
                           {item.action === "contact" ? (
                             <button
                               type="button"
+                              aria-label={item.label}
                               onClick={() => {
                                 setIsMobileLinksOpen(false);
                                 openContact();
@@ -188,6 +190,7 @@ export function SplitFooter(): JSX.Element {
                     {item.action === "contact" ? (
                       <button
                         type="button"
+                        aria-label={item.label}
                         onClick={() => openContact()}
                         className="focus-white flex w-full cursor-pointer items-center py-4 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
                       >

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   legalName: "PIXELS Digital Engineering & Creative Studio",
   tagline: "BUILDING WITH PRECISION. DELIVERING WITH CONFIDENCE.",
   description:
-    "PIXELS is an enterprise brutalist-geometric digital engineering and creative architectural studio building high-precision web platforms, industrial telemetry interfaces, and scalable commercial systems.",
+    "PIXELS is a brutalist-geometric digital design and software engineering studio building high-performance web platforms, mobile applications, and distinctive brand identities.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pixels-studio.vercel.app",
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
@@ -30,14 +30,26 @@ export function buildRootMetadata(): Metadata {
       "Digital Engineering Studio",
       "Brutalist Geometric Design",
       "Next.js Enterprise Architecture",
-      "Architectural Visualization & Web Systems",
-      "Industrial Telemetry UI",
+      "Web Application Development",
+      "Mobile App Development",
+      "UI/UX Design Systems",
+      "Brand Identity & Strategy",
       "Creative Engineering Agency",
     ],
     authors: [{ name: SITE_CONFIG.legalName, url: SITE_CONFIG.url }],
     creator: SITE_CONFIG.legalName,
     publisher: SITE_CONFIG.legalName,
     manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [
+        { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      ],
+    },
     alternates: {
       canonical: "/",
     },

@@ -538,7 +538,7 @@ export function PixelPreloader(): JSX.Element | null {
           __html: `
             @keyframes pixelPopOrange {
               0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }
-              100% { background-color: #69984b; box-shadow: 0 0 9px rgba(230, 81, 50, 0.75); }
+              100% { background-color: #69984b; box-shadow: 0 0 9px rgba(105, 152, 75, 0.75); }
             }
             @keyframes pixelPopWhite {
               0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }

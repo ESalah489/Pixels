@@ -5,10 +5,10 @@ export const PROJECT_SCOPE_VALUES: readonly [
   ProjectScopeOption,
   ...ProjectScopeOption[],
 ] = [
-  "STRUCTURAL_WEB_PLATFORM",
-  "COMMERCIAL_INFRASTRUCTURE",
-  "INDUSTRIAL_TELEMETRY",
-  "ARCHITECTURAL_BRAND_SYSTEM",
+  "WEB_DEVELOPMENT",
+  "MOBILE_DEVELOPMENT",
+  "UIUX_DESIGN",
+  "BRANDING_IDENTITY",
 ];
 
 const HTML_ESCAPE_MAP: Readonly<Record<string, string>> = {

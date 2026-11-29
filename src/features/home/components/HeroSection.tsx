@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type JSX } from "react";
-import Image from "next/image";
-import { MONOCHROME_BLUR_DATA_URL } from "@/features/home/data/studioData";
 import { ensureGsapRegistered } from "@/lib/gsap-registry";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { InteractivePixelHero } from "./InteractivePixelHero";
 
 /**
  * Split architectural polygon for md+ (768px -> 1920px):
@@ -60,42 +59,14 @@ export function HeroSection(): JSX.Element {
     <section
       id="top"
       ref={rootRef}
-      aria-label="PIXELS Studio Hero"
       className="relative overflow-hidden bg-[#1C1C1C]"
+      aria-label="PIXELS Studio Hero"
     >
       <div className="relative mx-auto max-w-[1920px] md:h-[780px] lg:h-[940px] xl:h-[1050px]">
-        {/* Vertical 1px structural grid line at 60% (md) / 62.5% (lg+) */}
-        <div
-          className="pointer-events-none absolute top-0 bottom-0 z-20 hidden w-px bg-[#FFFFFF]/40 md:left-[60%] md:block lg:left-[62.5%]"
-          aria-hidden="true"
-        />
 
-        {/* Upper Horizontal 1px structural grid line meeting the top edge of the #69984b polygon */}
-        <div
-          className="pointer-events-none absolute right-0 left-0 z-20 hidden h-px bg-[#FFFFFF]/40 md:top-[165px] md:block lg:top-[215px] xl:top-[250px]"
-          aria-hidden="true"
-        />
-
-        {/* Upper Full-Bleed Monochrome Brutalist Concrete Monument Photo */}
-        <div className="relative h-[260px] w-full overflow-hidden bg-charcoal sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
-          <div
-            aria-hidden="true"
-            style={{
-              backgroundImage: `url('/images/noise-transparent.png')`,
-              backgroundRepeat: "repeat",
-              backgroundSize: "auto",
-            }}
-            className="pointer-events-none absolute inset-0 h-full w-full grayscale contrast-115"
-          />
-          <div
-            aria-hidden="true"
-            style={{
-              backgroundImage: `url('/images/e.svg')`,
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-            }}
-            className="pointer-events-none absolute inset-0 h-full w-full  sm:bg-[length:220px_auto] md:bg-auto md:bg-repeat grayscale contrast-115"
-          />
+        {/* Upper Full-Bleed Interactive 3D Pixel Matrix & Wave Visual */}
+        <div className="relative h-[260px] w-full overflow-hidden bg-[#1C1C1C] sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
+          <InteractivePixelHero />
         </div>
 
         {/* Lower Left Off-White (#F4F4F2) Canvas Panel */}
@@ -127,8 +98,8 @@ export function HeroSection(): JSX.Element {
         {/* Mobile (< 768px) Clean Stacked Terracotta Block with Edge-to-Edge Divider & Bottom-Right Step */}
         <div className="bg-[#1C1C1C] md:hidden">
           <div
-            style={HERO_MOBILE_STEP_STYLE}
-            className="on-terracotta relative z-20 flex flex-col bg-terracotta text-[#FFFFFF]"
+            style={{ ...HERO_MOBILE_STEP_STYLE, backgroundColor: "#69984b" }}
+            className="on-terracotta relative z-20 flex flex-col text-[#FFFFFF]"
           >
             {/* Full-Width Edge-to-Edge Top Metadata Row */}
             <div className="flex items-center justify-between border-b border-[#FFFFFF]/40 px-5 py-3.5 font-mono text-[11px] font-medium tracking-[0.12em] text-[#FFFFFF] uppercase sm:px-8 sm:py-4 sm:text-xs">
@@ -153,8 +124,8 @@ export function HeroSection(): JSX.Element {
         {/* Tablet & Desktop (md: 768px+) Precision Intersecting Polygon */}
         <div
           data-hero-reveal
-          style={HERO_SPLIT_POLYGON_STYLE}
-          className="on-terracotta hidden bg-terracotta text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px]"
+          style={{ ...HERO_SPLIT_POLYGON_STYLE, backgroundColor: "#69984b" }}
+          className="on-terracotta hidden text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px]"
         >
           {/* Upper Portion of Orange Polygon (Ends Precisely at Photo/White-Panel Horizon Line) */}
           <div className="flex shrink-0 items-start justify-between border-b border-[#FFFFFF]/45 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-medium tracking-[0.08em] text-[#FFFFFF] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs">
@@ -165,10 +136,9 @@ export function HeroSection(): JSX.Element {
           {/* Lower Portion of Orange Polygon (Below Horizon Line, Aligned with Left #F4F4F2 Panel) */}
           <div className="flex flex-1 flex-col justify-between px-6 pt-7 pb-7 lg:px-8 lg:pt-8 lg:pb-8 xl:px-9 xl:pt-9">
             <p className="max-w-[440px] font-mono text-[11px] leading-[1.6] text-[#FFFFFF] lg:text-xs xl:text-[13px]">
-              Every project runs on one operating system — shared schedules,
-              shared accountability, shared standards — so commercial,
-              industrial, and infrastructure work all ship at the same level of
-              precision.
+              Every project runs on a unified digital framework — shared engineering
+              standards, strategic design, and strict execution — ensuring websites,
+              mobile apps, and brand systems all ship with absolute precision.
             </p>
 
             <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-[#FFFFFF] uppercase lg:text-xs">

@@ -14,7 +14,7 @@ export function StatsPhilosophySection(): JSX.Element {
   const counterRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const prefersReducedMotion = useReducedMotion();
   const openContact = useUiStore((s) => s.openContact);
-  const chamferCorners = ["br", "bl", "tr", "tl"];
+  const chamferCorners = ["br", "bl", "tr", "tl"] as const;
   useEffect(() => {
     if (prefersReducedMotion || !sectionRef.current) return;
 
@@ -166,9 +166,10 @@ export function StatsPhilosophySection(): JSX.Element {
                   type="button"
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   onClick={() => openContact()}
+                  aria-label="Start a project with PIXELS studio"
                   className="focus-white group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 bg-[#1C1C1C] px-5 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-terracotta  sm:h-12 sm:w-auto sm:px-6"
                 >
-                  <span className="text-[#FFFFFF]">REQUEST TECHNICAL AUDIT</span>
+                  <span className="text-[#FFFFFF]">START A PROJECT</span>
                   <ArrowUpRight
                     className="h-4 w-4 text-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
