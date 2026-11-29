@@ -160,28 +160,35 @@ export default function ProjectModal({
             </p>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
               {activeProject.demoUrl ? (
-                <a
+                <Button
+                  variant="canvas"
+                  size="md"
+                  chamfer
+                  technicalCorners
                   href={activeProject.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-white inline-flex h-11 w-full sm:w-auto cursor-pointer items-center justify-center gap-2 border border-[#1C1C1C] bg-[#FFFFFF] px-5 font-mono text-xs font-bold tracking-[0.14em] text-[#1C1C1C] uppercase transition-colors duration-200 hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
+                  className="w-full sm:w-auto"
+                  icon={<ExternalLink className="h-4 w-4" aria-hidden="true" />}
+                  iconPosition="right"
                 >
-                  <span>VIEW LIVE DEMO</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
+                  VIEW LIVE DEMO
+                </Button>
               ) : null}
               <Button
                 variant="terracotta"
                 chamfer
                 className="w-full sm:w-auto"
+                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                iconPosition="right"
+                technicalCorners
                 onClick={() => {
                   const scope = mapCategoryToScope(activeProject.category);
                   onClose();
                   openContact(scope);
                 }}
               >
-                <span className="text-[#FFFFFF]">COMMISSION SIMILAR SYSTEM</span>
-                <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
+                COMMISSION SIMILAR SYSTEM
               </Button>
             </div>
           </div>

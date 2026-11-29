@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { PixelsMonogram } from "@/assets/PixelsMonogram";
 import { smoothScrollToHash } from "@/lib/lenis";
 import { useUiStore } from "@/store/useUiStore";
@@ -121,39 +122,42 @@ export function Header(): JSX.Element {
               : "md:top-6 lg:top-8"
           )}
         >
-          {/* Rectangular #69984b button MENU = (strictly #FFFFFF text & double lines) */}
-          <motion.button
+          {/* GSAP Dual-Chamfer #69984b button MENU */}
+          <Button
             type="button"
+            variant="terracotta"
+            size="sm"
+            chamfer
+            technicalCorners
             onClick={openMenu}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open studio navigation menu"
-            style={{ backgroundColor: "#69984b" }}
-            className="focus-white group inline-flex h-9 cursor-pointer items-center justify-between gap-2.5 px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#4b6b36] sm:h-10 sm:min-w-[116px] sm:px-4 lg:min-w-[128px] lg:px-5 lg:text-xs xl:min-w-[144px]"
+            className="sm:min-w-[116px] lg:min-w-[128px] xl:min-w-[144px]"
+            icon={
+              <span className="flex flex-col gap-[4px]" aria-hidden="true">
+                <span className="block h-[2px] w-3.5 bg-current" />
+                <span className="block h-[2px] w-3.5 bg-current" />
+              </span>
+            }
+            iconPosition="right"
           >
-            <span className="text-[#FFFFFF]">MENU</span>
-            <span className="flex flex-col gap-[5px]" aria-hidden="true">
-              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-[2px] lg:w-[20px]" />
-              <span className="block h-[2px] w-4 bg-[#FFFFFF] transition-transform duration-200 group-hover:-translate-x-[2px] lg:w-[20px]" />
-            </span>
-          </motion.button>
+            MENU
+          </Button>
 
-          {/* Off-white #F4F4F2 button CONTACT -> (dark #1C1C1C text) */}
-          <motion.button
+          {/* GSAP Dual-Chamfer Off-white #F4F4F2 button CONTACT */}
+          <Button
             type="button"
+            variant="canvas"
+            size="sm"
+            chamfer
+            technicalCorners
             onClick={() => openContact()}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             aria-label="Open project inquiry drawer"
-            className={cn(
-              "group inline-flex h-9 cursor-pointer items-center justify-between gap-2 bg-[#F4F4F2] px-3.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#1C1C1C] uppercase shadow-xs transition-colors duration-200 hover:bg-[#1C1C1C] hover:text-[#FFFFFF] sm:h-10 sm:min-w-[122px] sm:px-4 lg:min-w-[134px] lg:px-5 lg:text-xs xl:min-w-[156px]",
-              isScrolled && "border border-[#1C1C1C]/25"
-            )}
+            className="sm:min-w-[122px] lg:min-w-[134px] xl:min-w-[156px]"
+            icon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
+            iconPosition="right"
           >
-            <span>CONTACT</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </motion.button>
+            CONTACT
+          </Button>
         </nav>
       </div>
     </motion.header>

@@ -87,6 +87,7 @@ export function InteractivePixelHero(): JSX.Element {
 
   // Spawn an expanding wave ripple (gentle, refined)
   const wakeLoopRef = useRef<(() => void) | null>(null);
+  const buildGridRef = useRef<(() => void) | null>(null);
 
   const triggerRipple = useCallback((x: number, y: number, strength = 0.8) => {
     const s = stateRef.current;
@@ -121,12 +122,6 @@ export function InteractivePixelHero(): JSX.Element {
     const s = stateRef.current;
     s.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Load source image to slice into visible picture squares
-    const img = new window.Image();
-    img.src = IMAGE_SRC;
-    img.crossOrigin = "anonymous";
-    imgRef.current = img;
-
     // Load user noise texture (compressed WebP for zero LCP penalty)
     const noiseImg = new window.Image();
     noiseImg.src = "/images/hero-noise.webp";
@@ -135,10 +130,9 @@ export function InteractivePixelHero(): JSX.Element {
     let resizeObserver: ResizeObserver | null = null;
     let intersectionObserver: IntersectionObserver | null = null;
 
-    const buildGrid = () => {
-      const rect = container.getBoundingClientRect();
-      const w = Math.floor(rect.width);
-      const h = Math.floor(rect.height);
+    const buildGrid = (measuredW?: number, measuredH?: number) => {
+      const w = Math.floor(measuredW ?? s.width ?? container.clientWidth);
+      const h = Math.floor(measuredH ?? s.height ?? container.clientHeight);
       if (w <= 0 || h <= 0) return;
 
       s.width = w;
@@ -146,8 +140,6 @@ export function InteractivePixelHero(): JSX.Element {
 
       canvas.width = Math.floor(w * s.dpr);
       canvas.height = Math.floor(h * s.dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
 
       const isMobile = w < 768;
       const tileSize = isMobile
@@ -156,8 +148,9 @@ export function InteractivePixelHero(): JSX.Element {
       const cols = Math.ceil(w / tileSize);
       const rows = Math.ceil(h / tileSize);
 
-      const iw = img.naturalWidth || 1920;
-      const ih = img.naturalHeight || 1080;
+      const activeImg = imgRef.current;
+      const iw = activeImg?.naturalWidth || 1920;
+      const ih = activeImg?.naturalHeight || 1080;
 
       // Object-fit: cover calculations for source slicing
       const canvasAspect = w / h;
@@ -208,24 +201,18 @@ export function InteractivePixelHero(): JSX.Element {
       }
       s.cells = cells;
     };
+    buildGridRef.current = () => buildGrid();
 
-    img.onload = () => {
-      buildGrid();
-      setIsLoaded(true);
-
-      // Subtle initial greeting wave from center
-      setTimeout(() => {
-        triggerRipple(s.width * 0.5, s.height * 0.5, 0.7);
-      }, 350);
-    };
-
-    if (img.complete && img.naturalWidth > 0) {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       buildGrid();
       setIsLoaded(true);
     }
 
-    resizeObserver = new ResizeObserver(() => {
-      buildGrid();
+    resizeObserver = new ResizeObserver((entries) => {
+      const cr = entries[0]?.contentRect;
+      if (cr) {
+        buildGrid(cr.width, cr.height);
+      }
     });
     resizeObserver.observe(container);
 
@@ -377,10 +364,12 @@ export function InteractivePixelHero(): JSX.Element {
           }
         }
 
-        // 3. Subtle ambient living breathing
-        const ambient =
-          Math.sin(cell.col * 0.14 + cell.row * 0.18 + time * 1.4) * 0.9;
-        waveY += ambient;
+        // 3. Subtle ambient living breathing when hovered or active
+        if (s.isHovering || s.ripples.length > 0) {
+          const ambient =
+            Math.sin(cell.col * 0.14 + cell.row * 0.18 + time * 1.4) * 0.9;
+          waveY += ambient;
+        }
 
         // Smooth spring interpolation
         cell.currentX += (cell.baseX + waveX - cell.currentX) * 0.16;
@@ -539,22 +528,24 @@ export function InteractivePixelHero(): JSX.Element {
         aria-hidden="true"
       />
 
-      {/* Fallback & LCP Static Image: smoothly crossfades once Canvas is interactive */}
+      {/* LCP Static Image: remains opacity-100 permanently underneath Canvas for zero LCP invalidation */}
       <Image
         src={IMAGE_SRC}
         alt="PIXELS Studio 3D Pixel Voxel Matrix"
         fill
         priority
         fetchPriority="high"
-        quality={90}
+        quality={75}
         sizes="100vw"
         placeholder="blur"
         blurDataURL={MONOCHROME_BLUR_DATA_URL}
-        className={`object-cover object-center transition-opacity duration-700 ease-out ${
-          isLoaded && !prefersReducedMotion
-            ? "opacity-0 pointer-events-none"
-            : "opacity-100"
-        }`}
+        onLoad={(e) => {
+          imgRef.current = e.currentTarget;
+          buildGridRef.current?.();
+          setIsLoaded(true);
+          wakeLoopRef.current?.();
+        }}
+        className="object-cover object-center"
       />
 
       {/* Interactive GSAP/HTML5 Pixel Grid Canvas */}

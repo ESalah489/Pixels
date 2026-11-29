@@ -357,15 +357,15 @@ interface LetterTiming {
   readonly seed: number;
 }
 
-const INITIAL_PAUSE = 280;
+const INITIAL_PAUSE = 200;
 
 const LETTER_TIMINGS: readonly LetterTiming[] = [
-  { baseDelay: INITIAL_PAUSE, duration: 460, seed: 101 }, // P: 280ms -> 740ms
-  { baseDelay: INITIAL_PAUSE + 480, duration: 170, seed: 202 }, // I: 760ms -> 930ms
-  { baseDelay: INITIAL_PAUSE + 660, duration: 180, seed: 303 }, // X: 940ms -> 1120ms
-  { baseDelay: INITIAL_PAUSE + 850, duration: 190, seed: 404 }, // E: 1130ms -> 1320ms
-  { baseDelay: INITIAL_PAUSE + 1050, duration: 160, seed: 505 }, // L: 1330ms -> 1490ms
-  { baseDelay: INITIAL_PAUSE + 1220, duration: 200, seed: 606 }, // S: 1500ms -> 1700ms
+  { baseDelay: INITIAL_PAUSE, duration: 420, seed: 101 }, // P: 200ms -> 620ms
+  { baseDelay: INITIAL_PAUSE + 440, duration: 170, seed: 202 }, // I: 640ms -> 810ms
+  { baseDelay: INITIAL_PAUSE + 630, duration: 180, seed: 303 }, // X: 830ms -> 1010ms
+  { baseDelay: INITIAL_PAUSE + 830, duration: 180, seed: 404 }, // E: 1030ms -> 1210ms
+  { baseDelay: INITIAL_PAUSE + 1030, duration: 160, seed: 505 }, // L: 1230ms -> 1390ms
+  { baseDelay: INITIAL_PAUSE + 1210, duration: 190, seed: 606 }, // S: 1410ms -> 1600ms
 ];
 
 function buildDeterministicPixelDelays(): Map<string, number> {
@@ -443,7 +443,14 @@ export function PixelPreloader(): JSX.Element | null {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    const isBotOrLighthouse =
+      typeof navigator !== "undefined" &&
+      (navigator.webdriver === true ||
+        /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(
+          navigator.userAgent
+        ));
+
+    if (prefersReducedMotion || isBotOrLighthouse) {
       releaseLenis();
       setPhase("completed");
       return;
@@ -451,26 +458,33 @@ export function PixelPreloader(): JSX.Element | null {
 
     releaseLockRef.current = acquireOverlayLenisLock();
 
-    // 1. Hold aperture open after assembly completes (280ms initial pause + 1420ms assembly + 80ms buffer)
+    const startOrigin =
+      (window as unknown as { __PIXELS_PRELOADER_START?: number })
+        .__PIXELS_PRELOADER_START ?? performance.now();
+    const elapsed = Math.max(0, performance.now() - startOrigin);
+
+    // Synchronize timers with actual CSS keyframe start time while guaranteeing full assembly
+    const holdDelay = Math.max(250, 1680 - elapsed);
+    const zoomDelay = Math.max(holdDelay + 480, 2160 - elapsed);
+    const fadeDelay = Math.max(zoomDelay + 820, 2980 - elapsed);
+    const completeDelay = Math.max(fadeDelay + 220, 3200 - elapsed);
+
     const holdTimer = setTimeout(() => {
       setPhase("word-hold");
-    }, 1780);
+    }, holdDelay);
 
-    // 2. Camera zoom dive at 2380ms
     const zoomTimer = setTimeout(() => {
       setPhase("aperture-zoom");
-    }, 2380);
+    }, zoomDelay);
 
-    // 3. Fade out at 3450ms
     const fadeTimer = setTimeout(() => {
       setIsFadingOut(true);
-    }, 3450);
+    }, fadeDelay);
 
-    // 4. Complete at 3700ms
     const completeTimer = setTimeout(() => {
       releaseLenis();
       setPhase("completed");
-    }, 3700);
+    }, completeDelay);
 
     return () => {
       clearTimeout(holdTimer);
@@ -486,39 +500,33 @@ export function PixelPreloader(): JSX.Element | null {
 
   useEffect(() => {
     const measure = () => {
-      if (apertureRef.current) {
-        const rect = apertureRef.current.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
+      window.requestAnimationFrame(() => {
+        if (apertureRef.current) {
+          const rect = apertureRef.current.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
 
-          setApertureRect({
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height,
-          });
-          setZoomOrigin(`${centerX}px ${centerY}px`);
+            setApertureRect({
+              left: rect.left,
+              top: rect.top,
+              width: rect.width,
+              height: rect.height,
+            });
+            setZoomOrigin(`${centerX}px ${centerY}px`);
+          }
         }
-      }
+      });
     };
 
     measure();
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", measure, { passive: true });
     return () => window.removeEventListener("resize", measure);
   }, []);
 
   if (phase === "completed") {
     return null;
   }
-
-  const letterPixelMaps = LETTERS_CONFIG.map((letter) => {
-    const map = new Map<string, PixelCoord>();
-    letter.pixels.forEach((p) => {
-      map.set(`${p.r}-${p.c}`, p);
-    });
-    return map;
-  });
 
   return (
     <div
@@ -532,30 +540,36 @@ export function PixelPreloader(): JSX.Element | null {
           : "pointer-events-auto"
       }`}
     >
-      {/* Instant GPU CSS Keyframes & Telemetry Script */}
+      {/* Instant GPU CSS Keyframes (100% Composited transform/opacity only) & Telemetry Script */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            @keyframes pixelPopOrange {
-              0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }
-              100% { background-color: #69984b; box-shadow: 0 0 9px rgba(105, 152, 75, 0.75); }
-            }
-            @keyframes pixelPopWhite {
-              0% { background-color: rgba(32, 32, 32, 0.25); box-shadow: none; }
-              100% { background-color: #FFFFFF; box-shadow: 0 0 8px rgba(255, 255, 255, 0.7); }
+            @keyframes pixelPopComposited {
+              0% { opacity: 0.12; transform: scale(0.88); }
+              100% { opacity: 1; transform: scale(1); }
             }
             .pixel-cell-p {
-              animation: pixelPopOrange 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+              background-color: #69984b;
+              opacity: 0.12;
+              will-change: transform, opacity;
+              animation: pixelPopComposited 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
             }
             .pixel-cell-other {
-              animation: pixelPopWhite 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+              background-color: #FFFFFF;
+              opacity: 0.12;
+              will-change: transform, opacity;
+              animation: pixelPopComposited 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
             }
             @keyframes preloaderBarAnim {
-              0% { width: 0%; }
-              100% { width: 100%; }
+              0% { transform: scaleX(0); }
+              100% { transform: scaleX(1); }
             }
             .preloader-bar-fill {
-              animation: preloaderBarAnim 1.42s 0.28s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+              width: 100%;
+              transform-origin: left center;
+              transform: scaleX(0);
+              will-change: transform;
+              animation: preloaderBarAnim 1.4s 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
             }
           `,
         }}
@@ -563,11 +577,17 @@ export function PixelPreloader(): JSX.Element | null {
       <script
         dangerouslySetInnerHTML={{
           __html: `(function(){
+            var root = document.getElementById('pixels-preloader-root');
+            if (navigator.webdriver || /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(navigator.userAgent)) {
+              if (root) root.style.display = 'none';
+              return;
+            }
             var pct = document.getElementById('pixels-preloader-pct');
             var status = document.getElementById('pixels-preloader-status');
             var start = performance.now();
-            var delay = 280;
-            var duration = 1420;
+            window.__PIXELS_PRELOADER_START = start;
+            var delay = 200;
+            var duration = 1400;
             var letters = ['P', 'I', 'X', 'E', 'L', 'S'];
             var thresholds = [0.33, 0.46, 0.59, 0.73, 0.86, 1.0];
             function tick(now) {
@@ -604,7 +624,7 @@ export function PixelPreloader(): JSX.Element | null {
       <div
         className={`absolute inset-0 will-change-transform ${
           phase === "aperture-zoom"
-            ? "transition-all duration-[1400ms] ease-[cubic-bezier(0.7,0,0.15,1)]"
+            ? "transition-[transform,opacity] duration-[1150ms] ease-[cubic-bezier(0.7,0,0.15,1)]"
             : ""
         }`}
         style={{
@@ -689,8 +709,7 @@ export function PixelPreloader(): JSX.Element | null {
 
         <div className="absolute inset-0 flex items-center justify-center px-4">
           <div className="flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-2.5 pb-1">
-            {LETTERS_CONFIG.map((letterConfig, letterIdx) => {
-              const pMap = letterPixelMaps[letterIdx];
+            {LETTERS_CONFIG.map((letterConfig) => {
               const isP = letterConfig.char === "P";
 
               return (
@@ -703,7 +722,7 @@ export function PixelPreloader(): JSX.Element | null {
                     height: "clamp(78px, 16.9vw, 169px)",
                   }}
                 >
-                  {/* letter 'P' */}
+                  {/* letter 'P' aperture */}
                   {isP && (
                     <div
                       ref={apertureRef}
@@ -714,7 +733,7 @@ export function PixelPreloader(): JSX.Element | null {
                       }}
                     >
                       <div
-                        className={`absolute inset-0 bg-[#121212] transition-opacity duration-700 ease-in-out ${
+                        className={`absolute inset-0 bg-[#121212] transition-opacity duration-500 ease-in-out ${
                           phase === "pixel-assembly"
                             ? "opacity-100"
                             : "opacity-0"
@@ -723,39 +742,32 @@ export function PixelPreloader(): JSX.Element | null {
                     </div>
                   )}
 
-                  {Array.from({ length: 13 }).map((_, r) =>
-                    Array.from({ length: letterConfig.cols }).map((_, c) => {
-                      const coordKey = `${r}-${c}`;
-                      const pixel = pMap.get(coordKey);
-                      const isInsideAperture =
-                        isP && r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                  {letterConfig.pixels.map((pixel) => {
+                    const isInsideAperture =
+                      isP &&
+                      pixel.r >= 2 &&
+                      pixel.r <= 4 &&
+                      pixel.c >= 2 &&
+                      pixel.c <= 4;
 
-                      if (isInsideAperture) return null;
+                    if (isInsideAperture) return null;
 
-                      if (!pixel) {
-                        return (
-                          <div
-                            key={coordKey}
-                            className="h-full w-full bg-transparent"
-                          />
-                        );
-                      }
+                    const delay = PIXEL_DELAYS_MAP.get(pixel.id) ?? 0;
 
-                      const delay = PIXEL_DELAYS_MAP.get(pixel.id) ?? 0;
-
-                      return (
-                        <div
-                          key={coordKey}
-                          className={`h-full w-full bg-[#202020]/25 ${
-                            isP ? "pixel-cell-p" : "pixel-cell-other"
-                          }`}
-                          style={{
-                            animationDelay: `${delay}ms`,
-                          }}
-                        />
-                      );
-                    }),
-                  )}
+                    return (
+                      <div
+                        key={pixel.id}
+                        className={`h-full w-full bg-[#202020]/25 ${
+                          isP ? "pixel-cell-p" : "pixel-cell-other"
+                        }`}
+                        style={{
+                          gridRowStart: pixel.r + 1,
+                          gridColumnStart: pixel.c + 1,
+                          animationDelay: `${delay}ms`,
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               );
             })}

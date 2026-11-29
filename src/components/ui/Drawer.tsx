@@ -3,6 +3,7 @@
 import { useEffect, useRef, type JSX, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { acquireOverlayLenisLock } from "@/lib/lenis";
 import { cn } from "@/utils/cn";
 
@@ -138,14 +139,17 @@ export function Drawer({
                 </h2>
               </div>
 
-              <button
+              <Button
                 type="button"
+                variant="terracotta"
+                size="sm"
+                chamfer
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-terracotta text-[#FFFFFF] transition-colors hover:bg-bhover focus-white"
+                className="h-10 w-10 p-0"
               >
-                <X className="h-5 w-5 text-[#FFFFFF]" aria-hidden="true" />
-              </button>
+                <X className="h-5 w-5" aria-hidden="true" />
+              </Button>
             </div>
 
             <div className="flex-1 px-6 py-6 sm:px-8 sm:py-8">{children}</div>

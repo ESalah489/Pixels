@@ -13,6 +13,7 @@ import {
   PROJECT_CATEGORIES,
 } from "@/features/projects/data/projectsData";
 import { ProjectCard } from "@/features/projects/components/ProjectCard";
+import { Button } from "@/components/ui/Button";
 import { useUiStore } from "@/store/useUiStore";
 import { cn } from "@/utils/cn";
 import type { ProjectItem } from "@/types";
@@ -99,34 +100,29 @@ export function ProjectsExplorer(): JSX.Element {
                     .length;
 
             return (
-              <motion.button
+              <Button
                 key={category}
                 role="tab"
                 type="button"
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                variant={isSelected ? "terracotta" : "canvas"}
+                size="sm"
+                chamfer
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(category)}
-                className={cn(
-                  "inline-flex h-10 cursor-pointer items-center justify-between gap-2 px-3 font-mono text-[11px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:h-11 sm:justify-center sm:gap-2.5 sm:px-4 sm:text-xs",
-                  isSelected
-                    ? "bg-terracotta text-[#FFFFFF] focus-white"
-                    : "border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]",
-                )}
+                className="justify-between sm:justify-center"
               >
-                <span className={isSelected ? "text-[#FFFFFF]" : undefined}>
-                  {category}
-                </span>
+                <span>{category}</span>
                 <span
                   className={cn(
-                    "px-1.5 py-0.5 text-[10px]",
+                    "ml-1.5 px-1.5 py-0.5 text-[10px] font-bold",
                     isSelected
-                      ? "bg-[#FFFFFF]/20 text-[#FFFFFF]"
+                      ? "bg-[#1C1C1C] text-[#FFFFFF]"
                       : "bg-[#C8C8C8]/60 text-[#1C1C1C]",
                   )}
                 >
                   0{count}
                 </span>
-              </motion.button>
+              </Button>
             );
           })}
         </div>

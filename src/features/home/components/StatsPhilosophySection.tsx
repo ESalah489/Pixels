@@ -3,6 +3,7 @@
 import { useEffect, useRef, type JSX } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { STATS_METRICS } from "@/features/home/data/studioData";
@@ -18,35 +19,39 @@ export function StatsPhilosophySection(): JSX.Element {
   useEffect(() => {
     if (prefersReducedMotion || !sectionRef.current) return;
 
-    const gsap = ensureGsapRegistered();
-    const ctx = gsap.context(() => {
-      STATS_METRICS.forEach((stat, idx) => {
-        const node = counterRefs.current[idx];
-        if (!node) return;
+    let ctx: gsap.Context | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      const gsap = ensureGsapRegistered();
+      ctx = gsap.context(() => {
+        STATS_METRICS.forEach((stat, idx) => {
+          const node = counterRefs.current[idx];
+          if (!node) return;
 
-        const state = { val: 0 };
-        gsap.fromTo(
-          state,
-          { val: 0 },
-          {
-            val: stat.numericTarget,
-            duration: 1.45,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: node,
-              start: "top 88%",
-              once: true,
-            },
-            onUpdate: () => {
-              node.textContent = `${Math.round(state.val)}${stat.suffix}`;
-            },
-          }
-        );
-      });
-    }, sectionRef);
+          const state = { val: 0 };
+          gsap.fromTo(
+            state,
+            { val: 0 },
+            {
+              val: stat.numericTarget,
+              duration: 1.45,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: node,
+                start: "top 88%",
+                once: true,
+              },
+              onUpdate: () => {
+                node.textContent = `${Math.round(state.val)}${stat.suffix}`;
+              },
+            }
+          );
+        });
+      }, sectionRef);
+    });
 
     return () => {
-      ctx.revert();
+      window.cancelAnimationFrame(rafId);
+      ctx?.revert();
     };
   }, [prefersReducedMotion]);
 
@@ -106,9 +111,9 @@ export function StatsPhilosophySection(): JSX.Element {
                   </div>
 
                   <div className="">
-                    <h3 className="font-display text-sm font-bold tracking-wider text-[#FFFFFF] uppercase sm:text-base">
+                    <p className="font-display text-sm font-bold tracking-wider text-[#FFFFFF] uppercase sm:text-base">
                       {stat.label}
-                    </h3>
+                    </p>
                     <p className="mt-1 font-mono text-[10px] tracking-wider text-[#FFFFFF] uppercase sm:text-[11px]">
                       {stat.sublabel}
                     </p>
@@ -162,19 +167,20 @@ export function StatsPhilosophySection(): JSX.Element {
                   CLEAN CODE // BUILT TO SCALE
                 </div>
 
-                <motion.button
+                <Button
                   type="button"
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                  variant="charcoal"
+                  size="md"
+                  chamfer
+                  technicalCorners
                   onClick={() => openContact()}
                   aria-label="Start a project with PIXELS studio"
-                  className="focus-white group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 bg-[#1C1C1C] px-5 font-mono text-xs font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-terracotta  sm:h-12 sm:w-auto sm:px-6"
+                  icon={<ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  iconPosition="right"
+                  className="w-full sm:w-auto"
                 >
-                  <span className="text-[#FFFFFF]">START A PROJECT</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#FFFFFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </motion.button>
+                  START A PROJECT
+                </Button>
               </div>
             </ChamferedBox>
           </motion.div>

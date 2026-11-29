@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, type ErrorInfo, type JSX, type ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 
 export interface SectionErrorBoundaryProps {
   readonly children: ReactNode;
@@ -45,13 +46,18 @@ export class SectionErrorBoundary extends Component<
           <p className="mt-2 text-[#1C1C1C]/75">
             Component isolated safely. Primary studio systems remain operational.
           </p>
-          <button
-            type="button"
-            onClick={this.handleReset}
-            className="mt-4 bg-terracotta px-4 py-2 font-mono text-xs font-bold tracking-wider text-[#FFFFFF] uppercase"
-          >
-            RELOAD MODULE
-          </button>
+          <div className="mt-4">
+            <Button
+              type="button"
+              variant="terracotta"
+              size="sm"
+              chamfer
+              technicalCorners
+              onClick={this.handleReset}
+            >
+              RELOAD MODULE
+            </Button>
+          </div>
         </div>
       );
     }

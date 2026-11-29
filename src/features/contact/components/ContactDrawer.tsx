@@ -2,6 +2,7 @@
 
 import type { JSX } from "react";
 import { ArrowRight } from "lucide-react";
+import { Toaster } from "sonner";
 import { Drawer } from "@/components/ui/Drawer";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -10,12 +11,13 @@ import {
   CONTACT_SCOPE_OPTIONS,
 } from "@/features/contact/constants/contactOptions";
 import { useContactForm } from "@/features/contact/hooks/useContactForm";
+import { QueryProvider } from "@/providers/QueryProvider";
 import { useUiStore } from "@/store/useUiStore";
 import { SITE_CONFIG } from "@/utils/seo";
 import { formatPhoneHref } from "@/utils/formatters";
 import type { ProjectScopeOption } from "@/types";
 
-export default function ContactDrawer(): JSX.Element {
+function ContactDrawerContent(): JSX.Element {
   const isContactOpen = useUiStore((s) => s.isContactOpen);
   const closeContact = useUiStore((s) => s.closeContact);
 
@@ -178,17 +180,32 @@ export default function ContactDrawer(): JSX.Element {
               chamfer
               disabled={isPending}
               className="w-full"
+              icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              iconPosition="right"
+              technicalCorners
             >
-              <span className="text-[#FFFFFF]">
-                {isPending
-                  ? "TRANSMITTING SPECIFICATION..."
-                  : "TRANSMIT PROJECT BRIEF"}
-              </span>
-              <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
+              {isPending
+                ? "TRANSMITTING SPECIFICATION..."
+                : "TRANSMIT PROJECT BRIEF"}
             </Button>
           </div>
         </form>
       </div>
     </Drawer>
+  );
+}
+
+export default function ContactDrawer(): JSX.Element {
+  return (
+    <QueryProvider>
+      <ContactDrawerContent />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          className:
+            "!rounded-none !border !border-[#1C1C1C] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !text-xs !tracking-wider",
+        }}
+      />
+    </QueryProvider>
   );
 }

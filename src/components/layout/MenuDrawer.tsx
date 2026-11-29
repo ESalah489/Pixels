@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type JSX } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
 import { PixelsMonogram } from "@/assets/PixelsMonogram";
 import { acquireOverlayLenisLock } from "@/lib/lenis";
 import { useSmoothSectionNav } from "@/hooks/useSmoothSectionNav";
@@ -122,15 +123,17 @@ export default function MenuDrawer(): JSX.Element {
               </span>
             </div>
 
-            <motion.button
+            <Button
               type="button"
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              variant="terracotta"
+              size="sm"
+              chamfer
+              technicalCorners
               onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="focus-white inline-flex h-9 cursor-pointer items-center justify-center bg-terracotta px-4 font-mono text-[11px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-bhover sm:h-10 sm:px-5 sm:text-xs"
             >
-              <span className="text-[#FFFFFF]">CLOSE [×]</span>
-            </motion.button>
+              CLOSE [×]
+            </Button>
           </div>
 
           {/* Center 2-Column x 3-Row Numbered Directory */}

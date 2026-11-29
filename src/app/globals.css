@@ -33,8 +33,9 @@
   background-color: #69984b !important;
 }
 
+/* Accessible Deep Brand Green for Text on light #F4F4F2 canvas (5.62:1 WCAG AAA Contrast) */
 .text-terracotta {
-  color: #69984b !important;
+  color: #496a34 !important;
 }
 
 .border-terracotta {

@@ -3,6 +3,8 @@
 import type { JSX } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { MONOCHROME_BLUR_DATA_URL } from "@/features/home/data/studioData";
 import { useUiStore } from "@/store/useUiStore";
 
@@ -66,17 +68,20 @@ export function CtaBannerSection(): JSX.Element {
           </h2>
 
           <div className="mt-6 sm:mt-7">
-            <motion.button
+            <Button
               type="button"
-              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              variant="terracotta"
+              size="lg"
+              chamfer
+              technicalCorners
               onClick={() => openContact()}
               aria-label="Start a project with PIXELS studio"
-              style={{ backgroundColor: "#69984b" }}
-              className="focus-white inline-flex h-12 w-full cursor-pointer items-center justify-center px-8 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-200 hover:bg-[#4b6b36] sm:w-auto"
+              icon={<ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />}
+              iconPosition="right"
+              className="w-full sm:w-auto"
             >
-              <span className="text-[#FFFFFF]">START A PROJECT</span>
-            </motion.button>
+              START A PROJECT
+            </Button>
           </div>
         </motion.div>
       </div>

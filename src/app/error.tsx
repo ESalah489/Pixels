@@ -2,6 +2,7 @@
 
 import { useEffect, type JSX } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SITE_CONFIG } from "@/utils/seo";
@@ -73,20 +74,26 @@ export default function ErrorBoundaryPage({
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button
+          <Button
             type="button"
+            variant="terracotta"
+            size="md"
+            chamfer
+            technicalCorners
             onClick={() => reset()}
-            className="on-terracotta focus-white inline-flex h-12 cursor-pointer items-center justify-center bg-terracotta px-6 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-bhover"
           >
-            <span className="text-[#FFFFFF]">REINITIALIZE SYSTEM</span>
-          </button>
+            REINITIALIZE SYSTEM
+          </Button>
 
-          <Link
+          <Button
+            variant="canvas"
+            size="md"
+            chamfer
+            technicalCorners
             href="/"
-            className="inline-flex h-12 items-center justify-center border border-[#1C1C1C] bg-[#F4F4F2] px-6 font-mono text-xs font-bold tracking-[0.16em] text-[#1C1C1C] uppercase transition-colors hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
           >
             RETURN TO BASE
-          </Link>
+          </Button>
         </div>
 
         <div className="mt-8 border-t border-[#C8C8C8] pt-5 font-mono text-xs text-[#1C1C1C]/80">

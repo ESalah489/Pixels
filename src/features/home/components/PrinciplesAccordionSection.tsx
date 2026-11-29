@@ -31,7 +31,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
         <ul className="space-y-2 border-t border-[#1C1C1C]/15 pt-3.5 font-mono text-xs text-[#1C1C1C]">
           {principle.protocolSteps.map((step, idx) => (
             <li key={step} className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
+              <span className="mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
                 0{idx + 1}
               </span>
               <span>{step}</span>
@@ -59,7 +59,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
             {/* Section Eyebrow Header */}
             <div className="flex items-center justify-between gap-3 font-mono text-xs tracking-[0.18em] uppercase">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#FFFFFF]">
+                <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#1C1C1C]">
                   03
                 </span>
                 <span className="text-[#1C1C1C]/75">EXECUTION CODE</span>
@@ -131,7 +131,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="on-terracotta absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between bg-terracotta px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
+              <div className="on-terracotta absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between bg-terracotta px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.15em] text-[#1C1C1C] uppercase">
                 <span>ACTIVE PLATE // {activePrinciple.index}</span>
                 <span className="truncate pl-2">{activePrinciple.title}</span>
               </div>

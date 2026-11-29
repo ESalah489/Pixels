@@ -2,8 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, type JSX, type ReactNode } from "react";
-import { Toaster } from "sonner";
-import { QueryProvider } from "@/providers/QueryProvider";
 import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
 import { useUiStore } from "@/store/useUiStore";
 
@@ -51,18 +49,9 @@ export interface AppProvidersProps {
 
 export function AppProviders({ children }: AppProvidersProps): JSX.Element {
   return (
-    <QueryProvider>
-      <SmoothScrollProvider>
-        {children}
-        <DeferredOverlays />
-        <Toaster
-          position="bottom-right"
-          toastOptions={{
-            className:
-              "!rounded-none !border !border-[#1C1C1C] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !text-xs !tracking-wider",
-          }}
-        />
-      </SmoothScrollProvider>
-    </QueryProvider>
+    <SmoothScrollProvider>
+      {children}
+      <DeferredOverlays />
+    </SmoothScrollProvider>
   );
 }

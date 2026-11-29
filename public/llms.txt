@@ -55,3 +55,13 @@
 - [Axis Commercial Tower](https://pixels-studio.vercel.app/?project=axis-commercial-tower): Commercial interactive leasing matrix, structural sun-path simulator, and investor data room for a 64-story brutalist tower.
 - [Helios Solar Foundry](https://pixels-studio.vercel.app/?project=helios-solar-foundry): Industrial high-reliability supervisory interface and predictive maintenance engine for a 900MW photovoltaic plant.
 - [Vector Protocol Studio](https://pixels-studio.vercel.app/?project=vector-protocol-studio): Digital high-throughput WebAssembly CAD inspection suite and parametric documentation portal.
+
+## Optional
+- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
+- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
+- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.
+
+## Optional
+- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
+- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
+- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.

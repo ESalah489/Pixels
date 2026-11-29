@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SITE_CONFIG } from "@/utils/seo";
@@ -58,14 +59,17 @@ export default function NotFound(): JSX.Element {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
+            <Button
+              variant="terracotta"
+              size="lg"
+              chamfer
+              technicalCorners
               href="/"
-              style={{ ["--chamfer-size" as string]: "14px" }}
-              className="on-terracotta chamfer-tr-bl focus-white inline-flex h-13 items-center gap-3 bg-terracotta px-7 font-mono text-xs font-bold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-bhover"
+              icon={<ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />}
+              iconPosition="right"
             >
-              <span className="text-[#FFFFFF]">RETURN TO BASE -&gt;</span>
-              <ArrowRight className="h-4 w-4 text-[#FFFFFF]" aria-hidden="true" />
-            </Link>
+              RETURN TO BASE
+            </Button>
           </div>
         </ChamferedBox>
       </div>

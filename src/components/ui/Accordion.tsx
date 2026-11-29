@@ -52,7 +52,7 @@ export function Accordion({
                     className={cn(
                       "inline-flex h-8 min-w-8 items-center justify-center px-2 font-mono text-xs font-bold",
                       isOpen
-                        ? "bg-terracotta text-[#FFFFFF]"
+                        ? "bg-terracotta text-[#1C1C1C]"
                         : "border border-[#1C1C1C] text-[#1C1C1C]"
                     )}
                   >
@@ -62,7 +62,7 @@ export function Accordion({
                     <span
                       className={cn(
                         "block font-mono text-[10px] tracking-[0.18em] uppercase",
-                        isOpen ? "text-[#C8C8C8]" : "text-[#1C1C1C]/60"
+                        isOpen ? "text-[#C8C8C8]" : "text-[#1C1C1C]/75"
                       )}
                     >
                       {item.code}
@@ -77,7 +77,7 @@ export function Accordion({
                   className={cn(
                     "inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors",
                     isOpen
-                      ? "bg-terracotta text-[#FFFFFF]"
+                      ? "bg-terracotta text-[#1C1C1C]"
                       : "border border-[#1C1C1C] text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
                   )}
                   aria-hidden="true"

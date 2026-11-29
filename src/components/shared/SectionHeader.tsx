@@ -23,7 +23,7 @@ export function SectionHeader({
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <div className="flex items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase">
-        <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#FFFFFF]">
+        <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#1C1C1C]">
           {index}
         </span>
         <span className={isDark ? "text-[#C8C8C8]" : "text-[#1C1C1C]/75"}>
