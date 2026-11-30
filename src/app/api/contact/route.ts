@@ -10,6 +10,9 @@ import { generateReferenceCode } from "@/utils/formatters";
 import type { ContactApiResponse } from "@/types";
 
 function extractClientIp(request: NextRequest): string {
+  const vercelIp = request.headers.get("x-vercel-ip")?.trim();
+  if (vercelIp) return vercelIp;
+
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
 
@@ -19,8 +22,8 @@ function extractClientIp(request: NextRequest): string {
       .split(",")
       .map((p) => p.trim())
       .filter(Boolean);
-    const trustedIp = parts[parts.length - 1];
-    if (trustedIp) return trustedIp;
+    const clientIp = parts[0];
+    if (clientIp) return clientIp;
   }
 
   return "127.0.0.1";

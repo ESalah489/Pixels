@@ -62,22 +62,22 @@ const VARIANT_CONFIG: Readonly<
     }
   >
 > = {
-  // 1. Charcoal: Dark #1C1C1C base -> Green #69984b floods inward from both cut corners!
+  // 1. Charcoal: Dark #1C1C1C base -> Green #52773b floods inward from both cut corners!
   charcoal: {
     innerBg: "#1C1C1C",
-    borderColor: "#69984b",
-    hoverBorderColor: "#69984b",
-    shutterBg: "bg-[#69984b]",
+    borderColor: "#52773b",
+    hoverBorderColor: "#52773b",
+    shutterBg: "bg-[#52773b]",
     idleTextColor: "#FFFFFF",
-    hoverTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over #69984b
+    hoverTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over brand green
   },
-  // 2. Terracotta: Green #69984b base -> Dark #1C1C1C floods inward from both cut corners!
+  // 2. Terracotta: Green #52773b base (5.17:1 WCAG AA) -> Dark #1C1C1C floods inward from both cut corners!
   terracotta: {
-    innerBg: "#69984b",
-    borderColor: "#69984b",
-    hoverBorderColor: "#69984b",
+    innerBg: "#52773b",
+    borderColor: "#52773b",
+    hoverBorderColor: "#52773b",
     shutterBg: "bg-[#1C1C1C]",
-    idleTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over #69984b
+    idleTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over brand green
     hoverTextColor: "#FFFFFF",
   },
   // 3. Canvas: White base -> Pure White #FFFFFF border on idle & hover
@@ -94,7 +94,7 @@ const VARIANT_CONFIG: Readonly<
     innerBg: "transparent",
     borderColor: "#FFFFFF",
     hoverBorderColor: "#FFFFFF",
-    shutterBg: "bg-[#69984b]",
+    shutterBg: "bg-[#52773b]",
     idleTextColor: "#1C1C1C",
     hoverTextColor: "#1C1C1C",
   },

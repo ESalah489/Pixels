@@ -72,7 +72,7 @@ export function AppProviders({ children }: AppProvidersProps): JSX.Element {
               title: "!text-[#FFFFFF] !font-bold !text-xs !tracking-wider !uppercase",
               description: "!text-[#F4F4F2] !font-medium !text-[12px] !leading-relaxed !mt-1",
               error: "!border-[#E53E3E] !bg-[#1C1C1C] !text-[#FFFFFF]",
-              success: "!border-[#69984b] !bg-[#1C1C1C] !text-[#FFFFFF]",
+              success: "!border-[#52773b] !bg-[#1C1C1C] !text-[#FFFFFF]",
             },
           }}
         />

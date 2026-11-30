@@ -13,7 +13,6 @@ export async function GET(): Promise<NextResponse> {
       version: "1.0.0",
       system: {
         environment: process.env.NODE_ENV ?? "development",
-        nodeVersion: process.version,
       },
     },
     {

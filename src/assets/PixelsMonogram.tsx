@@ -7,7 +7,7 @@ export interface PixelsMonogramProps extends SVGProps<SVGSVGElement> {
 const FILL_MAP: Readonly<
   Record<NonNullable<PixelsMonogramProps["variant"]>, string>
 > = {
-  terracotta: "#69984b",
+  terracotta: "#52773b",
   white: "#FFFFFF",
   charcoal: "#1C1C1C",
 };

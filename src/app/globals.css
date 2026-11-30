@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* PIXELS Studio Primary Theme Color: #69984b */
+/* PIXELS Studio Primary Theme Color: #52773b (Calibrated Architectural Terracotta / Olive Green - 5.17:1 WCAG AA) */
 :root {
   --canvas: #f4f4f2;
   --charcoal: #1c1c1c;
   --concrete: #c8c8c8;
-  --terracotta: #69984b;
-  --bhover: #4b6b36;
+  --terracotta: #52773b;
+  --bhover: #43622f;
   --pure-white: #ffffff;
 
   --chamfer-sm: 10px;
@@ -19,8 +19,8 @@
   --color-canvas: #f4f4f2;
   --color-charcoal: #1c1c1c;
   --color-concrete: #c8c8c8;
-  --color-terracotta: #69984b;
-  --color-bhover: #4b6b36;
+  --color-terracotta: #52773b;
+  --color-bhover: #43622f;
   --font-sans: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
   --font-display:
     var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
@@ -28,9 +28,9 @@
     var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Explicit Brand Green (#69984b) Utility Overrides */
+/* Explicit Brand Green (#52773b) Utility Overrides */
 .bg-terracotta {
-  background-color: #69984b !important;
+  background-color: #52773b !important;
 }
 
 /* Accessible Deep Brand Green for Text on light #F4F4F2 canvas (5.62:1 WCAG AAA Contrast) */
@@ -39,11 +39,11 @@
 }
 
 .border-terracotta {
-  border-color: #69984b !important;
+  border-color: #52773b !important;
 }
 
 .hover\:bg-bhover:hover {
-  background-color: #4b6b36 !important;
+  background-color: #43622f !important;
 }
 
 *,
@@ -153,13 +153,13 @@ body {
 }
 
 ::selection {
-  background-color: #69984b;
+  background-color: #52773b;
   color: #ffffff;
 }
 
 /* Accessible high-contrast keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #69984b;
+  outline: 2px solid #52773b;
   outline-offset: 2px;
 }
 
@@ -318,7 +318,7 @@ textarea:hover,
 select,
 select:focus,
 [contenteditable="true"] {
-  caret-color: #69984b !important;
+  caret-color: #52773b !important;
   cursor:
     url("/cursors/cursor-default.png") 1 1,
     url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBklEQVR4nO2X2w3CMAxFG8tjNDOwCMyBxAx8dgYk5iiLMIMHCTJSkGljmggnkRD3I2oerY+vm6gdQghh6CjgpicEcOO9f0L0AIF4wRCs1hAoOxLCOeeaOsA6nHdD65LgckBCtHADtYmlG7UgYGsBgzDEOI5VSoI5i2q6ASWLGeR03Zu6gVsL5umeHLdyA3Lt1yDYDXOAWcla0zclcXxj3POcrQwus78cb3kPLCwJ5GYeId2GSoKvAKSIKOmG9VmAWnCpCDJPfjVnDkBErzrK90PK8jACLbimFJAJACWCc1+z3OpdAC14KxeAm0/Ba7uAJZlb7wBWdnCZbavvxTf1/oH566/f1QPfzpt2ePPTHgAAAABJRU5ErkJggg==") 1 1,

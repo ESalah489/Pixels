@@ -5,14 +5,14 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.ALERTS_WEBHOOK_SECRET;
-  if (secret) {
-    const authHeader = request.headers.get("x-alerts-secret");
-    if (authHeader !== secret) {
-      return NextResponse.json(
-        { ok: false, error: "Unauthorized" },
-        { status: 401 }
-      );
-    }
+  const authHeader = request.headers.get("x-alerts-secret");
+
+  // Protect alert webhook endpoint: require configured secret and matching header
+  if (!secret || authHeader !== secret) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401 }
+    );
   }
 
   let body: Record<string, unknown> = {};
