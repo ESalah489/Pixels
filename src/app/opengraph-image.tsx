@@ -211,9 +211,7 @@ export default function OpenGraphImage(): ImageResponse {
           }}
         >
           <span>{SITE_CONFIG.email}</span>
-          <span>
-            {SITE_CONFIG.phones[0]} | {SITE_CONFIG.phones[1]}
-          </span>
+          <span>{SITE_CONFIG.phones[0]}</span>
         </div>
       </div>
     ),

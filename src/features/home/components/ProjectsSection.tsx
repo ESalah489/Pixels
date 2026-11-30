@@ -1,4 +1,5 @@
 import { Suspense, type JSX } from "react";
+import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { SectionErrorBoundary } from "@/components/shared/ErrorBoundary";
 import { ProjectsExplorer } from "@/features/projects/components/ProjectsExplorer";
@@ -31,7 +32,8 @@ export function ProjectsSection(): JSX.Element {
       aria-labelledby="projects-heading"
       className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
+      <BlueprintGrid tone="light" />
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
         <div
           id="projects-heading"
           className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"

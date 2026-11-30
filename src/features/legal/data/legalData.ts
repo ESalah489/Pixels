@@ -84,7 +84,7 @@ export const PRIVACY_POLICY_DATA: LegalDocumentData = {
       title: "CLIENT RIGHTS & DIRECT PRIVACY CONTACT",
       paragraphs: [
         "You may request access to, correction of, or permanent deletion of any inquiry data associated with your email address or organization at any time by contacting our engineering desk directly.",
-        "Direct Privacy & Data Governance Desk: PIXLES.INQUIRY@GMAIL.COM | +201017244898 | +201011654789.",
+        "Direct Privacy & Data Governance Desk: PIXLES.INQUIRY@GMAIL.COM | +201011654789.",
       ],
     },
   ],
@@ -149,7 +149,7 @@ export const TERMS_CONDITIONS_DATA: LegalDocumentData = {
       title: "GOVERNING LAW & OFFICIAL COMMUNICATIONS",
       paragraphs: [
         "Any disputes relating to website access or pre-contractual inquiries shall be resolved amicably through direct principal negotiation before formal legal proceedings under applicable commercial jurisdiction.",
-        "Official Legal & Operations Desk: PIXLES.INQUIRY@GMAIL.COM | +201017244898 | +201011654789.",
+        "Official Legal & Operations Desk: PIXLES.INQUIRY@GMAIL.COM | +201011654789.",
       ],
     },
   ],

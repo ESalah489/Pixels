@@ -1,7 +1,7 @@
 "use client";
 
 import type { JSX } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar, MessageSquare } from "lucide-react";
 import { Toaster } from "sonner";
 import { Drawer } from "@/components/ui/Drawer";
 import { Input, Select, Textarea } from "@/components/ui/Input";
@@ -11,6 +11,7 @@ import {
   CONTACT_SCOPE_OPTIONS,
 } from "@/features/contact/constants/contactOptions";
 import { useContactForm } from "@/features/contact/hooks/useContactForm";
+import { STUDIO_DIRECT_CHANNELS } from "@/features/home/data/studioData";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { useUiStore } from "@/store/useUiStore";
 import { SITE_CONFIG } from "@/utils/seo";
@@ -62,17 +63,50 @@ function ContactDrawerContent(): JSX.Element {
               {SITE_CONFIG.phones[0]}
             </a>
           </div>
+
+          {/* Fast-Track Direct WhatsApp & Discovery Call Actions */}
+          <div className="mt-3.5 grid grid-cols-1 gap-2 border-t border-[#C8C8C8] pt-3 sm:grid-cols-2">
+            <Button
+              variant="terracotta"
+              size="sm"
+              chamfer
+              technicalCorners
+              href={STUDIO_DIRECT_CHANNELS.whatsappPrimaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+              icon={<MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />}
+              iconPosition="right"
+            >
+              WHATSAPP DIRECT
+            </Button>
+
+            <Button
+              variant="charcoal"
+              size="sm"
+              chamfer
+              technicalCorners
+              href={STUDIO_DIRECT_CHANNELS.discoveryCallUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+              icon={<Calendar className="h-3.5 w-3.5" aria-hidden="true" />}
+              iconPosition="right"
+            >
+              BOOK 15-MIN CALL
+            </Button>
+          </div>
         </div>
 
         {lastReference ? (
           <div
             role="status"
-            className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#FFFFFF]"
+            className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#1C1C1C]"
           >
-            <p className="font-bold tracking-[0.18em] text-[#FFFFFF] uppercase">
+            <p className="font-bold tracking-[0.18em] text-[#1C1C1C] uppercase">
               TRANSMISSION CONFIRMED // {lastReference}
             </p>
-            <p className="mt-1.5 text-[#FFFFFF]">
+            <p className="mt-1.5 text-[#1C1C1C]">
               Your architectural project brief has been indexed. Expect direct
               principal follow-up shortly.
             </p>

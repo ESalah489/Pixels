@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type JSX } from "react";
+import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { ensureGsapRegistered } from "@/lib/gsap-registry";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { InteractivePixelHero } from "./InteractivePixelHero";
@@ -75,8 +76,9 @@ export function HeroSection(): JSX.Element {
 
         {/* Lower Left Off-White (#F4F4F2) Canvas Panel */}
         <div className="relative z-10 flex flex-col justify-between bg-[#F4F4F2] px-5 pt-7 pb-6 sm:px-8 sm:pt-8 sm:pb-7 md:h-[340px] md:w-[60%] md:px-8 md:pt-8 md:pb-7 lg:h-[380px] lg:w-[62.5%] lg:px-10 lg:pt-9 lg:pb-8 xl:h-[400px] xl:px-12">
+          <BlueprintGrid tone="light" />
           <h1
-            className="font-display text-[24px] leading-[1.04] font-semibold tracking-[-0.02em] text-[#1C1C1C] uppercase sm:text-[34px] md:text-[30px] lg:text-[40px] xl:text-[52px] 2xl:text-[60px]"
+            className="relative z-10 font-display text-[24px] leading-[1.04] font-semibold tracking-[-0.02em] text-[#1C1C1C] uppercase sm:text-[34px] md:text-[30px] lg:text-[40px] xl:text-[52px] 2xl:text-[60px]"
           >
             BUILDING WITH PRECISION.
             <br />
@@ -86,7 +88,7 @@ export function HeroSection(): JSX.Element {
           {/* Bottom-Left Studio Summary + Bottom-Right VOL. Index on Same Baseline */}
           <div
             data-hero-reveal
-            className="mt-7 flex items-end justify-between gap-4 sm:mt-8 md:mt-0"
+            className="relative z-10 mt-7 flex items-end justify-between gap-4 sm:mt-8 md:mt-0"
           >
             <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs">
               From innovative ideas to powerful digital products, PIXELS transforms concepts into smart software solutions that drive growth.

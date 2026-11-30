@@ -111,3 +111,33 @@ export interface ContactApiErrorResponse {
 export type ContactApiResponse =
   | ContactApiSuccessResponse
   | ContactApiErrorResponse;
+
+export interface FounderItem {
+  readonly id: string;
+  readonly index: string;
+  readonly code: string;
+  readonly name: string;
+  readonly role: string;
+  readonly focusTag: string;
+  readonly bio: string;
+  readonly specs: readonly string[];
+  readonly metrics: readonly ProjectMetric[];
+  readonly phone: string;
+  readonly whatsappUrl: string;
+  readonly githubUrl?: string;
+  readonly linkedinUrl?: string;
+  readonly featured?: boolean;
+}
+
+export interface FaqItem {
+  readonly id: string;
+  readonly index: string;
+  readonly code: string;
+  readonly question: string;
+  readonly answer: string;
+  readonly deliverablesTag: string;
+  readonly slaHighlight: string;
+  readonly leftHeadline: string;
+  readonly leftSummary: string;
+  readonly leftMetrics: readonly [ProjectMetric, ProjectMetric];
+}
