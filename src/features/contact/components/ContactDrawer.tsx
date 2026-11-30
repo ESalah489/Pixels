@@ -101,10 +101,10 @@ function ContactDrawerContent(): JSX.Element {
             role="status"
             className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#FFFFFF]"
           >
-            <p className="font-bold tracking-[0.18em] text-[#1C1C1C] uppercase">
+            <p className="font-bold tracking-[0.18em] text-[#f4f4f2] uppercase">
               TRANSMISSION CONFIRMED // {lastReference}
             </p>
-            <p className="mt-1.5 text-[#1C1C1C]">
+            <p className="mt-1.5 text-[#f4f4f2]">
               Your architectural project brief has been indexed. Expect direct
               principal follow-up shortly.
             </p>

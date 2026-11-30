@@ -110,7 +110,7 @@ Open `http://localhost:3000` in your browser.
 Create a `.env.local` file in the project root to customize the canonical deployment URL used in Open Graph tags, `sitemap.xml`, `robots.txt`, and JSON-LD:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://pixels-studio.vercel.app
+SITE_URL=https://pixelstechbeta.vercel.app
 ```
 
 ### Production Verification & Build
