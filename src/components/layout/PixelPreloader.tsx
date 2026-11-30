@@ -802,10 +802,10 @@ export function PixelPreloader(): JSX.Element | null {
 
           <div className="text-right">
             <div className="text-[#A0A0A0] font-semibold">
-              SOFTWARE COPANY
+              SOFTWARE STUDIO
             </div>
             <div className="text-[10px] text-[#555555]">
-              EGYPT // CAIRO — EST. 2026
+              DIGITAL STUDIO — EST. 2026
             </div>
           </div>
         </footer>

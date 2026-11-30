@@ -208,28 +208,6 @@ export function SplitFooter(): JSX.Element {
                 ))}
               </ul>
             </nav>
-
-            {/* Dark Social Squares (IN & X) */}
-            <div className="mt-8 flex items-center gap-2.5 sm:mt-10">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="PIXELS on LinkedIn"
-                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[#1C1C1C]/50 bg-transparent font-mono text-[11px] font-bold text-[#1C1C1C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1C1C1C]/10"
-              >
-                IN
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="PIXELS on X"
-                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[#1C1C1C]/50 bg-transparent font-mono text-[11px] font-bold text-[#1C1C1C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1C1C1C]/10"
-              >
-                X
-              </a>
-            </div>
           </div>
 
           {/* Bottom Legal & Copyright Divider Row */}

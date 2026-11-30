@@ -15,7 +15,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 01",
     title: "DINAMO",
     category: "WEBSITE DEVELOPMENT",
-    location: "EGYPT // MENA",
+    location: "MOBILITY // MENA",
     year: "2026",
     client: "Dinamo Travel & Mobility",
     summary:
@@ -49,7 +49,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     summary:
       "Cross-border passenger transportation and travel logistics platform connecting Jordan and Syria with instant dynamic pricing, airport express transfers, and WhatsApp-first booking.",
     architecturalBrief:
-      "Engineered a high-performance Next.js 16 App Router platform with React 19, Tailwind CSS v4, and Cairo RTL layout, featuring dynamic shared/private seat pricing, Jaber/Nassib border clearance coordination, and instant WhatsApp deep-link conversion.",
+      "Engineered a high-performance Next.js 16 App Router platform with React 19, Tailwind CSS v4, and Arabic RTL typography, featuring dynamic shared/private seat pricing, Jaber/Nassib border clearance coordination, and instant WhatsApp deep-link conversion.",
     deliverables: [
       "Next.js 16 App Router & React 19 Web Platform",
       "Dynamic Cross-Border Booking & Pricing Engine",
@@ -71,7 +71,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 03",
     title: "MEDIA EDGE GROUP",
     category: "WEBSITE DEVELOPMENT",
-    location: "CAIRO // CLIENT @ DINAMO",
+    location: "STUDIO // CLIENT @ DINAMO",
     year: "2026",
     client: "Media Edge Group Studios",
     summary:
@@ -99,17 +99,17 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 04",
     title: "Beehive",
     category: "WEBSITE DEVELOPMENT",
-    location: "CAIRO // KSA",
+    location: "REGIONAL // GCC",
     year: "2026",
     client: "Beehive",
     summary:
-      "B2B digital storefront, custom catalog engine, and bulk quote workflow for a corporate giveaways and branding agency operating across Egypt and Saudi Arabia.",
+      "B2B digital storefront, custom catalog engine, and bulk quote workflow for a corporate giveaways and branding agency operating across the MENA and GCC region.",
     architecturalBrief:
-      "Engineered a high-speed Next.js commerce platform with segmented regional storefronts (Egypt & KSA), instant B2B quote requests, multi-category gift filtering, and bilingual Arabic/English support.",
+      "Engineered a high-speed Next.js commerce platform with segmented regional storefronts (MENA & GCC), instant B2B quote requests, multi-category gift filtering, and bilingual Arabic/English support.",
     deliverables: [
       "Next.js B2B Commerce & Catalog Platform",
       "Custom Gift & Branding Quote Engine",
-      "Regional Storefront Routing (Egypt & KSA)",
+      "Regional Storefront Routing (MENA & GCC)",
       "Arabic / English Localization & Brand System",
     ],
     metrics: [
@@ -127,7 +127,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 05",
     title: "BETR. STUDIO",
     category: "UI/UX DESIGN",
-    location: "CAIRO // REMOTE",
+    location: "GLOBAL // REMOTE",
     year: "2026",
     client: "Betr. Studio",
     summary:
@@ -155,11 +155,11 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 06",
     title: "CUP OF CHANGE",
     category: "BRANDING & IDENTITY",
-    location: "EGYPT",
+    location: "REGIONAL // B2B",
     year: "2026",
     client: "Cup of Change",
     summary:
-      "B2B tea distribution and corporate hospitality platform exclusively sourcing premium Akbar Tea blends for businesses across Egypt.",
+      "B2B tea distribution and corporate hospitality platform exclusively sourcing premium Akbar Tea blends for businesses.",
     architecturalBrief:
       "Engineered a bilingual (EN/AR) Next.js App Router platform featuring curated tea blend catalogs, manufacturing and certification showcases, and direct B2B inquiry flows.",
     deliverables: [
@@ -174,7 +174,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
       { label: "B2B INQUIRIES", value: "+54%" },
     ],
     imageSrc: "/images/Projects/project-03.jpg",
-    imageAlt: "Cup of Change hero interface showcasing artisanal ceramic teapot, wooden tray, and premium Akbar Tea blends in Egypt",
+    imageAlt: "Cup of Change hero interface showcasing artisanal ceramic teapot, wooden tray, and premium Akbar Tea blends",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
     demoUrl: "https://cupofchange.com",
   },
@@ -183,7 +183,7 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     code: "PRJ // 07",
     title: "DENTY WHITE",
     category: "MOBILE APPS",
-    location: "EGYPT",
+    location: "DIGITAL // MOBILE",
     year: "2026",
     client: "Denty White",
     summary:

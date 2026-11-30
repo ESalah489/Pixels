@@ -108,7 +108,7 @@ export function HeroSection(): JSX.Element {
           >
             {/* Full-Width Edge-to-Edge Top Metadata Row */}
             <div className="flex items-center justify-between border-b border-[#1C1C1C]/25 px-5 py-3.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#1C1C1C] uppercase sm:px-8 sm:py-4 sm:text-xs">
-              <span>CAIRO, EG</span>
+              <span>DIGITAL STUDIO</span>
               <span>EST.2026</span>
             </div>
 
@@ -134,7 +134,7 @@ export function HeroSection(): JSX.Element {
         >
           {/* Upper Portion of Orange Polygon (Ends Precisely at Photo/White-Panel Horizon Line) */}
           <div className="flex shrink-0 items-start justify-between border-b border-[#1C1C1C]/25 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-bold tracking-[0.08em] text-[#1C1C1C] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs">
-            <span>CAIRO, EG</span>
+            <span>DIGITAL STUDIO</span>
             <span>EST.2026</span>
           </div>
 
