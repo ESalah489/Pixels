@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   legalName: "PIXELS Digital Engineering & Creative Studio",
   tagline: "BUILDING WITH PRECISION. DELIVERING WITH CONFIDENCE.",
   description:
-    "PIXELS is a brutalist-geometric digital design and software engineering studio building high-performance web platforms, mobile applications, and distinctive brand identities.",
+    "PIXELS is a software development and digital engineering studio delivering custom software, web applications, mobile apps, e-commerce platforms, UI/UX design, and AI-powered solutions for businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pixels-studio.vercel.app",
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201011654789"] as const,
@@ -20,8 +20,8 @@ export function buildRootMetadata(): Metadata {
   return {
     metadataBase: baseUrl,
     title: {
-      default: "PIXELS — Digital Engineering & Creative Architectural Studio",
-      template: "%s | PIXELS Studio",
+      default: "PIXELS | Software Development & Digital Engineering",
+      template: "%s | PIXELS",
     },
     description: SITE_CONFIG.description,
     applicationName: SITE_CONFIG.name,
@@ -46,12 +46,7 @@ export function buildRootMetadata(): Metadata {
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
         { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
       ],
-      apple: [
-        { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-      ],
-    },
-    alternates: {
-      canonical: "/",
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     openGraph: {
       type: "website",
