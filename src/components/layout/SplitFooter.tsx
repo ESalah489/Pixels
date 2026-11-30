@@ -23,7 +23,7 @@ const FOOTER_DIRECTORY: readonly FooterDirectoryItem[] = [
   { label: "ABOUT", href: "#stats" },
   { label: "FOUNDERS // TEAM", href: "#team" },
   { label: "FAQ // PROTOCOL", href: "#faq" },
-  { label: "CAREERS", action: "contact" },
+  // { label: "CAREERS", action: "contact" },
   { label: "CONTACT", action: "contact" },
 ];
 

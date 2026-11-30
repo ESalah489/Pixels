@@ -213,7 +213,7 @@ export const FOUNDERS_LIST: readonly FounderItem[] = [
     id: "founder-ahmed",
     index: "01",
     code: "PRINCIPAL // 01 — SYSTEMS & ARCHITECTURE",
-    name: "AHMED mOSTAFA ABDELAZEEM",
+    name: "AHMED MOSTAFA ABDELAZEEM",
     role: "CO-FOUNDER & LEAD SOFTWARE ARCHITECT",
     focusTag: "ARCH.01 // FULL-STACK & INTERACTIVE SYSTEMS",
     bio: "Directing enterprise web architecture, high-frequency Next.js platforms, and GPU-composited interactive systems engineered for 100/100 Core Web Vitals and long-term scalability.",

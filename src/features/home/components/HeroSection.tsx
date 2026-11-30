@@ -95,7 +95,7 @@ export function HeroSection(): JSX.Element {
             </p>
 
             <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1C1C1C] uppercase sm:text-xs">
-              VOL.
+              VOL. 2026
             </span>
           </div>
         </div>
@@ -117,11 +117,6 @@ export function HeroSection(): JSX.Element {
               <p className="max-w-lg font-mono text-xs leading-[1.65] font-medium text-[#1C1C1C] sm:text-[13px]">
                 Every project is powered by smart technology, thoughtful design, and seamless execution — delivering scalable software solutions that turn complex ideas into meaningful digital experiences.
               </p>
-            </div>
-
-            {/* Bottom-Left Terrace Aligned Beside the 40px Bottom-Right #1C1C1C Step */}
-            <div className="flex h-10 items-center px-5 pb-2 font-mono text-[11px] font-bold tracking-[0.12em] text-[#1C1C1C] uppercase sm:px-8 sm:text-xs">
-              01-A
             </div>
           </div>
         </div>
@@ -145,10 +140,6 @@ export function HeroSection(): JSX.Element {
               standards, strategic design, and strict execution — ensuring websites,
               mobile apps, and brand systems all ship with absolute precision.
             </p>
-
-            <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#1C1C1C] uppercase lg:text-xs">
-              01-A
-            </span>
           </div>
         </div>
       </div>
