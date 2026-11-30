@@ -170,26 +170,23 @@ export function InteractivePixelHero(): JSX.Element {
       const iw = activeImg?.naturalWidth || 1920;
       const ih = activeImg?.naturalHeight || 1080;
 
-      // Object-fit: cover calculations for source slicing
-      const canvasAspect = w / h;
-      const imageAspect = iw / ih;
-      let sx0 = 0;
-      let sy0 = 0;
-      let sWidth0 = iw;
-      let sHeight0 = ih;
+      // 3D Voxel Cubes cluster center inside 1920x1080 source image (measured: X=682.5, Y=520)
+      const clusterX = 682.5;
+      const clusterY = 520;
 
-      if (canvasAspect > imageAspect) {
-        sHeight0 = iw / canvasAspect;
-        sy0 = (ih - sHeight0) * 0.44;
-      } else {
-        sWidth0 = ih * canvasAspect;
-        // On mobile portrait, center on the 3D voxel cubes cluster (34% from left)
-        const focalCenterX = isMobile ? iw * 0.34 : iw * 0.48;
-        sx0 = Math.max(0, Math.min(iw - sWidth0, focalCenterX - sWidth0 / 2));
-      }
+      // Calculate scale to cover
+      const scale = Math.max(w / iw, h / ih);
 
-      const sTileW = sWidth0 / cols;
-      const sTileH = sHeight0 / rows;
+      // On mobile, center voxel cubes cluster DEAD-CENTER at (w / 2, h / 2)
+      // On desktop, keep cluster at left-center (w * 0.38) leaving space for the brutalist polygon
+      const targetCanvasX = isMobile ? w / 2 : w * 0.38;
+      const targetCanvasY = h / 2;
+
+      const originX = targetCanvasX - clusterX * scale;
+      const originY = targetCanvasY - clusterY * scale;
+
+      const sTileW = tileSize / scale;
+      const sTileH = tileSize / scale;
 
       const cells: PixelCell[] = [];
       for (let r = 0; r < rows; r++) {
@@ -197,8 +194,8 @@ export function InteractivePixelHero(): JSX.Element {
           const baseX = c * tileSize + tileSize / 2;
           const baseY = r * tileSize + tileSize / 2;
 
-          const sx = sx0 + c * sTileW;
-          const sy = sy0 + r * sTileH;
+          const sx = (baseX - originX - tileSize / 2) / scale;
+          const sy = (baseY - originY - tileSize / 2) / scale;
 
           cells.push({
             col: c,
@@ -206,8 +203,8 @@ export function InteractivePixelHero(): JSX.Element {
             baseX,
             baseY,
             size: tileSize,
-            sx,
-            sy,
+            sx: Math.max(0, Math.min(iw - sTileW, sx)),
+            sy: Math.max(0, Math.min(ih - sTileH, sy)),
             sw: sTileW,
             sh: sTileH,
             currentX: baseX,
@@ -572,7 +569,7 @@ export function InteractivePixelHero(): JSX.Element {
           setIsLoaded(true);
           wakeLoopRef.current?.();
         }}
-        className="object-cover object-[32%_45%] md:object-center"
+        className="object-cover object-[0%_48%] md:object-center"
       />
 
       {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active across all screen sizes */}
