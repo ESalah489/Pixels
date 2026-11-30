@@ -434,9 +434,6 @@ export function PixelPreloader(): JSX.Element | null {
   };
 
   const dismiss = () => {
-    try {
-      sessionStorage.setItem("pixels_preloader_seen", "true");
-    } catch {}
     releaseLenis();
     setPhase("completed");
   };
@@ -459,11 +456,7 @@ export function PixelPreloader(): JSX.Element | null {
           navigator.userAgent
         ));
 
-    const isAlreadySeen =
-      typeof window !== "undefined" &&
-      Boolean(window.sessionStorage?.getItem("pixels_preloader_seen"));
-
-    if (prefersReducedMotion || isBotOrLighthouse || isAlreadySeen) {
+    if (prefersReducedMotion || isBotOrLighthouse) {
       releaseLenis();
       setPhase("completed");
       return;
@@ -531,9 +524,6 @@ export function PixelPreloader(): JSX.Element | null {
     }, fadeDelay);
 
     const completeTimer = setTimeout(() => {
-      try {
-        sessionStorage.setItem("pixels_preloader_seen", "true");
-      } catch {}
       releaseLenis();
       setPhase("completed");
     }, completeDelay);

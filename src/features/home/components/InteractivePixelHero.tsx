@@ -111,7 +111,6 @@ export function InteractivePixelHero(): JSX.Element {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    if (typeof window !== "undefined" && window.innerWidth < 768) return;
 
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -122,6 +121,26 @@ export function InteractivePixelHero(): JSX.Element {
 
     const s = stateRef.current;
     s.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Preload image directly for instant pixel grid rendering on both mobile and desktop
+    const preloadImg = new window.Image();
+    preloadImg.src = IMAGE_SRC;
+    preloadImg.onload = () => {
+      imgRef.current = preloadImg;
+      buildGrid();
+      setIsLoaded(true);
+      wakeLoopRef.current?.();
+      // Gentle initial ripple to reveal the animated squares
+      const isMobile = (s.width || container.clientWidth) < 768;
+      triggerRipple(
+        (s.width || container.clientWidth) * (isMobile ? 0.35 : 0.45),
+        (s.height || container.clientHeight) * 0.45,
+        0.75
+      );
+    };
+    if (preloadImg.complete && preloadImg.naturalWidth > 0) {
+      imgRef.current = preloadImg;
+    }
 
     // Load user noise texture (compressed WebP for zero LCP penalty)
     const noiseImg = new window.Image();
@@ -143,9 +162,7 @@ export function InteractivePixelHero(): JSX.Element {
       canvas.height = Math.floor(h * s.dpr);
 
       const isMobile = w < 768;
-      const tileSize = isMobile
-        ? BASE_TILE_SIZE_MOBILE
-        : BASE_TILE_SIZE_DESKTOP;
+      const tileSize = isMobile ? 26 : BASE_TILE_SIZE_DESKTOP;
       const cols = Math.ceil(w / tileSize);
       const rows = Math.ceil(h / tileSize);
 
@@ -163,10 +180,12 @@ export function InteractivePixelHero(): JSX.Element {
 
       if (canvasAspect > imageAspect) {
         sHeight0 = iw / canvasAspect;
-        sy0 = (ih - sHeight0) / 2;
+        sy0 = (ih - sHeight0) * 0.44;
       } else {
         sWidth0 = ih * canvasAspect;
-        sx0 = (iw - sWidth0) / 2;
+        // On mobile portrait, center on the 3D voxel cubes cluster (34% from left)
+        const focalCenterX = isMobile ? iw * 0.34 : iw * 0.48;
+        sx0 = Math.max(0, Math.min(iw - sWidth0, focalCenterX - sWidth0 / 2));
       }
 
       const sTileW = sWidth0 / cols;
@@ -424,7 +443,8 @@ export function InteractivePixelHero(): JSX.Element {
           );
         }
 
-        // Only draw highlight border when tile is active / elevated
+        // Draw pixel tile grid outline so the squares (المربعات) are always visible
+        const isMobileScreen = s.width < 768;
         if (cell.glow > 0.08) {
           ctx.strokeStyle = `rgba(244, 244, 242, ${Math.min(cell.glow * 1.1, 0.9)})`;
           ctx.lineWidth = 1;
@@ -433,6 +453,12 @@ export function InteractivePixelHero(): JSX.Element {
           // Subtle reflection on elevated tile
           ctx.fillStyle = `rgba(244, 244, 242, ${cell.glow * 0.25})`;
           ctx.fillRect(-halfSize, -halfSize, size, size * 0.2);
+        } else {
+          ctx.strokeStyle = isMobileScreen
+            ? "rgba(255, 255, 255, 0.12)"
+            : "rgba(255, 255, 255, 0.04)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-halfSize, -halfSize, size, size);
         }
 
         ctx.restore();
@@ -549,11 +575,11 @@ export function InteractivePixelHero(): JSX.Element {
         className="object-cover object-[32%_45%] md:object-center"
       />
 
-      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active on desktop where mouse waves exist */}
+      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active across all screen sizes */}
       {!prefersReducedMotion && (
         <canvas
           ref={canvasRef}
-          className={`hidden md:block absolute inset-0 h-full w-full transition-opacity duration-500 ease-out ${
+          className={`absolute inset-0 block h-full w-full pointer-events-none md:pointer-events-auto transition-opacity duration-500 ease-out ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
         />
