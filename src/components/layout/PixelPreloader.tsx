@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type JSX } from "react";
-import { acquireOverlayLenisLock } from "@/lib/lenis";
+import { acquireOverlayLenisLock, forceReleaseAllLenisLocks } from "@/lib/lenis";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 interface PixelCoord {
@@ -420,14 +420,21 @@ export function PixelPreloader(): JSX.Element | null {
     if (typeof document !== "undefined") {
       document.documentElement.removeAttribute("data-pixels-loading");
       document.documentElement.classList.remove("pixels-loading");
+      document.documentElement.classList.remove("lenis-stopped");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     }
     if (releaseLockRef.current) {
       releaseLockRef.current();
       releaseLockRef.current = null;
     }
+    forceReleaseAllLenisLocks();
   };
 
   const dismiss = () => {
+    try {
+      sessionStorage.setItem("pixels_preloader_seen", "true");
+    } catch {}
     releaseLenis();
     setPhase("completed");
   };
@@ -450,7 +457,11 @@ export function PixelPreloader(): JSX.Element | null {
           navigator.userAgent
         ));
 
-    if (prefersReducedMotion || isBotOrLighthouse) {
+    const isAlreadySeen =
+      typeof window !== "undefined" &&
+      Boolean(window.sessionStorage?.getItem("pixels_preloader_seen"));
+
+    if (prefersReducedMotion || isBotOrLighthouse || isAlreadySeen) {
       releaseLenis();
       setPhase("completed");
       return;
@@ -463,11 +474,11 @@ export function PixelPreloader(): JSX.Element | null {
         .__PIXELS_PRELOADER_START ?? performance.now();
     const elapsed = Math.max(0, performance.now() - startOrigin);
 
-    // Synchronize timers with actual CSS keyframe start time while guaranteeing full assembly
-    const holdDelay = Math.max(250, 1680 - elapsed);
-    const zoomDelay = Math.max(holdDelay + 480, 2160 - elapsed);
-    const fadeDelay = Math.max(zoomDelay + 820, 2980 - elapsed);
-    const completeDelay = Math.max(fadeDelay + 220, 3200 - elapsed);
+    // Synchronize timers with actual CSS keyframe start time while guaranteeing snappy assembly
+    const holdDelay = Math.max(200, 1100 - elapsed);
+    const zoomDelay = Math.max(holdDelay + 300, 1400 - elapsed);
+    const fadeDelay = Math.max(zoomDelay + 350, 1750 - elapsed);
+    const completeDelay = Math.max(fadeDelay + 150, 1900 - elapsed);
 
     const holdTimer = setTimeout(() => {
       setPhase("word-hold");
@@ -482,6 +493,9 @@ export function PixelPreloader(): JSX.Element | null {
     }, fadeDelay);
 
     const completeTimer = setTimeout(() => {
+      try {
+        sessionStorage.setItem("pixels_preloader_seen", "true");
+      } catch {}
       releaseLenis();
       setPhase("completed");
     }, completeDelay);
@@ -531,6 +545,7 @@ export function PixelPreloader(): JSX.Element | null {
   return (
     <div
       id="pixels-preloader-root"
+      suppressHydrationWarning
       role="dialog"
       aria-modal="true"
       aria-label="PIXELS Site Initialization"
@@ -578,7 +593,7 @@ export function PixelPreloader(): JSX.Element | null {
         dangerouslySetInnerHTML={{
           __html: `(function(){
             var root = document.getElementById('pixels-preloader-root');
-            if (navigator.webdriver || /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(navigator.userAgent)) {
+            if (sessionStorage.getItem('pixels_preloader_seen') || navigator.webdriver || /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(navigator.userAgent)) {
               if (root) root.style.display = 'none';
               return;
             }
@@ -781,7 +796,11 @@ export function PixelPreloader(): JSX.Element | null {
           }`}
         >
           <div className="flex flex-col gap-1.5">
-            <span id="pixels-preloader-status" className="text-[#A0A0A0]">
+            <span
+              id="pixels-preloader-status"
+              suppressHydrationWarning
+              className="text-[#A0A0A0]"
+            >
               STATUS: ASSEMBLING [1/6] — P
             </span>
             <div className="flex items-center gap-2.5">
@@ -793,6 +812,7 @@ export function PixelPreloader(): JSX.Element | null {
               </div>
               <span
                 id="pixels-preloader-pct"
+                suppressHydrationWarning
                 className="text-terracotta font-semibold"
               >
                 0%
@@ -802,10 +822,10 @@ export function PixelPreloader(): JSX.Element | null {
 
           <div className="text-right">
             <div className="text-[#A0A0A0] font-semibold">
-              SOFTWARE STUDIO
+              PIXELS TECH
             </div>
             <div className="text-[10px] text-[#555555]">
-              DIGITAL STUDIO — EST. 2026
+              DIGITAL TECH STUDIO — EST. 2026
             </div>
           </div>
         </footer>

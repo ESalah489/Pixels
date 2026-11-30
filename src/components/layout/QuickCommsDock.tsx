@@ -60,7 +60,7 @@ export function QuickCommsDock(): JSX.Element | null {
                 type="button"
                 onClick={() => setIsExpanded(false)}
                 aria-label="Close quick communication menu"
-                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-terracotta hover:text-[#1C1C1C]"
+                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-terracotta hover:text-[#FFFFFF]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

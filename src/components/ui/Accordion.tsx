@@ -94,7 +94,7 @@ export function Accordion({
                     className={cn(
                       "chamfer-tr-bl inline-flex h-9 min-w-9 shrink-0 items-center justify-center px-2 font-mono text-xs font-bold transition-colors duration-300",
                       isOpen
-                        ? "bg-terracotta text-[#1C1C1C]"
+                        ? "bg-terracotta text-[#FFFFFF]"
                         : "border border-[#1C1C1C] bg-[#FFFFFF] text-[#1C1C1C]"
                     )}
                     style={{ ["--chamfer-size" as string]: "8px" }}
@@ -125,7 +125,7 @@ export function Accordion({
                   className={cn(
                     "chamfer-tr-bl inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors duration-300 will-change-transform",
                     isOpen
-                      ? "bg-terracotta text-[#1C1C1C]"
+                      ? "bg-terracotta text-[#FFFFFF]"
                       : "border border-[#1C1C1C] text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
                   )}
                   style={{ ["--chamfer-size" as string]: "8px" }}

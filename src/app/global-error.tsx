@@ -24,11 +24,23 @@ export default function GlobalError({
   error,
   reset,
 }: GlobalErrorProps): JSX.Element {
+  const digest = getErrorDigest(error);
+
   useEffect(() => {
     console.error("[PIXELS Global Layout Boundary]", error);
-  }, [error]);
-
-  const digest = getErrorDigest(error);
+    try {
+      fetch("/api/alerts/webhook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Client-Side Global Error Crash",
+          severity: "CRITICAL",
+          message: String(error instanceof Error ? error.message : error),
+          context: { digest, url: window.location.href },
+        }),
+      }).catch(() => {});
+    } catch {}
+  }, [error, digest]);
 
   return (
     <html lang="en">

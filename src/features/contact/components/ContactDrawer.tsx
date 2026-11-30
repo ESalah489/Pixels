@@ -2,7 +2,6 @@
 
 import type { JSX } from "react";
 import { ArrowRight, Calendar, MessageSquare } from "lucide-react";
-import { Toaster } from "sonner";
 import { Drawer } from "@/components/ui/Drawer";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -12,7 +11,6 @@ import {
 } from "@/features/contact/constants/contactOptions";
 import { useContactForm } from "@/features/contact/hooks/useContactForm";
 import { STUDIO_DIRECT_CHANNELS } from "@/features/home/data/studioData";
-import { QueryProvider } from "@/providers/QueryProvider";
 import { useUiStore } from "@/store/useUiStore";
 import { SITE_CONFIG } from "@/utils/seo";
 import { formatPhoneHref } from "@/utils/formatters";
@@ -101,7 +99,7 @@ function ContactDrawerContent(): JSX.Element {
         {lastReference ? (
           <div
             role="status"
-            className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#1C1C1C]"
+            className="on-terracotta bg-terracotta p-5 font-mono text-xs text-[#FFFFFF]"
           >
             <p className="font-bold tracking-[0.18em] text-[#1C1C1C] uppercase">
               TRANSMISSION CONFIRMED // {lastReference}
@@ -230,16 +228,5 @@ function ContactDrawerContent(): JSX.Element {
 }
 
 export default function ContactDrawer(): JSX.Element {
-  return (
-    <QueryProvider>
-      <ContactDrawerContent />
-      <Toaster
-        position="bottom-right"
-        toastOptions={{
-          className:
-            "!rounded-none !border !border-[#1C1C1C] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !text-xs !tracking-wider",
-        }}
-      />
-    </QueryProvider>
-  );
+  return <ContactDrawerContent />;
 }

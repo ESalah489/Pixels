@@ -29,6 +29,18 @@ export function createStudioLenis({
     wheelMultiplier: 0.95,
     touchMultiplier: 1.2,
     autoRaf: false,
+    prevent: (node: Element): boolean => {
+      if (!node) return false;
+      if (node.nodeName === "NEXTJS-PORTAL") return true;
+      if (typeof node.closest === "function") {
+        return Boolean(
+          node.closest(
+            "nextjs-portal, [data-nextjs-dialog], [data-nextjs-dialog-overlay], [data-lenis-prevent]"
+          )
+        );
+      }
+      return false;
+    },
   });
 
   activeLenisInstance = instance;
@@ -44,6 +56,11 @@ export function clearStudioLenisInstance(instance: Lenis | null): void {
   if (activeLenisInstance === instance) {
     activeLenisInstance = null;
   }
+}
+
+export function forceReleaseAllLenisLocks(): void {
+  activeOverlayLocks = 0;
+  applyScrollLockDomState(false);
 }
 
 function applyScrollLockDomState(locked: boolean): void {

@@ -69,7 +69,7 @@ const VARIANT_CONFIG: Readonly<
     hoverBorderColor: "#69984b",
     shutterBg: "bg-[#69984b]",
     idleTextColor: "#FFFFFF",
-    hoverTextColor: "#1C1C1C", // 5.03:1 WCAG contrast over #69984b
+    hoverTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over #69984b
   },
   // 2. Terracotta: Green #69984b base -> Dark #1C1C1C floods inward from both cut corners!
   terracotta: {
@@ -77,7 +77,7 @@ const VARIANT_CONFIG: Readonly<
     borderColor: "#69984b",
     hoverBorderColor: "#69984b",
     shutterBg: "bg-[#1C1C1C]",
-    idleTextColor: "#1C1C1C",
+    idleTextColor: "#FFFFFF", // Strict AGENTS.md rule: #FFFFFF over #69984b
     hoverTextColor: "#FFFFFF",
   },
   // 3. Canvas: White base -> Pure White #FFFFFF border on idle & hover

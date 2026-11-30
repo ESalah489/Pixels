@@ -71,6 +71,23 @@ select {
   user-select: text;
 }
 
+/* Developer Overlays & Error Boundaries: Allow text selection, scrolling, and native interaction */
+nextjs-portal,
+nextjs-portal *,
+[data-nextjs-dialog],
+[data-nextjs-dialog] *,
+[data-nextjs-dialog-overlay],
+[data-nextjs-dialog-overlay] *,
+[data-nextjs-toast],
+[data-nextjs-toast] *,
+#__next-build-watcher,
+#__next-build-watcher * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: auto !important;
+  pointer-events: auto !important;
+}
+
 html {
   background-color: #f4f4f2;
   color: #1c1c1c;
@@ -248,6 +265,64 @@ body {
     linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* ==========================================================================
+   PIXELS Brutalist Custom Native Cursors (100% Zero-Lag High-DPI Cursors)
+   ========================================================================== */
+
+/* 1. Universal Default: Custom Brutalist Geometric Arrow */
+html,
+body,
+*,
+*::before,
+*::after {
+  cursor:
+    url("/cursors/cursor-default.png") 1 1,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBklEQVR4nO2X2w3CMAxFG8tjNDOwCMyBxAx8dgYk5iiLMIMHCTJSkGljmggnkRD3I2oerY+vm6gdQghh6CjgpicEcOO9f0L0AIF4wRCs1hAoOxLCOeeaOsA6nHdD65LgckBCtHADtYmlG7UgYGsBgzDEOI5VSoI5i2q6ASWLGeR03Zu6gVsL5umeHLdyA3Lt1yDYDXOAWcla0zclcXxj3POcrQwus78cb3kPLCwJ5GYeId2GSoKvAKSIKOmG9VmAWnCpCDJPfjVnDkBErzrK90PK8jACLbimFJAJACWCc1+z3OpdAC14KxeAm0/Ba7uAJZlb7wBWdnCZbavvxTf1/oH566/f1QPfzpt2ePPTHgAAAABJRU5ErkJggg==") 1 1,
+    default !important;
+}
+
+/* 2. Interactive Clickable Elements: Custom Brutalist Pixel Pointer Hand */
+a,
+a *,
+button,
+button *,
+[role="button"],
+[role="button"] *,
+.cursor-pointer,
+.cursor-pointer *,
+summary,
+summary *,
+label,
+label * {
+  cursor:
+    url("/cursors/cursor-pointer.png") 11 4,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFMElEQVR4AdRVXUwcVRS+d2Z2gIKUDUQMASwipqbaFFBLrDGQVAipUSj/QUVjpCFo9EUSEogboZAAPvpgBA2iQeCFmMCDiYCKBO1DwwOGn/LzgArlZzYQoOvOzPU7A6u7sGt3bdV0cr899+fcc757zrl3JfY/f/cWAYdwSAQhBL9bgQspAg7uMAmcc/GfEfCcFjJqaW12cPbXqRH0zxEByJAOQHuOIhQDtomZr/PHl77KgZFYgNodpyIUAjiwcO7u7BvwrAN3pYVCgMmqLIedUGR4vuOTw4bVQiLw288auzFx09p4+MMRFguH45BFSAR+mXay+R/+IoDboAOC4PEcKqGQCCiqzGwR1hZKgwJnMYAdiAIBDjAiQ6B+MLCsBaMIHW6aJrMpKrpsGz96R0dHV1tb28L8/PxnGIOHkPFDhOyjo6MK5hjGNEfw68vvJG30Az0sLIzNzMywioqK2sTEREdra2tme3u7fWJi4oHk5GR7XV1dfmNj48Lk5ORCdnb2BdiQEA3jECbGx5oPAbClgiK2Fg61rdCinxQfHx85PT0txsfHqyRJei8qKurByMhI0dTU9IRhGAtf4mtubrZDxw59F2DC5rNADnAKY4qIxx4NmQ8BMKWC8jA2HA4HrVO+Sfn+xcXFcFVVhaIoBtKhAwKO+f7+vg177UBkQkKC2d3dLTIyMj5MSkoaLSsr+7ahoWFkfX39DTIyNjbmsUfDAwJgZ7FyOp2UP2JLeBIETBh19/f306ZTWKcTQF3QmHJs7UM0yJggQrIsS0gTX11dzcB89uDgoHt4eNjc3d39nZSOgk5Ic5Y8efJkJgYjLpdrZGdn5yd46gUeLS0tNTCfgnAzcoK+v0ZkKIUsIiKCIUpQNY2YmBgOgItE68f2WY69Zt1TU1N6WlqanpWVZVZWVpb39fX9ODc39y50zkKy8PBwywnGARs8U6TINtUS03Wd4PcflJS8DYVFR0crGxsbXNM0aWhoyKipqbmvvLy8DbJgeXmZ4SbI5MB7U6A+0sdQI0yWZREbG2vd36O6HgKItODb29uLKSkpWk9Pj4ycUfhkpEWsrKwYvb29DHNk7KiNgGMigHSy+vp6DjuzpIjr6RMJiwAU6Y6S0o29vb28oqIirbOzU97a2jJxAo6wy8gjvXJkgzHK5t+BMWaz2dja2ppRW1ur5ObmfoOpL3BKCb6onjA8aNKBYAwLdGdlFNq1zc3NvJKSEq2rq0tC5dM85ZTRJ0zBhBEYJtYkSWaIpkhPT2ctLS072HcF9n0cY85qfxKgESmBpRIXF+eXhCRLTI1QmHoiMMKjbEww0zoQCljGVw+7C7ArQ5rkxxs+BGgBSjqUfUl80iVtbm4ZptBFdvVp8dzbj4mLb54RF9/yAsZ57zwunqlKEzfX1/SrzVdlPETXc3JyPhLCejeOOSd/xwjQ5DESxSXa5yjM6JhoziN0bqq3uFBdkN64xXmki2+tbfPy4kql+kq1jnp6HS+fDpv0wvoUH+as5pcArXiTcLvdeYWXC5e+G/t+68XzVVr+2UrtUvpL2qVzkId4PuMVLeeRYs1R88FG16cfO2HjfdTTdTo9bPk9PXQOnmLq+AM2UjokVVWvDQwMnIm1xz38wlMvP3Q567XUgqxXUwshPSg4X5Va8nR1aubpC2nIewr2NsE5BPdbfB5/ASPgUYAFugUSnuN99DXACZAMBFqnCFAh+g27xzbJ2xIgJTgkEpxOFCxoXzAIigAZAgmrkIKVtCcYBE0gGGP/ROdfJ3A7Un8AAAD//zBkZI0AAAAGSURBVAMAQuPZX4f1pxIAAAAASUVORK5CYII=") 11 4,
+    pointer !important;
+}
+
+/* 3. Text Inputs & Form Fields: Stay 100% as custom Brutalist cursor on hover, focus, and typing */
+input,
+input:focus,
+input:focus-visible,
+input:focus-within,
+input:active,
+input:hover,
+textarea,
+textarea:focus,
+textarea:focus-visible,
+textarea:focus-within,
+textarea:active,
+textarea:hover,
+select,
+select:focus,
+[contenteditable="true"] {
+  caret-color: #69984b !important;
+  cursor:
+    url("/cursors/cursor-default.png") 1 1,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBklEQVR4nO2X2w3CMAxFG8tjNDOwCMyBxAx8dgYk5iiLMIMHCTJSkGljmggnkRD3I2oerY+vm6gdQghh6CjgpicEcOO9f0L0AIF4wRCs1hAoOxLCOeeaOsA6nHdD65LgckBCtHADtYmlG7UgYGsBgzDEOI5VSoI5i2q6ASWLGeR03Zu6gVsL5umeHLdyA3Lt1yDYDXOAWcla0zclcXxj3POcrQwus78cb3kPLCwJ5GYeId2GSoKvAKSIKOmG9VmAWnCpCDJPfjVnDkBErzrK90PK8jACLbimFJAJACWCc1+z3OpdAC14KxeAm0/Ba7uAJZlb7wBWdnCZbavvxTf1/oH566/f1QPfzpt2ePPTHgAAAABJRU5ErkJggg==") 1 1,
+    default !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

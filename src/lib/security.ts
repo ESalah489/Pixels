@@ -88,7 +88,7 @@ export function checkRateLimit(ipAddress: string): RateLimitCheckResult {
   const now = Date.now();
   const windowStart = now - WINDOW_MS;
 
-  // Periodic cleanup to keep memory bounded
+  // Periodic cleanup to keep memory bounded and capped under 1,000 entries
   if (ipBuckets.size > 500) {
     for (const [key, entry] of ipBuckets.entries()) {
       const active = entry.timestamps.filter((ts) => ts > windowStart);
@@ -97,6 +97,13 @@ export function checkRateLimit(ipAddress: string): RateLimitCheckResult {
       } else {
         entry.timestamps = active;
       }
+    }
+  }
+
+  if (ipBuckets.size > 1000) {
+    const overflowKeys = Array.from(ipBuckets.keys()).slice(0, 250);
+    for (const key of overflowKeys) {
+      ipBuckets.delete(key);
     }
   }
 

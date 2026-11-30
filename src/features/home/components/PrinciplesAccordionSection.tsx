@@ -35,7 +35,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
           {principle.protocolSteps.map((step, idx) => (
             <li key={step} className="flex items-start gap-2.5">
               <span
-                className="chamfer-tr-bl mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]"
+                className="chamfer-tr-bl mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]"
                 style={{ ["--chamfer-size" as string]: "4px" }}
               >
                 0{idx + 1}
@@ -46,7 +46,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
         </ul>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#C8C8C8] pt-4 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
-          <span className="bg-terracotta px-2.5 py-1 text-[#1C1C1C]">
+          <span className="bg-terracotta px-2.5 py-1 text-[#FFFFFF]">
             {principle.technicalNote}
           </span>
           <button
@@ -75,7 +75,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
             {/* Section Eyebrow Header */}
             <div className="flex items-center justify-between gap-3 font-mono text-xs tracking-[0.18em] uppercase">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#1C1C1C]">
+                <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#FFFFFF]">
                   03
                 </span>
                 <span className="text-[#1C1C1C]/75">EXECUTION CODE</span>
@@ -147,7 +147,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="on-terracotta absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between bg-terracotta px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.15em] text-[#1C1C1C] uppercase">
+              <div className="on-terracotta absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between bg-terracotta px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
                 <span>ACTIVE PLATE // {activePrinciple.index}</span>
                 <span className="truncate pl-2">{activePrinciple.title}</span>
               </div>

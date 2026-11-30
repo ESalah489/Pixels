@@ -1,0 +1,42 @@
+name: PIXELS Production Uptime & Health Check
+
+on:
+  schedule:
+    # Run every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Health Endpoint
+        id: ping
+        env:
+          TARGET_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$TARGET_URL" ]; then
+            echo "SITE_URL secret not configured yet in GitHub Secrets. Skipping."
+            exit 0
+          fi
+          URL="${TARGET_URL%/}/api/health"
+          echo "Pinging $URL..."
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
+          echo "Status: $HTTP_STATUS"
+          echo "status=$HTTP_STATUS" >> $GITHUB_OUTPUT
+          if [ "$HTTP_STATUS" -ne 200 ]; then
+            echo "Health check failed with code $HTTP_STATUS!"
+            exit 1
+          fi
+
+      - name: Notify Telegram on Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            MESSAGE="🚨 *[PIXELS OUTAGE DETECTED]*%0A%0A*Target:* https://pixels-studio.vercel.app%0A*Status Code:* ${{ steps.ping.outputs.status }}%0A*Time:* $(date -u +'%Y-%m-%d %H:%M:%SZ')%0A%0AThe site is unreachable or returning non-200. Please investigate."
+            curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+              -d "chat_id=$TELEGRAM_CHAT_ID&text=$MESSAGE&parse_mode=Markdown"
+          fi

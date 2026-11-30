@@ -1,6 +1,6 @@
-# PIXELS
+# PIXELS TECH
 
-> PIXELS is a digital software engineering and creative studio building custom websites, web and mobile applications, e-commerce platforms, UI/UX design and brand identities for businesses. Two co-founders design and build every project directly — no outsourcing.
+> PIXELS TECH is a digital technology, software engineering and creative studio building custom websites, web and mobile applications, e-commerce platforms, UI/UX design and brand identities for businesses. Two co-founders design and build every project directly — no outsourcing.
 
 ## Core Pages
 - [Home & Portfolio](https://pixels-studio.vercel.app/): Studio overview, services, principles, selected projects, founders and FAQ.
@@ -28,10 +28,11 @@
 - [Denty White](https://dentywhite.com): Mobile app project.
 
 ## Studio Identity & Contact
-- **Official Name:** PIXELS Digital Engineering & Creative Studio
+- **Official Name:** PIXELS TECH Digital Engineering & Creative Studio
 - **Operating Model:** Remote-first Digital Studio (Worldwide)
 - **Primary Email:** [PIXLES.INQUIRY@GMAIL.COM](mailto:PIXLES.INQUIRY@GMAIL.COM)
-- **Phone / WhatsApp:** [+201011654789](tel:+201011654789)
+- **Phone / WhatsApp 1:** [+201011654789](tel:+201011654789)
+- **Phone / WhatsApp 2:** [+201017244898](tel:+201017244898)
 - **Languages:** English, Arabic
 
 ## Working Terms (from the FAQ)

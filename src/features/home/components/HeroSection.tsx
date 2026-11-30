@@ -91,7 +91,7 @@ export function HeroSection(): JSX.Element {
             className="relative z-10 mt-7 flex items-end justify-between gap-4 sm:mt-8 md:mt-0"
           >
             <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs">
-              From innovative ideas to powerful digital products, PIXELS transforms concepts into smart software solutions that drive growth.
+              From innovative ideas to powerful digital products, PIXELS TECH transforms concepts into smart technology solutions that drive growth.
             </p>
 
             <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1C1C1C] uppercase sm:text-xs">

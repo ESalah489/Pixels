@@ -120,7 +120,7 @@ export function FaqAccordionSection(): JSX.Element {
                       ? activeFaq.code
                       : "PROTOCOL // STANDARD SLA"}
                   </span>
-                  <span className="bg-terracotta px-2 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
+                  <span className="bg-terracotta px-2 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
                     [{activeFaq ? activeFaq.index : "01"} / 0{FAQ_LIST.length}]
                   </span>
                 </div>
@@ -254,7 +254,7 @@ export function FaqAccordionSection(): JSX.Element {
                             className={cn(
                               "chamfer-tr-bl inline-flex h-9 min-w-9 shrink-0 items-center justify-center px-2 font-mono text-xs font-bold transition-colors",
                               isOpen
-                                ? "bg-terracotta text-[#1C1C1C]"
+                                ? "bg-terracotta text-[#FFFFFF]"
                                 : "border border-[#1C1C1C] bg-[#FFFFFF] text-[#1C1C1C]"
                             )}
                             style={{ ["--chamfer-size" as string]: "8px" }}
@@ -285,7 +285,7 @@ export function FaqAccordionSection(): JSX.Element {
                           className={cn(
                             "chamfer-tr-bl inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors will-change-transform",
                             isOpen
-                              ? "bg-terracotta text-[#1C1C1C]"
+                              ? "bg-terracotta text-[#FFFFFF]"
                               : "border border-[#1C1C1C] text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
                           )}
                           style={{ ["--chamfer-size" as string]: "8px" }}
@@ -318,7 +318,7 @@ export function FaqAccordionSection(): JSX.Element {
                         </p>
 
                         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#C8C8C8] pt-4 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
-                          <span className="bg-terracotta px-2.5 py-1 text-[#1C1C1C]">
+                          <span className="bg-terracotta px-2.5 py-1 text-[#FFFFFF]">
                             {item.deliverablesTag}
                           </span>
                           <button

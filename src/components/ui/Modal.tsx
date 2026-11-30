@@ -115,12 +115,12 @@ export function Modal({
               transition: { duration: 0.2, ease: [0.32, 0, 0.67, 0] },
             }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="chamfer-tr-bl relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] shadow-2xl"
+            className="chamfer-tr-bl relative z-10 max-h-[90vh] w-full max-w-5xl overflow-y-auto border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] shadow-2xl"
           >
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#1C1C1C] bg-[#F4F4F2] px-6 py-4 sm:px-8">
               <div className="flex flex-wrap items-center gap-3">
                 {badge ? (
-                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
+                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
                     {badge}
                   </span>
                 ) : null}

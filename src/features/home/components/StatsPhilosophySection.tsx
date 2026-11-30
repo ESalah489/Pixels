@@ -152,7 +152,7 @@ export function StatsPhilosophySection(): JSX.Element {
                 </h2>
 
                 <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/90 sm:text-sm">
-                  PIXELS bridges creative thinking with software engineering.
+                  PIXELS TECH bridges creative thinking with technology and software engineering.
                   We combine purposeful design, thoughtful user experiences,
                   and reliable development to transform ideas into digital
                   products. From websites and mobile applications to brand

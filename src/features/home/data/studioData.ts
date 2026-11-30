@@ -126,7 +126,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "BRAND IDENTITY // VISUAL POSITIONING // PURPOSE-LED STRATEGY",
-    imageSrc: "/images/principle-01.png",
+    imageSrc: "/images/principle-01.webp",
     imageAlt:
       "Minimalist geometric composition representing brand identity and strategic foundation",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -148,7 +148,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "UI/UX SYSTEMS // USER FLOWS // RESPONSIVE INTERFACES",
-    imageSrc: "/images/principle-02.png",
+    imageSrc: "/images/principle-02.webp",
     imageAlt:
       "Minimalist structured grid representing UI/UX layout hierarchy and precision",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -170,7 +170,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "WEB & APP DEVELOPMENT // CLEAN ARCHITECTURE // SCALABLE PERFORMANCE",
-    imageSrc: "/images/principle-03.png",
+    imageSrc: "/images/principle-03.webp",
     imageAlt:
       "Minimalist modular blocks representing scalable software architecture and growth",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -192,7 +192,7 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
     ],
     technicalNote:
       "COLLABORATIVE WORKFLOW // ITERATIVE DELIVERY // PRODUCTION LAUNCH",
-    imageSrc: "/images/principle-04.png",
+    imageSrc: "/images/principle-04.webp",
     imageAlt:
       "Minimalist aligned forms representing collaboration and launch readiness",
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
@@ -201,11 +201,11 @@ export const PRINCIPLES_LIST: readonly PrincipleItem[] = [
 
 export const STUDIO_DIRECT_CHANNELS = {
   whatsappPrimaryUrl:
-    "https://wa.me/201011654789?text=Hello%20PIXELS%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20new%20software%20%2F%20digital%20project.",
+    "https://wa.me/201011654789?text=Hello%20PIXELS%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20new%20tech%20%2F%20digital%20project.",
   whatsappSecondaryUrl:
-    "https://wa.me/201011654789?text=Hello%20PIXELS%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20new%20software%20%2F%20digital%20project.",
+    "https://wa.me/201017244898?text=Hello%20PIXELS%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20new%20tech%20%2F%20digital%20project.",
   discoveryCallUrl:
-    "https://wa.me/201011654789?text=Hello%20PIXELS%20Studio%2C%20I%20would%20like%20to%20schedule%20a%2015-minute%20Discovery%20Call%20for%20our%20upcoming%20project.",
+    "https://wa.me/201011654789?text=Hello%20PIXELS%20Tech%2C%20I%20would%20like%20to%20schedule%20a%2015-minute%20Discovery%20Call%20for%20our%20upcoming%20project.",
 } as const;
 
 export const FOUNDERS_LIST: readonly FounderItem[] = [

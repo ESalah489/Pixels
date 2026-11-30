@@ -85,5 +85,46 @@ export function SmoothScrollProvider({
     return acquireOverlayLenisLock();
   }, [isAnyStoreOverlayOpen]);
 
+  // Next.js Dev Error Overlay Scroll & Selection Guard:
+  // Stops wheel/touch events from propagating to the underlying page when interacting with the dev error dialog
+  useEffect(() => {
+    const handleCaptureScroll = (e: Event): void => {
+      const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+      const isOverErrorOverlay = path.some((node) => {
+        const el = node as Element;
+        return (
+          el.nodeName === "NEXTJS-PORTAL" ||
+          el.id === "nextjs__container_errors__" ||
+          (typeof el.hasAttribute === "function" &&
+            (el.hasAttribute("data-nextjs-dialog") ||
+              el.hasAttribute("data-nextjs-dialog-overlay") ||
+              el.hasAttribute("data-lenis-prevent")))
+        );
+      });
+
+      if (isOverErrorOverlay) {
+        e.stopPropagation();
+      }
+    };
+
+    window.addEventListener("wheel", handleCaptureScroll, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("touchmove", handleCaptureScroll, {
+      capture: true,
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("wheel", handleCaptureScroll, {
+        capture: true,
+      });
+      window.removeEventListener("touchmove", handleCaptureScroll, {
+        capture: true,
+      });
+    };
+  }, []);
+
   return <>{children}</>;
 }

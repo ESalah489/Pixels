@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, type JSX, type ReactNode } from "react";
+import { Toaster } from "sonner";
 import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
+import { QueryProvider } from "@/providers/QueryProvider";
 import { useUiStore } from "@/store/useUiStore";
 
 // Dynamically import heavy off-screen overlays with ssr: false to keep initial JS minimal (< 50ms INP)
@@ -49,9 +51,18 @@ export interface AppProvidersProps {
 
 export function AppProviders({ children }: AppProvidersProps): JSX.Element {
   return (
-    <SmoothScrollProvider>
-      {children}
-      <DeferredOverlays />
-    </SmoothScrollProvider>
+    <QueryProvider>
+      <SmoothScrollProvider>
+        {children}
+        <DeferredOverlays />
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            className:
+              "!rounded-none !border !border-[#1C1C1C] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !text-xs !tracking-wider",
+          }}
+        />
+      </SmoothScrollProvider>
+    </QueryProvider>
   );
 }

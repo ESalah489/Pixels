@@ -119,7 +119,7 @@ export function buildStructuredDataJson(): string {
         "@type": "WebPage",
         "@id": WEBPAGE_ID,
         url: SITE_CONFIG.url,
-        name: "PIXELS | Software Development & Digital Engineering Studio",
+        name: "PIXELS TECH | Digital Engineering & Software Studio",
         description: SITE_CONFIG.description,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },

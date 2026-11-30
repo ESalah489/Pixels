@@ -9,14 +9,18 @@ import { generateReferenceCode } from "@/utils/formatters";
 import type { ContactApiResponse } from "@/types";
 
 function extractClientIp(request: NextRequest): string {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    const firstIp = forwardedFor.split(",")[0]?.trim();
-    if (firstIp) return firstIp;
-  }
-
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
+
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    const parts = forwardedFor
+      .split(",")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const trustedIp = parts[parts.length - 1];
+    if (trustedIp) return trustedIp;
+  }
 
   return "127.0.0.1";
 }
@@ -24,6 +28,20 @@ function extractClientIp(request: NextRequest): string {
 export async function POST(
   request: NextRequest
 ): Promise<NextResponse<ContactApiResponse>> {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 32 * 1024) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Payload too large. Maximum permitted request body is 32KB.",
+      },
+      {
+        status: 413,
+        headers: { "Cache-Control": "no-store" },
+      }
+    );
+  }
+
   const clientIp = extractClientIp(request);
   const rateStatus = checkRateLimit(clientIp);
 

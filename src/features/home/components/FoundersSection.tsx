@@ -77,7 +77,7 @@ export function FoundersSection(): JSX.Element {
             <span className="border border-[#1C1C1C] bg-[#FFFFFF] px-3 py-1.5 font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
               2 CO-FOUNDERS // PRINCIPAL ENGINEERS
             </span>
-            <span className="bg-terracotta px-3 py-1.5 font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
+            <span className="bg-terracotta px-3 py-1.5 font-bold tracking-[0.14em] text-[#FFFFFF] uppercase">
               100% HANDS-ON EXECUTION
             </span>
           </div>
@@ -112,7 +112,7 @@ export function FoundersSection(): JSX.Element {
                   {/* Top Telemetry Header */}
                   <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/20 pb-4 font-mono text-[11px] font-bold tracking-[0.16em] uppercase sm:text-xs">
                     <span className="text-[#C8C8C8]">{founder.code}</span>
-                    <span className="inline-flex items-center gap-1.5 bg-terracotta px-2.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
+                    <span className="inline-flex items-center gap-1.5 bg-terracotta px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
                       <span className="h-1.5 w-1.5 bg-[#1C1C1C]" />
                       ACTIVE PRINCIPAL
                     </span>
@@ -137,7 +137,7 @@ export function FoundersSection(): JSX.Element {
                       className={cn(
                         "chamfer-tr-bl flex h-16 w-16 shrink-0 flex-col items-center justify-center border font-mono",
                         isFeatured
-                          ? "border-[#69984b] bg-terracotta text-[#1C1C1C]"
+                          ? "border-[#69984b] bg-terracotta text-[#FFFFFF]"
                           : "border-[#FFFFFF]/40 bg-[#1C1C1C] text-[#FFFFFF]"
                       )}
                       style={{ ["--chamfer-size" as string]: "12px" }}
@@ -259,7 +259,7 @@ export function FoundersSection(): JSX.Element {
                   className={cn(
                     "flex items-center justify-between gap-2 px-4 py-2.5 font-mono text-[10px] font-bold tracking-[0.14em] uppercase transition-colors duration-200 sm:text-[11px]",
                     isFeatured
-                      ? "bg-terracotta text-[#1C1C1C]"
+                      ? "bg-terracotta text-[#FFFFFF]"
                       : "border border-[#1C1C1C] bg-[#C8C8C8]/55 text-[#1C1C1C]"
                   )}
                 >

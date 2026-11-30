@@ -94,3 +94,13 @@ INP (< 50ms): Keep main-thread hydration light by keeping src/app/page.tsx and s
 
 Accessibility (100/100): Semantic HTML5 landmarks (<header>, <main>, <section>, <footer>), strict heading hierarchy (h1 -> h2 -> h3), visible keyboard focus rings (focus-visible:outline-2), and aria-label on all icon-only buttons.
 ```
+
+1 Inspect first. Change nothing until I approve.
+2 Rate every finding: Critical / High / Medium / Low.
+3 Show evidence: file name, line number, or query.
+4 Say if it's CONFIRMED (verified) or THEORETICAL
+(possible).
+5 Give a simple fix that fits the size of my app.
+6 Ask before big changes: database, login, packages,
+deletes.
+7 After each fix, test it and prove nothing else broke.

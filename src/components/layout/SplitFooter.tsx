@@ -34,16 +34,16 @@ export function SplitFooter(): JSX.Element {
   const [isMobileLinksOpen, setIsMobileLinksOpen] = useState<boolean>(false);
 
   return (
-    <footer className="on-terracotta relative bg-terracotta text-[#1C1C1C]">
+    <footer className="on-terracotta relative bg-terracotta text-[#FFFFFF]">
       <div className="mx-auto grid max-w-[1920px] grid-cols-1 px-5 pt-10 pb-9 sm:px-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pt-16">
         {/* Left Column: Brand Spaced Label, Mission Text, Dark CONTACT US Button, Contacts, & Large P Monogram */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div className="space-y-5 sm:space-y-6">
-            <p className="font-mono text-xs font-bold tracking-[0.34em] text-[#1C1C1C] uppercase">
+            <p className="font-mono text-xs font-bold tracking-[0.34em] text-[#FFFFFF] uppercase">
               PIXELS
             </p>
 
-            <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#1C1C1C] uppercase sm:text-[15px]">
+            <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#FFFFFF] uppercase sm:text-[15px]">
               WE TURN CREATIVE IDEAS INTO DIGITAL EXPERIENCES, SMART SOLUTIONS, AND
               MEANINGFUL BUSINESS GROWTH.
             </p>
@@ -63,17 +63,17 @@ export function SplitFooter(): JSX.Element {
             </div>
 
             {/* Official Studio Contact Coordinates */}
-            <div className="space-y-2 pt-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#1C1C1C] sm:text-xs">
+            <div className="space-y-2 pt-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#FFFFFF] sm:text-xs">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="focus-white block text-[#1C1C1C] hover:underline"
+                className="focus-white block text-[#FFFFFF] hover:underline"
               >
                 {SITE_CONFIG.email}
               </a>
-              <div className="flex flex-wrap items-center gap-2.5 text-[#1C1C1C] sm:gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 text-[#FFFFFF] sm:gap-3">
                 <a
                   href={formatPhoneHref(SITE_CONFIG.phones[0])}
-                  className="focus-white text-[#1C1C1C] hover:underline"
+                  className="focus-white text-[#FFFFFF] hover:underline"
                 >
                   {SITE_CONFIG.phones[0]}
                 </a>
@@ -84,7 +84,7 @@ export function SplitFooter(): JSX.Element {
           {/* Oversized Pure Geometric P Monogram Anchored at Bottom-Left */}
           <div className="mt-10 pt-4 sm:mt-16 lg:mt-24">
             <PixelsMonogram
-              variant="charcoal"
+              variant="white"
               className="h-28 w-24 sm:h-40 sm:w-34 lg:h-48 lg:w-40"
               aria-label="PIXELS Geometric Monogram"
             />
@@ -95,7 +95,7 @@ export function SplitFooter(): JSX.Element {
         <div className="mt-8 flex flex-col justify-between lg:col-span-7 lg:mt-0">
           <div>
             {/* MOBILE ONLY (< md): Collapsible QUICK LINKS Accordion */}
-            <div className="border-y border-[#1C1C1C]/25 md:hidden">
+            <div className="border-y border-[#FFFFFF]/30 md:hidden">
               <button
                 id="mobile-quick-links-trigger"
                 type="button"
@@ -103,17 +103,17 @@ export function SplitFooter(): JSX.Element {
                 aria-controls="mobile-quick-links-panel"
                 aria-label="Toggle navigation quick links menu"
                 onClick={() => setIsMobileLinksOpen((prev) => !prev)}
-                className="focus-white flex w-full cursor-pointer items-center justify-between py-4 text-left font-display text-sm font-bold tracking-[0.12em] text-[#1C1C1C] uppercase"
+                className="focus-white flex w-full cursor-pointer items-center justify-between py-4 text-left font-display text-sm font-bold tracking-[0.12em] text-[#FFFFFF] uppercase"
               >
-                <span className="text-[#1C1C1C]">QUICK LINKS</span>
+                <span className="text-[#FFFFFF]">QUICK LINKS</span>
                 <span
-                  className="inline-flex h-6 w-6 items-center justify-center text-[#1C1C1C]"
+                  className="inline-flex h-6 w-6 items-center justify-center text-[#FFFFFF]"
                   aria-hidden="true"
                 >
                   {isMobileLinksOpen ? (
-                    <Minus className="h-4 w-4 text-[#1C1C1C]" />
+                    <Minus className="h-4 w-4 text-[#FFFFFF]" />
                   ) : (
-                    <Plus className="h-4 w-4 text-[#1C1C1C]" />
+                    <Plus className="h-4 w-4 text-[#FFFFFF]" />
                   )}
                 </span>
               </button>
@@ -136,9 +136,9 @@ export function SplitFooter(): JSX.Element {
                         : { height: 0, opacity: 0 }
                     }
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden border-t border-[#1C1C1C]/25"
+                    className="overflow-hidden border-t border-[#FFFFFF]/30"
                   >
-                    <ul className="divide-y divide-[#1C1C1C]/20">
+                    <ul className="divide-y divide-[#FFFFFF]/25">
                       {FOOTER_DIRECTORY.map((item) => (
                         <li key={item.label}>
                           {item.action === "contact" ? (
@@ -149,9 +149,9 @@ export function SplitFooter(): JSX.Element {
                                 setIsMobileLinksOpen(false);
                                 openContact();
                               }}
-                              className="focus-white flex w-full cursor-pointer items-center py-3.5 pl-2 text-left font-display text-sm font-bold tracking-[0.1em] text-[#1C1C1C] uppercase transition-transform duration-200 hover:translate-x-1.5"
+                              className="focus-white flex w-full cursor-pointer items-center py-3.5 pl-2 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
                             >
-                              <span className="text-[#1C1C1C]">{item.label}</span>
+                              <span className="text-[#FFFFFF]">{item.label}</span>
                             </button>
                           ) : (
                             <a
@@ -163,9 +163,9 @@ export function SplitFooter(): JSX.Element {
                                    navigateToSection(item.href);
                                 }
                               }}
-                              className="focus-white flex w-full items-center py-3.5 pl-2 font-display text-sm font-bold tracking-[0.1em] text-[#1C1C1C] uppercase transition-transform duration-200 hover:translate-x-1.5"
+                              className="focus-white flex w-full items-center py-3.5 pl-2 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
                             >
-                              <span className="text-[#1C1C1C]">{item.label}</span>
+                              <span className="text-[#FFFFFF]">{item.label}</span>
                             </a>
                           )}
                         </li>
@@ -178,7 +178,7 @@ export function SplitFooter(): JSX.Element {
 
             {/* TABLET & DESKTOP (md+): Full-Width Stacked Smooth-Scroll Links */}
             <nav aria-label="Footer directory" className="hidden w-full md:block">
-              <ul className="divide-y divide-[#1C1C1C]/25 border-y border-[#1C1C1C]/25">
+              <ul className="divide-y divide-[#FFFFFF]/30 border-y border-[#FFFFFF]/30">
                 {FOOTER_DIRECTORY.map((item) => (
                   <li key={item.label}>
                     {item.action === "contact" ? (
@@ -186,9 +186,9 @@ export function SplitFooter(): JSX.Element {
                         type="button"
                         aria-label={item.label}
                         onClick={() => openContact()}
-                        className="focus-white flex w-full cursor-pointer items-center py-4 text-left font-display text-sm font-bold tracking-[0.1em] text-[#1C1C1C] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
+                        className="focus-white flex w-full cursor-pointer items-center py-4 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
                       >
-                        <span className="text-[#1C1C1C]">{item.label}</span>
+                        <span className="text-[#FFFFFF]">{item.label}</span>
                       </button>
                     ) : (
                       <a
@@ -199,9 +199,9 @@ export function SplitFooter(): JSX.Element {
                             navigateToSection(item.href);
                           }
                         }}
-                        className="focus-white flex w-full items-center py-4 font-display text-sm font-bold tracking-[0.1em] text-[#1C1C1C] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
+                        className="focus-white flex w-full items-center py-4 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5 sm:py-4.5 sm:text-base"
                       >
-                        <span className="text-[#1C1C1C]">{item.label}</span>
+                        <span className="text-[#FFFFFF]">{item.label}</span>
                       </a>
                     )}
                   </li>
@@ -211,7 +211,7 @@ export function SplitFooter(): JSX.Element {
           </div>
 
           {/* Bottom Legal & Copyright Divider Row */}
-          <div className="mt-10 flex flex-col justify-end gap-3 border-t border-[#1C1C1C]/25 pt-5 font-mono text-[10px] font-bold tracking-[0.12em] text-[#1C1C1C] uppercase sm:mt-12 sm:flex-row sm:items-center sm:text-[11px]">
+          <div className="mt-10 flex flex-col justify-end gap-3 border-t border-[#FFFFFF]/30 pt-5 font-mono text-[10px] font-bold tracking-[0.12em] text-[#FFFFFF] uppercase sm:mt-12 sm:flex-row sm:items-center sm:text-[11px]">
             <span>© 2026 PIXELS. ALL RIGHTS RESERVED.</span>
           </div>
         </div>

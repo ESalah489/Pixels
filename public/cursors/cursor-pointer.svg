@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none">
+  <!-- Natural Smooth Human Pointing Hand -->
+  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15V4a2 2 0 0 1 4 0v5.5a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0v2z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15V4a2 2 0 0 1 4 0v5.5a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0v2z" fill="#1C1C1C"/>
+  <!-- Terracotta Brand Green Index & Cuff Accents (#69984b) -->
+  <path d="M7 4a2 2 0 0 1 4 0v3.5H7V4z" fill="#69984b"/>
+  <rect x="9" y="19" width="7" height="2.5" fill="#69984b"/>
+</svg>

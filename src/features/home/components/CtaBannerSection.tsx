@@ -20,7 +20,7 @@ export function CtaBannerSection(): JSX.Element {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/cta-architecture.jpg"
+          src="/images/cta-architecture.webp"
           alt="Brutalist architectural perspective"
           fill
           sizes="100vw"
