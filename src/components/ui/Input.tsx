@@ -35,7 +35,7 @@ export function Input({
         aria-describedby={error ? errorId : undefined}
         className={cn(
           "h-12 w-full border border-[#1C1C1C] bg-[#F4F4F2] px-3.5 font-mono text-xs text-[#1C1C1C] placeholder:text-[#1C1C1C]/45 focus:border-terracotta focus:bg-[#FFFFFF] focus:outline-none",
-          error && "border-terracotta bg-terracotta/5",
+          error && "border-[#E53E3E] bg-[#E53E3E]/5 focus:border-[#E53E3E]",
           className
         )}
         {...props}
@@ -44,9 +44,10 @@ export function Input({
         <p
           id={errorId}
           role="alert"
-          className="font-mono text-[11px] font-medium text-terracotta"
+          className="flex items-center gap-1 font-mono text-[11px] font-bold text-[#E53E3E]"
         >
-          {error}
+          <span>[!]</span>
+          <span>{error}</span>
         </p>
       ) : null}
     </div>
@@ -83,7 +84,7 @@ export function Textarea({
         aria-describedby={error ? errorId : undefined}
         className={cn(
           "min-h-[116px] w-full resize-y border border-[#1C1C1C] bg-[#F4F4F2] p-3.5 font-mono text-xs text-[#1C1C1C] placeholder:text-[#1C1C1C]/45 focus:border-terracotta focus:bg-[#FFFFFF] focus:outline-none",
-          error && "border-terracotta bg-terracotta/5",
+          error && "border-[#E53E3E] bg-[#E53E3E]/5 focus:border-[#E53E3E]",
           className
         )}
         {...props}
@@ -92,9 +93,10 @@ export function Textarea({
         <p
           id={errorId}
           role="alert"
-          className="font-mono text-[11px] font-medium text-terracotta"
+          className="flex items-center gap-1 font-mono text-[11px] font-bold text-[#E53E3E]"
         >
-          {error}
+          <span>[!]</span>
+          <span>{error}</span>
         </p>
       ) : null}
     </div>
@@ -138,7 +140,7 @@ export function Select({
         aria-describedby={error ? errorId : undefined}
         className={cn(
           "h-12 w-full border border-[#1C1C1C] bg-[#F4F4F2] px-3.5 font-mono text-xs text-[#1C1C1C] focus:border-terracotta focus:bg-[#FFFFFF] focus:outline-none",
-          error && "border-terracotta",
+          error && "border-[#E53E3E] bg-[#E53E3E]/5 focus:border-[#E53E3E]",
           className
         )}
         {...props}
@@ -153,9 +155,10 @@ export function Select({
         <p
           id={errorId}
           role="alert"
-          className="font-mono text-[11px] font-medium text-terracotta"
+          className="flex items-center gap-1 font-mono text-[11px] font-bold text-[#E53E3E]"
         >
-          {error}
+          <span>[!]</span>
+          <span>{error}</span>
         </p>
       ) : null}
     </div>

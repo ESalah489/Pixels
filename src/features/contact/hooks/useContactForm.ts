@@ -119,8 +119,11 @@ export function useContactForm(): UseContactFormResult {
         }
       }
       setFieldErrors(nextErrors);
+      const firstErrorMessage =
+        Object.values(nextErrors).filter(Boolean)[0] ||
+        "Review highlighted specification fields.";
       toast.error("VALIDATION CHECK FAILED", {
-        description: "Review highlighted technical specification fields.",
+        description: firstErrorMessage,
       });
       return;
     }

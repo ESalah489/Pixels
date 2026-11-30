@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { sendContactLeadAlert } from "@/lib/alerts";
 import {
   checkRateLimit,
   contactFormSchema,
@@ -134,6 +135,16 @@ export async function POST(
   };
 
   const referenceCode = generateReferenceCode("PXL");
+
+  // Send real-time instant notification to Telegram Bot
+  try {
+    await sendContactLeadAlert({
+      ...sanitizedRecord,
+      referenceCode,
+    });
+  } catch (err) {
+    console.error("[Contact Route] Failed to send Telegram lead alert:", err);
+  }
 
   return NextResponse.json(
     {

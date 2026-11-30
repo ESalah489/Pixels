@@ -59,7 +59,7 @@ export const contactFormSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(16, "Include project specifications (minimum 16 characters).")
+    .min(3, "Brief must be at least 3 characters.")
     .max(1500, "Brief must stay under 1,500 characters."),
   websiteHoneypot: z.string().max(120).optional().default(""),
 });
