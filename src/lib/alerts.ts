@@ -11,6 +11,13 @@ export interface IncidentAlertPayload {
   readonly timestamp?: string;
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export async function sendTelegramAlert(
   payload: IncidentAlertPayload
 ): Promise<boolean> {
@@ -33,12 +40,12 @@ export async function sendTelegramAlert(
   const timeString = payload.timestamp ?? new Date().toISOString();
   const env = process.env.NODE_ENV ?? "development";
 
-  let formattedText = `${severityEmoji} *[PIXELS SYSTEM ALERT]*\n`;
-  formattedText += `*Title:* ${payload.title}\n`;
-  formattedText += `*Severity:* ${payload.severity ?? "HIGH"}\n`;
-  formattedText += `*Environment:* \`${env}\`\n`;
-  formattedText += `*Time:* \`${timeString}\`\n\n`;
-  formattedText += `*Message:*\n\`\`\`\n${payload.message.slice(0, 1000)}\n\`\`\``;
+  let html = `${severityEmoji} <b>[PIXELS SYSTEM ALERT]</b>\n`;
+  html += `<b>Title:</b> ${escapeHtml(payload.title)}\n`;
+  html += `<b>Severity:</b> ${payload.severity ?? "HIGH"}\n`;
+  html += `<b>Environment:</b> <code>${escapeHtml(env)}</code>\n`;
+  html += `<b>Time:</b> <code>${escapeHtml(timeString)}</code>\n\n`;
+  html += `<b>Message:</b>\n<pre>${escapeHtml(payload.message.slice(0, 1000))}</pre>`;
 
   if (payload.context && Object.keys(payload.context).length > 0) {
     try {
@@ -46,7 +53,7 @@ export async function sendTelegramAlert(
         0,
         500
       );
-      formattedText += `\n\n*Context:*\n\`\`\`json\n${contextString}\n\`\`\``;
+      html += `\n\n<b>Context:</b>\n<pre>${escapeHtml(contextString)}</pre>`;
     } catch {
       // Ignore serialization issues
     }
@@ -59,8 +66,8 @@ export async function sendTelegramAlert(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: formattedText,
-        parse_mode: "Markdown",
+        text: html,
+        parse_mode: "HTML",
         disable_web_page_preview: true,
       }),
     });
@@ -92,16 +99,16 @@ export async function sendContactLeadAlert(lead: {
     return false;
   }
 
-  let text = `*[NEW CLIENT LEAD // PIXELS TECH]*\n\n`;
-  text += `*Ref:* \`${lead.referenceCode}\`\n`;
-  text += `*Name:* ${lead.name}\n`;
-  text += `*Email:* ${lead.email}\n`;
-  text += `*Phone:* \`${lead.phone}\`\n`;
-  if (lead.company) text += `*Company:* ${lead.company}\n`;
-  text += `*Service:* ${lead.scope}\n`;
-  text += `*Budget:* ${lead.budget}\n\n`;
-  text += `*Brief / Message:*\n\`\`\`\n${lead.message}\n\`\`\`\n\n`;
-  text += `*Timestamp:* \`${new Date().toISOString()}\``;
+  let html = `🚀 <b>[NEW CLIENT LEAD // PIXELS TECH]</b>\n\n`;
+  html += `📋 <b>Ref:</b> <code>${escapeHtml(lead.referenceCode)}</code>\n`;
+  html += `👤 <b>Name:</b> ${escapeHtml(lead.name)}\n`;
+  html += `📧 <b>Email:</b> ${escapeHtml(lead.email)}\n`;
+  html += `📞 <b>Phone:</b> <code>${escapeHtml(lead.phone)}</code>\n`;
+  if (lead.company) html += `🏢 <b>Company:</b> ${escapeHtml(lead.company)}\n`;
+  html += `🎯 <b>Service:</b> <code>${escapeHtml(lead.scope)}</code>\n`;
+  html += `💰 <b>Budget:</b> ${escapeHtml(lead.budget)}\n\n`;
+  html += `📝 <b>Brief / Message:</b>\n<pre>${escapeHtml(lead.message)}</pre>\n\n`;
+  html += `⏰ <b>Timestamp:</b> <code>${new Date().toISOString()}</code>`;
 
   try {
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
@@ -110,8 +117,8 @@ export async function sendContactLeadAlert(lead: {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text,
-        parse_mode: "Markdown",
+        text: html,
+        parse_mode: "HTML",
         disable_web_page_preview: true,
       }),
     });

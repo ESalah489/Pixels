@@ -57,9 +57,23 @@ export function AppProviders({ children }: AppProvidersProps): JSX.Element {
         <DeferredOverlays />
         <Toaster
           position="bottom-right"
+          theme="dark"
           toastOptions={{
-            className:
-              "!rounded-none !border !border-[#1C1C1C] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !text-xs !tracking-wider",
+            style: {
+              background: "#1C1C1C",
+              color: "#FFFFFF",
+              border: "1px solid #444444",
+              borderRadius: "0px",
+              fontFamily: "var(--font-jetbrains-mono), monospace",
+              padding: "14px 18px",
+            },
+            classNames: {
+              toast: "!rounded-none !border !border-[#444444] !bg-[#1C1C1C] !text-[#FFFFFF] !font-mono !shadow-2xl",
+              title: "!text-[#FFFFFF] !font-bold !text-xs !tracking-wider !uppercase",
+              description: "!text-[#F4F4F2] !font-medium !text-[12px] !leading-relaxed !mt-1",
+              error: "!border-[#E53E3E] !bg-[#1C1C1C] !text-[#FFFFFF]",
+              success: "!border-[#69984b] !bg-[#1C1C1C] !text-[#FFFFFF]",
+            },
           }}
         />
       </SmoothScrollProvider>
