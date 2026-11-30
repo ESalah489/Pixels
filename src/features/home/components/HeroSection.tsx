@@ -70,7 +70,7 @@ export function HeroSection(): JSX.Element {
       <div className="relative mx-auto max-w-[1920px] md:h-[780px] lg:h-[940px] xl:h-[1050px]">
 
         {/* Upper Full-Bleed Interactive 3D Pixel Matrix & Wave Visual */}
-        <div className="relative h-[260px] w-full overflow-hidden bg-[#1C1C1C] sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
+        <div className="relative h-[280px] w-full overflow-hidden bg-[#1C1C1C] sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
           <InteractivePixelHero />
         </div>
 

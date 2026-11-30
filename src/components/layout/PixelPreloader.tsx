@@ -415,6 +415,8 @@ export function PixelPreloader(): JSX.Element | null {
 
   const apertureRef = useRef<HTMLDivElement | null>(null);
   const releaseLockRef = useRef<(() => void) | null>(null);
+  const statusRef = useRef<HTMLSpanElement | null>(null);
+  const pctRef = useRef<HTMLSpanElement | null>(null);
 
   const releaseLenis = () => {
     if (typeof document !== "undefined") {
@@ -469,16 +471,52 @@ export function PixelPreloader(): JSX.Element | null {
 
     releaseLockRef.current = acquireOverlayLenisLock();
 
-    const startOrigin =
-      (window as unknown as { __PIXELS_PRELOADER_START?: number })
-        .__PIXELS_PRELOADER_START ?? performance.now();
-    const elapsed = Math.max(0, performance.now() - startOrigin);
+    const start = performance.now();
+    const delay = 200;
+    const duration = 1400;
+    const letters = ["P", "I", "X", "E", "L", "S"];
+    const thresholds = [0.33, 0.46, 0.59, 0.73, 0.86, 1.0];
+    let rafId: number;
+
+    const tick = (now: number) => {
+      const timeElapsed = now - start;
+      if (timeElapsed < delay) {
+        if (pctRef.current) pctRef.current.textContent = "0%";
+        if (statusRef.current) {
+          statusRef.current.textContent = "STATUS: INITIALIZING // MATRIX_STANDBY";
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      const p = Math.min(1, (timeElapsed - delay) / duration);
+      if (pctRef.current) {
+        pctRef.current.textContent = `${Math.round(p * 100)}%`;
+      }
+      if (statusRef.current) {
+        if (p >= 1) {
+          statusRef.current.textContent = "STATUS: APERTURE_UNLOCKED // SYSTEM_READY";
+        } else {
+          let idx = 0;
+          for (let i = 0; i < thresholds.length; i++) {
+            if (p < thresholds[i]) {
+              idx = i;
+              break;
+            }
+          }
+          statusRef.current.textContent = `STATUS: ASSEMBLING [${idx + 1}/6] — ${letters[idx]}`;
+        }
+      }
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
 
     // Synchronize timers with actual CSS keyframe start time while guaranteeing snappy assembly
-    const holdDelay = Math.max(200, 1100 - elapsed);
-    const zoomDelay = Math.max(holdDelay + 300, 1400 - elapsed);
-    const fadeDelay = Math.max(zoomDelay + 350, 1750 - elapsed);
-    const completeDelay = Math.max(fadeDelay + 150, 1900 - elapsed);
+    const holdDelay = 1100;
+    const zoomDelay = 1400;
+    const fadeDelay = 1750;
+    const completeDelay = 1900;
 
     const holdTimer = setTimeout(() => {
       setPhase("word-hold");
@@ -501,6 +539,7 @@ export function PixelPreloader(): JSX.Element | null {
     }, completeDelay);
 
     return () => {
+      cancelAnimationFrame(rafId);
       clearTimeout(holdTimer);
       clearTimeout(zoomTimer);
       clearTimeout(fadeTimer);
@@ -587,49 +626,6 @@ export function PixelPreloader(): JSX.Element | null {
               animation: preloaderBarAnim 1.4s 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
             }
           `,
-        }}
-      />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){
-            var root = document.getElementById('pixels-preloader-root');
-            if (sessionStorage.getItem('pixels_preloader_seen') || navigator.webdriver || /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(navigator.userAgent)) {
-              if (root) root.style.display = 'none';
-              return;
-            }
-            var pct = document.getElementById('pixels-preloader-pct');
-            var status = document.getElementById('pixels-preloader-status');
-            var start = performance.now();
-            window.__PIXELS_PRELOADER_START = start;
-            var delay = 200;
-            var duration = 1400;
-            var letters = ['P', 'I', 'X', 'E', 'L', 'S'];
-            var thresholds = [0.33, 0.46, 0.59, 0.73, 0.86, 1.0];
-            function tick(now) {
-              var elapsed = now - start;
-              if (elapsed < delay) {
-                if (pct) pct.textContent = '0%';
-                if (status) status.textContent = 'STATUS: INITIALIZING // MATRIX_STANDBY';
-                requestAnimationFrame(tick);
-                return;
-              }
-              var p = Math.min(1, (elapsed - delay) / duration);
-              if (pct) pct.textContent = Math.round(p * 100) + '%';
-              if (status) {
-                if (p >= 1) {
-                  status.textContent = 'STATUS: APERTURE_UNLOCKED // SYSTEM_READY';
-                } else {
-                  var idx = 0;
-                  for (var i = 0; i < thresholds.length; i++) {
-                    if (p < thresholds[i]) { idx = i; break; }
-                  }
-                  status.textContent = 'STATUS: ASSEMBLING [' + (idx + 1) + '/6] — ' + letters[idx];
-                }
-              }
-              if (p < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-          })();`,
         }}
       />
       {/* 
@@ -797,6 +793,7 @@ export function PixelPreloader(): JSX.Element | null {
         >
           <div className="flex flex-col gap-1.5">
             <span
+              ref={statusRef}
               id="pixels-preloader-status"
               suppressHydrationWarning
               className="text-[#A0A0A0]"
@@ -811,6 +808,7 @@ export function PixelPreloader(): JSX.Element | null {
                 />
               </div>
               <span
+                ref={pctRef}
                 id="pixels-preloader-pct"
                 suppressHydrationWarning
                 className="text-terracotta font-semibold"
@@ -820,11 +818,11 @@ export function PixelPreloader(): JSX.Element | null {
             </div>
           </div>
 
-          <div className="text-right">
-            <div className="text-[#A0A0A0] font-semibold">
+          <div className="text-right" suppressHydrationWarning>
+            <div className="text-[#A0A0A0] font-semibold" suppressHydrationWarning>
               PIXELS TECH
             </div>
-            <div className="text-[10px] text-[#555555]">
+            <div className="text-[10px] text-[#555555]" suppressHydrationWarning>
               DIGITAL TECH STUDIO — EST. 2026
             </div>
           </div>

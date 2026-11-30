@@ -111,6 +111,7 @@ export function InteractivePixelHero(): JSX.Element {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
 
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -518,7 +519,7 @@ export function InteractivePixelHero(): JSX.Element {
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerDown={handlePointerDown}
-      className="relative h-full w-full select-none overflow-hidden bg-[#1C1C1C] cursor-crosshair touch-none"
+      className="relative h-full w-full select-none overflow-hidden bg-[#1C1C1C] cursor-crosshair md:touch-none touch-auto"
       aria-label="Interactive Pixel Matrix Hero with Image Tiles and Hover Waves"
     >
       {/* Dark Film Grain Noise Texture Background */}
@@ -528,14 +529,14 @@ export function InteractivePixelHero(): JSX.Element {
         aria-hidden="true"
       />
 
-      {/* LCP Static Image: remains opacity-100 permanently underneath Canvas for zero LCP invalidation */}
+      {/* LCP Static Image: focused directly on the 3D voxel cubes cluster */}
       <Image
         src={IMAGE_SRC}
         alt="PIXELS Studio 3D Pixel Voxel Matrix"
         fill
         priority
         fetchPriority="high"
-        quality={75}
+        quality={85}
         sizes="100vw"
         placeholder="blur"
         blurDataURL={MONOCHROME_BLUR_DATA_URL}
@@ -545,14 +546,14 @@ export function InteractivePixelHero(): JSX.Element {
           setIsLoaded(true);
           wakeLoopRef.current?.();
         }}
-        className="object-cover object-center"
+        className="object-cover object-[32%_44%] md:object-center"
       />
 
-      {/* Interactive GSAP/HTML5 Pixel Grid Canvas */}
+      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active on desktop where mouse waves exist */}
       {!prefersReducedMotion && (
         <canvas
           ref={canvasRef}
-          className={`absolute inset-0 block h-full w-full transition-opacity duration-500 ease-out ${
+          className={`hidden md:block absolute inset-0 h-full w-full transition-opacity duration-500 ease-out ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
         />

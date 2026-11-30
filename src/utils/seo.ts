@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
 
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.startsWith("http")
+      ? process.env.NEXT_PUBLIC_SITE_URL
+      : `https://${process.env.NEXT_PUBLIC_SITE_URL}`;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "https://pixelstechbeta.vercel.app";
+}
+
 export const SITE_CONFIG = {
   name: "PIXELS TECH",
   legalName: "PIXELS TECH Digital Engineering & Technology Studio",
   tagline: "BUILDING WITH PRECISION. DELIVERING WITH CONFIDENCE.",
   description:
     "PIXELS TECH is a digital software and technology house building custom websites, web & mobile apps, e-commerce platforms, UI/UX design and brand identities for businesses.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: resolveSiteUrl(),
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
   locale: "en_US",
@@ -77,16 +92,26 @@ export function buildRootMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: SITE_CONFIG.locale,
-      url: "/",
-      siteName: SITE_CONFIG.legalName,
+      url: SITE_CONFIG.url,
+      siteName: SITE_CONFIG.name,
       title: "PIXELS TECH — Digital Engineering & Software Studio",
       description: SITE_CONFIG.description,
+      images: [
+        {
+          url: `${SITE_CONFIG.url}/og-image.png`,
+          secureUrl: `${SITE_CONFIG.url}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "PIXELS TECH — Digital Engineering & Technology Studio",
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: "PIXELS TECH — Digital Engineering & Software Studio",
       description: SITE_CONFIG.description,
-      images: ["/og-image.png"],
+      images: [`${SITE_CONFIG.url}/og-image.png`],
     },
     robots: {
       index: true,
