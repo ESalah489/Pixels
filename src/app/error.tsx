@@ -109,10 +109,6 @@ export default function ErrorBoundaryPage({
             <a href={formatPhoneHref(SITE_CONFIG.phones[0])}>
               {SITE_CONFIG.phones[0]}
             </a>
-            <span>|</span>
-            <a href={formatPhoneHref(SITE_CONFIG.phones[1])}>
-              {SITE_CONFIG.phones[1]}
-            </a>
           </div>
         </div>
       </ChamferedBox>

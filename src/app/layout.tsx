@@ -3,6 +3,7 @@ import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import type { JSX, ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { PixelPreloader } from "@/components/layout/PixelPreloader";
+import { QuickCommsDock } from "@/components/layout/QuickCommsDock";
 import { SplitFooter } from "@/components/layout/SplitFooter";
 import { AppProviders } from "@/providers/AppProviders";
 import { buildRootMetadata, buildStructuredDataJson } from "@/utils/seo";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
           </a>
           <Header />
           <div className="flex flex-1 flex-col">{children}</div>
+          <QuickCommsDock />
           <SplitFooter />
         </AppProviders>
       </body>

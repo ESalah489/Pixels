@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ServiceCardItem } from "@/features/home/components/ServiceCardItem";
 import { SERVICES_LIST } from "@/features/home/data/studioData";
@@ -10,7 +11,8 @@ export function ServicesGridSection(): JSX.Element {
       aria-labelledby="services-heading"
       className="relative border-b border-[#1C1C1C] bg-[#F4F4F2]"
     >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
+      <BlueprintGrid tone="light" />
+      <div className="relative z-10 mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Heading Column with 1px Right Structural Grid Border */}
 
         <div className="border-b border-[#1C1C1C] p-5 py-12 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">

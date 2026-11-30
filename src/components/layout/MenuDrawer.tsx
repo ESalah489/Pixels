@@ -22,8 +22,8 @@ const MENU_GRID_ITEMS: readonly MenuGridItem[] = [
   { number: "02", label: "SERVICES", href: "#services" },
   { number: "03", label: "PRINCIPLES", href: "#principles" },
   { number: "04", label: "PROJECTS", href: "#projects" },
-  { number: "05", label: "SYSTEM", href: "#system" },
-  { number: "06", label: "CONTACT", action: "contact" },
+  { number: "05", label: "FOUNDERS", href: "#team" },
+  { number: "06", label: "FAQ // SLA", href: "#faq" },
 ];
 
 const FOCUSABLE_SELECTOR =
@@ -200,15 +200,6 @@ export default function MenuDrawer(): JSX.Element {
                 className="focus-white transition-colors hover:text-[#FFFFFF]"
               >
                 {SITE_CONFIG.phones[0]}
-              </a>
-              <span className="text-[#FFFFFF]/35" aria-hidden="true">
-                |
-              </span>
-              <a
-                href={formatPhoneHref(SITE_CONFIG.phones[1])}
-                className="focus-white transition-colors hover:text-[#FFFFFF]"
-              >
-                {SITE_CONFIG.phones[1]}
               </a>
             </div>
           </div>

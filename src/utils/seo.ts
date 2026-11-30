@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
     "PIXELS is a brutalist-geometric digital design and software engineering studio building high-performance web platforms, mobile applications, and distinctive brand identities.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pixels-studio.vercel.app",
   email: "PIXLES.INQUIRY@GMAIL.COM",
-  phones: ["+201017244898", "+201011654789"] as const,
+  phones: ["+201011654789"] as const,
   locale: "en_US",
   themeColor: "#69984b",
   canvasColor: "#F4F4F2",

@@ -129,7 +129,7 @@ export default function GlobalError({
             }}
           >
             <strong>DIRECT CONTACTS:</strong> PIXLES.INQUIRY@GMAIL.COM |
-            +201017244898 | +201011654789
+            +201011654789
           </div>
         </main>
       </body>

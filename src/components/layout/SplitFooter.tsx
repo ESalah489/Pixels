@@ -21,8 +21,8 @@ const FOOTER_DIRECTORY: readonly FooterDirectoryItem[] = [
   { label: "SERVICES", href: "#services" },
   { label: "PROJECTS", href: "#projects" },
   { label: "ABOUT", href: "#stats" },
-  { label: "TEAM", href: "#principles" },
-  { label: "NEWS", href: "#projects" },
+  { label: "FOUNDERS // TEAM", href: "#team" },
+  { label: "FAQ // PROTOCOL", href: "#faq" },
   { label: "CAREERS", action: "contact" },
   { label: "CONTACT", action: "contact" },
 ];
@@ -76,15 +76,6 @@ export function SplitFooter(): JSX.Element {
                   className="focus-white text-[#1C1C1C] hover:underline"
                 >
                   {SITE_CONFIG.phones[0]}
-                </a>
-                <span className="text-[#1C1C1C]/65" aria-hidden="true">
-                  |
-                </span>
-                <a
-                  href={formatPhoneHref(SITE_CONFIG.phones[1])}
-                  className="focus-white text-[#1C1C1C] hover:underline"
-                >
-                  {SITE_CONFIG.phones[1]}
                 </a>
               </div>
             </div>

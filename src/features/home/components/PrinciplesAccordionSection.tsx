@@ -4,14 +4,17 @@ import { useState, type JSX } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Accordion, type AccordionEntry } from "@/components/ui/Accordion";
+import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { PRINCIPLES_LIST } from "@/features/home/data/studioData";
+import { useUiStore } from "@/store/useUiStore";
 
 export function PrinciplesAccordionSection(): JSX.Element {
   const [activePrincipleId, setActivePrincipleId] = useState<string>(
-  PRINCIPLES_LIST[0]?.id ?? "",
-);
+    PRINCIPLES_LIST[0]?.id ?? "",
+  );
   const prefersReducedMotion = useReducedMotion();
+  const openContact = useUiStore((s) => s.openContact);
 
   const activePrinciple =
     PRINCIPLES_LIST.find((item) => item.id === activePrincipleId) ??
@@ -24,14 +27,17 @@ export function PrinciplesAccordionSection(): JSX.Element {
     title: principle.title,
     content: (
       <div className="space-y-4">
-        <p className="font-mono text-xs leading-relaxed text-[#1C1C1C]/85 sm:text-sm">
+        <p className="font-mono text-xs leading-relaxed text-[#1C1C1C] sm:text-sm">
           {principle.summary}
         </p>
 
         <ul className="space-y-2 border-t border-[#1C1C1C]/15 pt-3.5 font-mono text-xs text-[#1C1C1C]">
           {principle.protocolSteps.map((step, idx) => (
             <li key={step} className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
+              <span
+                className="chamfer-tr-bl mt-0.5 inline-flex shrink-0 bg-terracotta px-1.5 py-0.5 text-[10px] font-bold text-[#1C1C1C]"
+                style={{ ["--chamfer-size" as string]: "4px" }}
+              >
                 0{idx + 1}
               </span>
               <span>{step}</span>
@@ -39,8 +45,17 @@ export function PrinciplesAccordionSection(): JSX.Element {
           ))}
         </ul>
 
-        <div className="inline-block border border-[#1C1C1C] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.13em] text-[#1C1C1C] uppercase sm:text-[11px]">
-          {principle.technicalNote}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#C8C8C8] pt-4 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
+          <span className="bg-terracotta px-2.5 py-1 text-[#1C1C1C]">
+            {principle.technicalNote}
+          </span>
+          <button
+            type="button"
+            onClick={() => openContact()}
+            className="cursor-pointer text-terracotta underline underline-offset-4 hover:text-[#1C1C1C]"
+          >
+            REQUEST CUSTOM QUOTE -&gt;
+          </button>
         </div>
       </div>
     ),
@@ -50,9 +65,10 @@ export function PrinciplesAccordionSection(): JSX.Element {
     <section
       id="principles"
       aria-labelledby="principles-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] "
+      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2]"
     >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
+      <BlueprintGrid tone="light" />
+      <div className="relative z-10 mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-12">
         {/* Left Dynamic Column: Both Text (Title + Description + Badge) AND Image Update on Tab Click */}
         <div className="flex flex-col justify-between border-b border-[#1C1C1C] p-5 py-12 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
           <div>

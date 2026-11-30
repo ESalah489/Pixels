@@ -64,7 +64,7 @@ export function StatsPhilosophySection(): JSX.Element {
     >
       <BlueprintGrid tone="dark" />
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:mb-10 sm:text-xs">
           <span>01 // DIGITAL CREATIVE STUDIO</span>
           <span className="hidden sm:inline">DESIGNING · DEVELOPING · DELIVERING</span>

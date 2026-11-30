@@ -4,6 +4,8 @@ import { StatsPhilosophySection } from "@/features/home/components/StatsPhilosop
 import { ServicesGridSection } from "@/features/home/components/ServicesGridSection";
 import { PrinciplesAccordionSection } from "@/features/home/components/PrinciplesAccordionSection";
 import { ProjectsSection } from "@/features/home/components/ProjectsSection";
+import { FoundersSection } from "@/features/home/components/FoundersSection";
+import { FaqAccordionSection } from "@/features/home/components/FaqAccordionSection";
 import { CtaBannerSection } from "@/features/home/components/CtaBannerSection";
 
 export function HomeView(): JSX.Element {
@@ -14,6 +16,8 @@ export function HomeView(): JSX.Element {
       <ServicesGridSection />
       <PrinciplesAccordionSection />
       <ProjectsSection />
+      <FoundersSection />
+      <FaqAccordionSection />
       <CtaBannerSection />
     </main>
   );

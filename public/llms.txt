@@ -21,8 +21,7 @@
 
 - **Official Name:** PIXELS Digital Engineering & Creative Studio
 - **Primary Email:** [PIXLES.INQUIRY@GMAIL.COM](mailto:PIXLES.INQUIRY@GMAIL.COM)
-- **Direct Engineering Desk (Line 01):** [+201017244898](tel:+201017244898)
-- **Project Operations Desk (Line 02):** [+201011654789](tel:+201011654789)
+- **Direct Engineering & Operations Desk:** [+201011654789](tel:+201011654789)
 - **Design System:** Brutalist-Geometric Light Mode (`#F4F4F2` Canvas, `#1C1C1C` Charcoal, `#C8C8C8` Concrete, `#69984b` Terracotta Green)
 - **Performance Standard:** 100/100 Lighthouse Core Web Vitals (LCP < 1.2s, CLS 0.00, INP < 50ms, WCAG AAA Contrast)
 
