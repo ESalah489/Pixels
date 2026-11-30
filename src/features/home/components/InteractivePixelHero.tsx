@@ -546,7 +546,7 @@ export function InteractivePixelHero(): JSX.Element {
           setIsLoaded(true);
           wakeLoopRef.current?.();
         }}
-        className="object-cover object-[32%_44%] md:object-center"
+        className="object-cover object-[32%_45%] md:object-center"
       />
 
       {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active on desktop where mouse waves exist */}
