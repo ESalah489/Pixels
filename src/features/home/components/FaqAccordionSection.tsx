@@ -12,6 +12,7 @@ import {
 } from "@/features/home/data/studioData";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ensureGsapRegistered } from "@/lib/gsap-registry";
+import { animateAccordionItem, syncAccordionIcon } from "@/lib/accordion-motion";
 import { useUiStore } from "@/store/useUiStore";
 import { cn } from "@/utils/cn";
 
@@ -27,110 +28,42 @@ export function FaqAccordionSection(): JSX.Element {
   const iconRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const badgeRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const isInitialMountRef = useRef<boolean>(true);
+  const [initialActiveId] = useState<string>(FAQ_LIST[0]?.id ?? "faq-01");
 
   const activeFaq =
     FAQ_LIST.find((item) => item.id === activeId) ?? FAQ_LIST[0];
 
-  // Animate accordion panels, icons, and left telemetry card via GSAP whenever activeId changes
+  // Smooth GSAP accordion: panels + icons + the left telemetry card follow the active protocol
   useEffect(() => {
     const gsap = ensureGsapRegistered();
-    const immediate = prefersReducedMotion || isInitialMountRef.current;
+    const isFirstRun = isInitialMountRef.current;
+    isInitialMountRef.current = false;
 
-    if (!immediate && leftCardContentRef.current) {
+    FAQ_LIST.forEach((item) => {
+      const isOpen = item.id === activeId;
+      if (isFirstRun) {
+        syncAccordionIcon(iconRefs.current[item.id] ?? null, isOpen);
+        return;
+      }
+      animateAccordionItem(
+        {
+          panel: panelRefs.current[item.id] ?? null,
+          inner: innerRefs.current[item.id] ?? null,
+          icon: iconRefs.current[item.id] ?? null,
+        },
+        isOpen,
+        prefersReducedMotion,
+      );
+    });
+
+    if (!isFirstRun && !prefersReducedMotion && leftCardContentRef.current) {
       gsap.killTweensOf(leftCardContentRef.current);
       gsap.fromTo(
         leftCardContentRef.current,
         { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
       );
     }
-
-    FAQ_LIST.forEach((item) => {
-      const isOpen = item.id === activeId;
-      const panel = panelRefs.current[item.id];
-      const inner = innerRefs.current[item.id];
-      const icon = iconRefs.current[item.id];
-      const badge = badgeRefs.current[item.id];
-
-      if (!panel || !inner) return;
-
-      gsap.killTweensOf([panel, inner]);
-      if (icon) gsap.killTweensOf(icon);
-      if (badge) gsap.killTweensOf(badge);
-
-      if (immediate) {
-        gsap.set(panel, {
-          height: isOpen ? "auto" : 0,
-          opacity: isOpen ? 1 : 0,
-        });
-        gsap.set(inner, {
-          y: isOpen ? 0 : -10,
-          opacity: isOpen ? 1 : 0,
-        });
-        if (icon) {
-          gsap.set(icon, { rotate: isOpen ? 45 : 0 });
-        }
-        return;
-      }
-
-      if (isOpen) {
-        gsap.to(panel, {
-          height: "auto",
-          opacity: 1,
-          duration: 0.38,
-          ease: "power3.out",
-        });
-        gsap.fromTo(
-          inner,
-          { y: -12, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.34,
-            delay: 0.04,
-            ease: "power3.out",
-          }
-        );
-        if (icon) {
-          gsap.to(icon, {
-            rotate: 45,
-            scale: 1.08,
-            duration: 0.32,
-            ease: "back.out(2)",
-          });
-        }
-        if (badge) {
-          gsap.fromTo(
-            badge,
-            { scale: 0.9 },
-            { scale: 1, duration: 0.28, ease: "back.out(2)" }
-          );
-        }
-      } else {
-        gsap.to(panel, {
-          height: 0,
-          opacity: 0,
-          duration: 0.28,
-          ease: "power2.inOut",
-        });
-        gsap.to(inner, {
-          y: -8,
-          opacity: 0,
-          duration: 0.2,
-          ease: "power2.in",
-        });
-        if (icon) {
-          gsap.to(icon, {
-            rotate: 0,
-            scale: 1,
-            duration: 0.26,
-            ease: "power2.out",
-          });
-        }
-      }
-    });
-
-    isInitialMountRef.current = false;
   }, [activeId, prefersReducedMotion]);
 
   const handleToggle = useCallback((id: string) => {
@@ -371,10 +304,8 @@ export function FaqAccordionSection(): JSX.Element {
                       role="region"
                       aria-labelledby={triggerId}
                       className="overflow-hidden"
-                      style={{
-                        height: isOpen ? "auto" : 0,
-                        opacity: isOpen ? 1 : 0,
-                      }}
+                      inert={!isOpen}
+                      style={{ height: item.id === initialActiveId ? undefined : 0 }}
                     >
                       <div
                         ref={(el) => {

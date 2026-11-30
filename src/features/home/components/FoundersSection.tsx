@@ -75,7 +75,7 @@ export function FoundersSection(): JSX.Element {
 
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
             <span className="border border-[#1C1C1C] bg-[#FFFFFF] px-3 py-1.5 font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
-              2 CO-FOUNDERS // CAIRO, EG
+              2 CO-FOUNDERS // PRINCIPAL ENGINEERS
             </span>
             <span className="bg-terracotta px-3 py-1.5 font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
               100% HANDS-ON EXECUTION

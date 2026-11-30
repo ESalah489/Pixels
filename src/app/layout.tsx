@@ -6,7 +6,8 @@ import { PixelPreloader } from "@/components/layout/PixelPreloader";
 import { QuickCommsDock } from "@/components/layout/QuickCommsDock";
 import { SplitFooter } from "@/components/layout/SplitFooter";
 import { AppProviders } from "@/providers/AppProviders";
-import { buildRootMetadata, buildStructuredDataJson } from "@/utils/seo";
+import { buildRootMetadata } from "@/utils/seo";
+import { buildStructuredDataJson } from "@/utils/structured-data";
 import "./globals.css";
 
 const chakraPetch = Chakra_Petch({

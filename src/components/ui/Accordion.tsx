@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type JSX, type ReactNode } from "react";
+import { useEffect, useRef, useState, type JSX, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { ensureGsapRegistered } from "@/lib/gsap-registry";
+import {
+  animateAccordionItem,
+  syncAccordionIcon,
+} from "@/lib/accordion-motion";
 import { cn } from "@/utils/cn";
 
 export interface AccordionEntry {
@@ -29,99 +32,30 @@ export function Accordion({
   const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const innerRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const iconRefs = useRef<Record<string, HTMLSpanElement | null>>({});
-  const badgeRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const isInitialMountRef = useRef<boolean>(true);
+  // Frozen on first render so React never touches panel height again (GSAP owns it).
+  const [initialActiveId] = useState<string>(activeId);
 
   useEffect(() => {
-    const gsap = ensureGsapRegistered();
-    const immediate = prefersReducedMotion || isInitialMountRef.current;
+    const isFirstRun = isInitialMountRef.current;
+    isInitialMountRef.current = false;
 
     items.forEach((item) => {
       const isOpen = item.id === activeId;
-      const panel = panelRefs.current[item.id];
-      const inner = innerRefs.current[item.id];
-      const icon = iconRefs.current[item.id];
-      const badge = badgeRefs.current[item.id];
-
-      if (!panel || !inner) return;
-
-      gsap.killTweensOf([panel, inner]);
-      if (icon) gsap.killTweensOf(icon);
-      if (badge) gsap.killTweensOf(badge);
-
-      if (immediate) {
-        gsap.set(panel, {
-          height: isOpen ? "auto" : 0,
-          opacity: isOpen ? 1 : 0,
-        });
-        gsap.set(inner, {
-          y: isOpen ? 0 : -10,
-          opacity: isOpen ? 1 : 0,
-        });
-        if (icon) {
-          gsap.set(icon, { rotate: isOpen ? 45 : 0 });
-        }
+      if (isFirstRun) {
+        syncAccordionIcon(iconRefs.current[item.id] ?? null, isOpen);
         return;
       }
-
-      if (isOpen) {
-        gsap.to(panel, {
-          height: "auto",
-          opacity: 1,
-          duration: 0.38,
-          ease: "power3.out",
-        });
-        gsap.fromTo(
-          inner,
-          { y: -12, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.34,
-            delay: 0.04,
-            ease: "power3.out",
-          }
-        );
-        if (icon) {
-          gsap.to(icon, {
-            rotate: 45,
-            scale: 1.08,
-            duration: 0.32,
-            ease: "back.out(2)",
-          });
-        }
-        if (badge) {
-          gsap.fromTo(
-            badge,
-            { scale: 0.9 },
-            { scale: 1, duration: 0.28, ease: "back.out(2)" }
-          );
-        }
-      } else {
-        gsap.to(panel, {
-          height: 0,
-          opacity: 0,
-          duration: 0.28,
-          ease: "power2.inOut",
-        });
-        gsap.to(inner, {
-          y: -8,
-          opacity: 0,
-          duration: 0.2,
-          ease: "power2.in",
-        });
-        if (icon) {
-          gsap.to(icon, {
-            rotate: 0,
-            scale: 1,
-            duration: 0.26,
-            ease: "power2.out",
-          });
-        }
-      }
+      animateAccordionItem(
+        {
+          panel: panelRefs.current[item.id] ?? null,
+          inner: innerRefs.current[item.id] ?? null,
+          icon: iconRefs.current[item.id] ?? null,
+        },
+        isOpen,
+        prefersReducedMotion,
+      );
     });
-
-    isInitialMountRef.current = false;
   }, [activeId, items, prefersReducedMotion]);
 
   return (
@@ -141,30 +75,24 @@ export function Accordion({
                 aria-controls={panelId}
                 onClick={() => onSelect(isOpen ? "" : item.id)}
                 className={cn(
-                  "group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden px-5 py-5 text-left transition-colors duration-200 sm:px-7 sm:py-6",
+                  "group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden px-5 py-5 text-left transition-colors duration-300 sm:px-7 sm:py-6",
                   isOpen
                     ? "bg-[#1C1C1C] text-[#FFFFFF]"
                     : "bg-[#F4F4F2]/85 text-[#1C1C1C] hover:bg-[#C8C8C8]/35"
                 )}
               >
-                {/* Active left accent bar */}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-0 bottom-0 left-0 w-1.5 transition-transform duration-300",
-                    isOpen
-                      ? "translate-x-0 bg-terracotta"
-                      : "-translate-x-full bg-terracotta"
+                    "absolute top-0 bottom-0 left-0 w-1.5 bg-terracotta transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]",
+                    isOpen ? "translate-x-0" : "-translate-x-full"
                   )}
                 />
 
                 <div className="flex items-start gap-4 sm:items-center sm:gap-6">
                   <span
-                    ref={(el) => {
-                      badgeRefs.current[item.id] = el;
-                    }}
                     className={cn(
-                      "chamfer-tr-bl inline-flex h-9 min-w-9 shrink-0 items-center justify-center px-2 font-mono text-xs font-bold transition-colors",
+                      "chamfer-tr-bl inline-flex h-9 min-w-9 shrink-0 items-center justify-center px-2 font-mono text-xs font-bold transition-colors duration-300",
                       isOpen
                         ? "bg-terracotta text-[#1C1C1C]"
                         : "border border-[#1C1C1C] bg-[#FFFFFF] text-[#1C1C1C]"
@@ -177,7 +105,7 @@ export function Accordion({
                   <div>
                     <span
                       className={cn(
-                        "block font-mono text-[10px] font-bold tracking-[0.18em] uppercase",
+                        "block font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition-colors duration-300",
                         isOpen ? "text-[#C8C8C8]" : "text-[#1C1C1C]/75"
                       )}
                     >
@@ -195,7 +123,7 @@ export function Accordion({
                   }}
                   aria-hidden="true"
                   className={cn(
-                    "chamfer-tr-bl inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors will-change-transform",
+                    "chamfer-tr-bl inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors duration-300 will-change-transform",
                     isOpen
                       ? "bg-terracotta text-[#1C1C1C]"
                       : "border border-[#1C1C1C] text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
@@ -207,7 +135,7 @@ export function Accordion({
               </button>
             </h3>
 
-            {/* GSAP-Controlled Collapsible Panel */}
+            {/* Height is owned by GSAP after mount: only the initially-open panel starts expanded */}
             <div
               id={panelId}
               ref={(el) => {
@@ -215,11 +143,9 @@ export function Accordion({
               }}
               role="region"
               aria-labelledby={triggerId}
-              className="overflow-hidden"
-              style={{
-                height: isOpen ? "auto" : 0,
-                opacity: isOpen ? 1 : 0,
-              }}
+              inert={!isOpen}
+              className="overflow-hidden will-change-[height]"
+              style={{ height: item.id === initialActiveId ? undefined : 0 }}
             >
               <div
                 ref={(el) => {

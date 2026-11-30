@@ -1,66 +1,45 @@
-# PIXELS — Digital Engineering & Creative Architectural Studio
+# PIXELS
 
-> Building with precision. Delivering with confidence. PIXELS is an enterprise digital engineering, architectural visualization, and structural web systems studio crafting zero-compromise digital infrastructure, industrial-grade platforms, and brutalist-geometric brand experiences.
+> PIXELS is a digital software engineering and creative studio building custom websites, web and mobile applications, e-commerce platforms, UI/UX design and brand identities for businesses. Two co-founders design and build every project directly — no outsourcing.
 
 ## Core Pages
+- [Home & Portfolio](https://pixels-studio.vercel.app/): Studio overview, services, principles, selected projects, founders and FAQ.
+- [Services](https://pixels-studio.vercel.app/#services): Web development, mobile app development, branding & visual identity, UI/UX design.
+- [Principles](https://pixels-studio.vercel.app/#principles): How PIXELS works from brand strategy to production launch.
+- [Selected Projects](https://pixels-studio.vercel.app/#projects): Live websites and apps delivered for real clients.
+- [Founders](https://pixels-studio.vercel.app/#team): The two co-founders who design and engineer every product.
+- [FAQ](https://pixels-studio.vercel.app/#faq): Timelines, 40/30/30 milestone payments, 100% IP ownership and 30-day post-launch warranty.
+- [Privacy Policy](https://pixels-studio.vercel.app/privacy-policy): Data protection and privacy practices.
+- [Terms of Service](https://pixels-studio.vercel.app/terms): Contractual terms, IP transfer and delivery commitments.
 
-- [Home & Portfolio Overview](https://pixels-studio.vercel.app/): Main studio overview, structural digital systems, architectural portfolio, interactive case studies, and engineering inquiry portal.
-- [Commercial Architecture Projects](https://pixels-studio.vercel.app/?category=COMMERCIAL): Scalable B2B portals, interactive spatial twins, CAD/BIM web viewers, and commercial enterprise infrastructure.
-- [Industrial Telemetry Projects](https://pixels-studio.vercel.app/?category=INDUSTRIAL): Real-time crane telemetry, supervisory dashboards, automated logistics scheduling, and high-reliability operational control interfaces.
-- [Digital & Systems Projects](https://pixels-studio.vercel.app/?category=DIGITAL): Zero-latency design systems, micro-frontend frameworks, and high-frequency edge platforms.
-- [Privacy Policy](https://pixels-studio.vercel.app/privacy-policy): Studio privacy practices, zero-tracking philosophy, and data protection guidelines.
-- [Terms of Service](https://pixels-studio.vercel.app/terms): Contractual terms, IP transfer policies, and SLA commitments.
+## Services
+- **Web Development:** Corporate websites, high-converting landing pages, e-commerce platforms, custom web apps and SaaS products (React, Next.js).
+- **Mobile App Development:** Cross-platform and native iOS/Android apps (React Native, Flutter).
+- **Branding & Visual Identity:** Logo design, typography, color systems, brand guidelines and assets.
+- **UI/UX Design:** User research, flows, wireframes, high-fidelity interfaces, prototypes and design systems.
 
-## Machine-Readable Resources
+## Selected Projects
+- [DINAMO](https://dinamo-app.com/): Travel & mobility website — website development.
+- [Almaabar Travels](https://almaabartravel.com/): Cross-border travel booking website — website development.
+- [Media Edge Group](https://mediaedgegroup.com/): Studio portfolio website — website development.
+- [Beehive](https://beehivegifts.com/): Gifts e-commerce website — website development.
+- [Betr. Studio](https://betr.studio): UI/UX design project.
+- [Cup of Change](https://cupofchange.com): Branding & identity project.
+- [Denty White](https://dentywhite.com): Mobile app project.
 
-- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
-- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
-- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.
-
-## Studio Identity & Contact Channels
-
+## Studio Identity & Contact
 - **Official Name:** PIXELS Digital Engineering & Creative Studio
+- **Operating Model:** Remote-first Digital Studio (Worldwide)
 - **Primary Email:** [PIXLES.INQUIRY@GMAIL.COM](mailto:PIXLES.INQUIRY@GMAIL.COM)
-- **Direct Engineering & Operations Desk:** [+201011654789](tel:+201011654789)
-- **Design System:** Brutalist-Geometric Light Mode (`#F4F4F2` Canvas, `#1C1C1C` Charcoal, `#C8C8C8` Concrete, `#69984b` Terracotta Green)
-- **Performance Standard:** 100/100 Lighthouse Core Web Vitals (LCP < 1.2s, CLS 0.00, INP < 50ms, WCAG AAA Contrast)
+- **Phone / WhatsApp:** [+201011654789](tel:+201011654789)
+- **Languages:** English, Arabic
 
-## Verified Track Record & Metrics
-
-- **3+** Delivered Enterprise Platforms & Structural Builds
-- **16+** Years Combined Digital & Architectural Systems Mastery
-- **98%** On-Schedule Precision & Zero-Defect Delivery Rate
-- **500+** Global Production Deployments & Technical Audits
-
-## Core Engineering & Creative Capabilities
-
-1. **Structural Web Architecture & Platforms (`01 // STRUCTURAL DIGITAL SYSTEMS`):** Next.js App Router applications, high-frequency edge platforms, zero-CLS design systems, and modular feature-driven codebases engineered for sub-second response times.
-2. **Commercial & Enterprise Infrastructure (`02 // COMMERCIAL INFRASTRUCTURE`):** Scalable B2B portals, interactive configurators, BIM/CAD web viewers, and resilient API ecosystems with strict security and rate-limiting controls.
-3. **Industrial Systems & Telemetry Interfaces (`03 // INDUSTRIAL TELEMETRY & OPS`):** Mission-critical control dashboards, real-time spatial twins, automated logistics interfaces, and high-contrast operational command centers.
-4. **Architectural Brand Identity & Motion (`04 // GEOMETRIC DESIGN & MOTION`):** Brutalist-geometric visual systems, GPU-composited WebGL/GSAP choreography, technical typography, and interactive product storytelling.
-
-## Operating Principles
-
-- **01 // Structural Integrity First:** Every layout, API contract, and state boundary is load-tested before surface polish begins.
-- **02 // Deterministic Precision:** Zero arbitrary spacing, zero unvalidated inputs, and strict mathematical grid alignment across every viewport.
-- **03 // Sub-Second Velocity:** Server-first rendering, surgical code splitting, and GPU-composited motion keep every interaction crisp under 50ms INP.
-- **04 // Transparent Execution:** Direct engineering communication, milestone telemetry, and measurable post-launch performance guarantees.
-
-## Featured Portfolio Works
-
-- [Monolith Civic Atrium](https://pixels-studio.vercel.app/?project=monolith-civic-atrium): Commercial spatial twin and public visitor portal for a 42,000 m² cantilevered concrete cultural complex in Cairo / Zurich.
-- [Vortex Logistics Terminal](https://pixels-studio.vercel.app/?project=vortex-logistics-terminal): Industrial crane telemetry and automated berth scheduling command platform processing 1.4M TEU annually.
-- [Kinetic Grid OS](https://pixels-studio.vercel.app/?project=kinetic-grid-os): Digital zero-latency design system and micro-frontend architecture powering 18 enterprise engineering subsidiaries.
-- [Axis Commercial Tower](https://pixels-studio.vercel.app/?project=axis-commercial-tower): Commercial interactive leasing matrix, structural sun-path simulator, and investor data room for a 64-story brutalist tower.
-- [Helios Solar Foundry](https://pixels-studio.vercel.app/?project=helios-solar-foundry): Industrial high-reliability supervisory interface and predictive maintenance engine for a 900MW photovoltaic plant.
-- [Vector Protocol Studio](https://pixels-studio.vercel.app/?project=vector-protocol-studio): Digital high-throughput WebAssembly CAD inspection suite and parametric documentation portal.
+## Working Terms (from the FAQ)
+- **Delivery time:** 2–4 weeks for corporate/web platforms, 4–8 weeks for custom apps, with weekly sprint demos.
+- **Payments:** 40% kickoff, 30% staging approval, 30% final QA and deployment.
+- **Ownership:** Clients receive 100% of source code, design files and IP with zero vendor lock-in.
+- **Support:** Free 30-day post-launch warranty plus optional monthly engineering SLA.
 
 ## Optional
-- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
-- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
-- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.
-
-## Optional
-- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all crawled production URLs.
-- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules and bot permissions for search and AI retrieval agents.
-- [Contact API](https://pixels-studio.vercel.app/api/contact): Rate-limited, Zod-validated endpoint for direct project inquiries and RFPs.
+- [XML Sitemap](https://pixels-studio.vercel.app/sitemap.xml): Machine-readable index of all public URLs.
+- [Robots Directives](https://pixels-studio.vercel.app/robots.txt): Crawler rules for search and AI retrieval agents.

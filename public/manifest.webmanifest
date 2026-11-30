@@ -1,21 +1,29 @@
 {
-  "name": "PIXELS — Digital Engineering & Creative Studio",
+  "id": "/",
+  "name": "PIXELS — Software Development Studio",
   "short_name": "PIXELS",
-  "description": "Building with precision. Delivering with confidence. Brutalist-geometric digital engineering and architectural studio.",
+  "description": "PIXELS is a software house building custom websites, web & mobile apps, e-commerce platforms, UI/UX design and brand identities for businesses.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["business", "productivity", "technology"],
   "background_color": "#F4F4F2",
   "theme_color": "#69984b",
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
