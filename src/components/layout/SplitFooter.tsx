@@ -44,8 +44,8 @@ export function SplitFooter(): JSX.Element {
             </p>
 
             <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#FFFFFF] uppercase sm:text-[15px]">
-              WE TURN CREATIVE IDEAS INTO DIGITAL EXPERIENCES, SMART SOLUTIONS, AND
-              MEANINGFUL BUSINESS GROWTH.
+              WE TURN CREATIVE IDEAS INTO DIGITAL EXPERIENCES, SMART SOLUTIONS,
+              AND MEANINGFUL BUSINESS GROWTH.
             </p>
 
             <div>
@@ -66,18 +66,16 @@ export function SplitFooter(): JSX.Element {
             <div className="space-y-2 pt-2 font-mono text-[11px] font-bold tracking-[0.08em] text-[#FFFFFF] sm:text-xs">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="focus-white block text-[#FFFFFF] hover:underline"
+                className="focus-white block text-[#FFFFFF] hover:underline w-fit"
               >
                 {SITE_CONFIG.email}
               </a>
-              <div className="flex flex-wrap items-center gap-2.5 text-[#FFFFFF] sm:gap-3">
-                <a
-                  href={formatPhoneHref(SITE_CONFIG.phones[0])}
-                  className="focus-white text-[#FFFFFF] hover:underline"
-                >
-                  {SITE_CONFIG.phones[0]}
-                </a>
-              </div>
+              <a
+                href={formatPhoneHref(SITE_CONFIG.phones[0])}
+                className="focus-white text-[#FFFFFF] hover:underline"
+              >
+                {SITE_CONFIG.phones[0]}
+              </a>
             </div>
           </div>
 
@@ -151,7 +149,9 @@ export function SplitFooter(): JSX.Element {
                               }}
                               className="focus-white flex w-full cursor-pointer items-center py-3.5 pl-2 text-left font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
                             >
-                              <span className="text-[#FFFFFF]">{item.label}</span>
+                              <span className="text-[#FFFFFF]">
+                                {item.label}
+                              </span>
                             </button>
                           ) : (
                             <a
@@ -160,12 +160,14 @@ export function SplitFooter(): JSX.Element {
                                 event.preventDefault();
                                 setIsMobileLinksOpen(false);
                                 if (item.href) {
-                                   navigateToSection(item.href);
+                                  navigateToSection(item.href);
                                 }
                               }}
                               className="focus-white flex w-full items-center py-3.5 pl-2 font-display text-sm font-bold tracking-[0.1em] text-[#FFFFFF] uppercase transition-transform duration-200 hover:translate-x-1.5"
                             >
-                              <span className="text-[#FFFFFF]">{item.label}</span>
+                              <span className="text-[#FFFFFF]">
+                                {item.label}
+                              </span>
                             </a>
                           )}
                         </li>
@@ -177,7 +179,10 @@ export function SplitFooter(): JSX.Element {
             </div>
 
             {/* TABLET & DESKTOP (md+): Full-Width Stacked Smooth-Scroll Links */}
-            <nav aria-label="Footer directory" className="hidden w-full md:block">
+            <nav
+              aria-label="Footer directory"
+              className="hidden w-full md:block"
+            >
               <ul className="divide-y divide-[#FFFFFF]/30 border-y border-[#FFFFFF]/30">
                 {FOOTER_DIRECTORY.map((item) => (
                   <li key={item.label}>

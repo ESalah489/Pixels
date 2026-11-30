@@ -136,7 +136,7 @@ export function QuickCommsDock(): JSX.Element | null {
       {/* Floating Dual-Chamfer Trigger Button */}
       <Button
         type="button"
-        variant={isExpanded ? "charcoal" : "terracotta"}
+        variant={"charcoal"}
         size="md"
         chamfer
         technicalCorners
