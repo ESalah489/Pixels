@@ -29,20 +29,20 @@ export const STATS_METRICS: readonly StatMetric[] = [
     sublabel: "DESIGN & DEVELOPMENT EXPERTISE",
   },
   {
-    id: "stat-products",
+    id: "stat-execution",
     index: "03",
-    numericTarget: 10,
-    suffix: "+",
-    label: "DIGITAL PLATFORMS",
-    sublabel: "WEBSITES & MOBILE EXPERIENCES",
+    numericTarget: 100,
+    suffix: "%",
+    label: "FOUNDER-LED EXECUTION",
+    sublabel: "ZERO MIDDLEMEN & OUTSOURCING",
   },
   {
-    id: "stat-branding",
+    id: "stat-response",
     index: "04",
-    numericTarget: 8,
-    suffix: "+",
-    label: "BRAND IDENTITIES",
-    sublabel: "VISUAL SYSTEMS & DESIGN TOKENS",
+    numericTarget: 24,
+    suffix: "h",
+    label: "INQUIRY RESPONSE SLA",
+    sublabel: "TECHNICAL BRIEF REVIEW",
   },
 ];
 
@@ -268,15 +268,15 @@ export const FAQ_LIST: readonly FaqItem[] = [
     code: "PROTOCOL 01 // TIMELINE & VELOCITY",
     question: "HOW LONG DOES IT TAKE TO ENGINEER AND LAUNCH A PROJECT?",
     answer:
-      "Standard corporate platforms and high-converting web systems launch within 2 to 4 weeks. Complex custom web applications, e-commerce ecosystems, and cross-platform mobile apps typically require 4 to 8 weeks — broken down into weekly verifiable sprint milestones.",
-    deliverablesTag: "2–8 WEEKS // WEEKLY SPRINT DEMOS",
+      "Standard business websites and high-converting landing pages launch within 2 to 4 weeks. Complex mobile applications, custom web platforms, and e-commerce ecosystems typically require 1 to 2 months (4 to 8 weeks) — broken down into weekly verifiable sprint milestones.",
+    deliverablesTag: "2 WEEKS – 2 MONTHS // WEEKLY SPRINT DEMOS",
     slaHighlight: "ON-SCHEDULE DELIVERY GUARANTEE",
     leftHeadline: "RAPID SPRINT VELOCITY. PREDICTABLE LAUNCH DATES.",
     leftSummary:
       "Every project is divided into weekly interactive staging releases so you can test live progress in real time — never waiting months in the dark for a reveal.",
     leftMetrics: [
-      { label: "WEB & BRAND PLATFORMS", value: "2–4 WEEKS" },
-      { label: "CUSTOM APPS & SAAS", value: "4–8 WEEKS" },
+      { label: "WEBSITES & LANDING PAGES", value: "2–4 WEEKS" },
+      { label: "MOBILE APPS & SYSTEMS", value: "1–2 MONTHS" },
     ],
   },
   {

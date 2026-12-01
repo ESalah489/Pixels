@@ -1,6 +1,6 @@
 import type { SelectOptionItem } from "@/components/ui/Input";
 
-export const DEFAULT_BUDGET_BRACKET = "$15K - $35K";
+export const DEFAULT_BUDGET_BRACKET = "$1,500 – $4,000";
 
 export const CONTACT_SCOPE_OPTIONS: readonly SelectOptionItem[] = [
   {
@@ -22,11 +22,17 @@ export const CONTACT_SCOPE_OPTIONS: readonly SelectOptionItem[] = [
 ];
 
 export const CONTACT_BUDGET_OPTIONS: readonly SelectOptionItem[] = [
-  { value: "$5K - $15K", label: "TIER 01 // $5,000 – $15,000 (STARTUP / MVP)" },
+  { value: "UNDER $1,500", label: "TIER 01 // UNDER $1,500 (LANDING PAGE / MVP)" },
   {
-    value: "$15K - $35K",
-    label: "TIER 02 // $15,000 – $35,000 (GROWTH PLATFORM)",
+    value: "$1,500 – $4,000",
+    label: "TIER 02 // $1,500 – $4,000 (FULL WEB PLATFORM)",
   },
-  { value: "$35K - $75K", label: "TIER 03 // $35,000 – $75,000 (ENTERPRISE)" },
-  { value: "$75K+ CUSTOM", label: "TIER 04 // $75,000+ (FULL TRANSFORMATION)" },
+  {
+    value: "$4,000 – $10,000",
+    label: "TIER 03 // $4,000 – $10,000 (CUSTOM APPS / SCALABLE SYSTEMS)",
+  },
+  {
+    value: "CUSTOM / FLEXIBLE",
+    label: "TIER 04 // CUSTOM / TO BE DISCUSSED",
+  },
 ];
