@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type JSX } from "react";
-import { Calendar, MessageSquare, Plus, ShieldCheck } from "lucide-react";
+import { Calendar, MessageSquare, Plus } from "lucide-react";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -75,12 +75,12 @@ export function FaqAccordionSection(): JSX.Element {
       id="faq"
       ref={sectionRef}
       aria-labelledby="faq-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28"
+      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28 2xl:py-32"
     >
       <BlueprintGrid tone="light" />
 
-      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end 2xl:mb-14">
           <div id="faq-heading">
             <SectionHeader
               index="06"
@@ -100,13 +100,13 @@ export function FaqAccordionSection(): JSX.Element {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 2xl:gap-16">
           {/* Left 5-Column Architectural SLA & Direct Comms Card */}
           <div className="lg:col-span-5">
             <ChamferedBox
               chamfer="tr-bl"
               chamferSize="28px"
-              className="relative flex h-full flex-col justify-between bg-[#1C1C1C] p-6 text-[#FFFFFF] sm:p-8"
+              className="relative flex h-full flex-col justify-between bg-[#1C1C1C] p-5 text-[#FFFFFF] sm:p-8 2xl:p-10"
             >
               <BlueprintGrid tone="dark" showCorners className="opacity-70" />
 
@@ -114,35 +114,25 @@ export function FaqAccordionSection(): JSX.Element {
                 ref={leftCardContentRef}
                 className="relative z-10 space-y-6 will-change-transform"
               >
-                <div className="flex items-center justify-between border-b border-[#FFFFFF]/20 pb-3.5 font-mono text-[11px] font-bold tracking-[0.16em] uppercase">
+                <div className="flex items-center justify-between border-b border-[#FFFFFF]/20 pb-3.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase">
                   <span className="text-[#C8C8C8]">
                     {activeFaq
                       ? activeFaq.code
                       : "PROTOCOL // STANDARD SLA"}
                   </span>
-                  <span className="bg-terracotta px-2 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
+                  <span className="bg-terracotta px-2 py-1 text-[10px] font-bold text-[#FFFFFF]">
                     [{activeFaq ? activeFaq.index : "01"} / 0{FAQ_LIST.length}]
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="inline-flex items-center gap-2 border border-[#69984b]/60 bg-[#69984b]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
-                    <ShieldCheck
-                      className="h-3.5 w-3.5 text-[#69984b]"
-                      aria-hidden="true"
-                    />
-                    {activeFaq
-                      ? activeFaq.slaHighlight
-                      : "100% PRINCIPAL GUARANTEE"}
-                  </div>
-
-                  <h3 className="font-display text-2xl leading-[1.06] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-3xl">
+                  <h3 className="font-display text-2xl leading-[1.06] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-3xl 2xl:text-4xl">
                     {activeFaq
                       ? activeFaq.leftHeadline
                       : "TRANSPARENT CONTRACTS. PREDICTABLE ENGINEERING."}
                   </h3>
 
-                  <p className="font-mono text-xs leading-relaxed text-[#C8C8C8] sm:text-sm">
+                  <p className="font-mono text-xs leading-relaxed text-[#C8C8C8] sm:text-sm 2xl:text-[15px]">
                     {activeFaq
                       ? activeFaq.leftSummary
                       : "We eliminate agency ambiguity with fixed milestone deliverables, direct founder communication, and full source-code ownership from day one."}
@@ -172,7 +162,7 @@ export function FaqAccordionSection(): JSX.Element {
                 <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#C8C8C8] uppercase">
                   HAVE A CUSTOM REQUIREMENT? TALK TO US NOW:
                 </p>
-                <div className="flex flex-col gap-2.5 sm:flex-row">
+                <div className="flex flex-wrap items-center flex-col gap-2.5 sm:flex-row">
                   <Button
                     variant="terracotta"
                     size="md"

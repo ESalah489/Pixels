@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type JSX } from "react";
+import { useState, type JSX } from "react";
 import Image from "next/image";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
@@ -33,13 +33,13 @@ export default function ProjectModal({
   onClose,
 }: ProjectModalProps): JSX.Element {
   const openContact = useUiStore((s) => s.openContact);
-  const previousProjectRef = useRef<ProjectItem | null>(project);
+  const [cachedProject, setCachedProject] = useState<ProjectItem | null>(project);
 
-  if (project) {
-    previousProjectRef.current = project;
+  if (project && project.id !== cachedProject?.id) {
+    setCachedProject(project);
   }
 
-  const activeProject = project ?? previousProjectRef.current;
+  const activeProject = project ?? cachedProject;
 
   return (
     <Modal

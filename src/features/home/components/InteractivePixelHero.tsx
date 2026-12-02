@@ -39,7 +39,6 @@ interface Ripple {
 const IMAGE_SRC = "/images/hero-pixels.jpg";
 // Sized so squares are visibly clear photo tiles
 const BASE_TILE_SIZE_DESKTOP = 38;
-const BASE_TILE_SIZE_MOBILE = 28;
 
 export function InteractivePixelHero(): JSX.Element {
   const containerRef = useRef<HTMLDivElement | null>(null);

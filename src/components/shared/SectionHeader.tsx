@@ -22,7 +22,7 @@ export function SectionHeader({
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <div className="flex items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase">
+      <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase sm:text-xs 2xl:text-[13px]">
         <span className="inline-flex items-center justify-center bg-terracotta px-2 py-0.5 font-bold text-[#FFFFFF]">
           {index}
         </span>
@@ -32,7 +32,7 @@ export function SectionHeader({
       </div>
       <h2
         className={cn(
-          "font-display text-3xl leading-[0.98] font-bold tracking-tight uppercase sm:text-4xl lg:text-5xl",
+          "font-display text-2xl leading-[0.98] font-bold tracking-tight uppercase sm:text-4xl lg:text-5xl 2xl:text-6xl",
           isDark ? "text-[#FFFFFF]" : "text-[#1C1C1C]"
         )}
       >
@@ -41,7 +41,7 @@ export function SectionHeader({
       {description ? (
         <p
           className={cn(
-            "max-w-xl font-mono text-xs leading-relaxed sm:text-sm",
+            "max-w-xl font-mono text-xs leading-relaxed sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]",
             isDark ? "text-[#C8C8C8]" : "text-[#1C1C1C]/80"
           )}
         >

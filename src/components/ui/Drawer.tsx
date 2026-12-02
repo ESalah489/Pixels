@@ -115,7 +115,7 @@ export function Drawer({
             }}
             transition={{ type: "tween", duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              "relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-[#1C1C1C]",
+              "relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-[#1C1C1C] 2xl:max-w-2xl",
               side === "right" ? "ml-auto border-l" : "mr-auto border-r",
               isCharcoal
                 ? "bg-[#1C1C1C] text-[#FFFFFF]"
@@ -124,7 +124,7 @@ export function Drawer({
           >
             <div
               className={cn(
-                "flex items-center justify-between border-b px-6 py-5 sm:px-8",
+                "flex items-center justify-between border-b px-4 py-4 sm:px-8 sm:py-5",
                 isCharcoal ? "border-[#FFFFFF]/20" : "border-[#1C1C1C]"
               )}
             >
@@ -152,7 +152,7 @@ export function Drawer({
               </Button>
             </div>
 
-            <div className="flex-1 px-6 py-6 sm:px-8 sm:py-8">{children}</div>
+            <div className="flex-1 px-4 py-5 sm:px-8 sm:py-8">{children}</div>
           </motion.div>
         </motion.div>
       ) : null}

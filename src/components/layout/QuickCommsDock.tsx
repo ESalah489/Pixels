@@ -45,7 +45,7 @@ export function QuickCommsDock(): JSX.Element | null {
       className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6"
     >
       {isExpanded ? (
-        <div ref={panelRef} className="w-[296px] sm:w-[320px]">
+        <div ref={panelRef} className="w-[calc(100vw-2rem)] max-w-[320px] sm:w-[340px] 2xl:w-[360px]">
           <ChamferedBox
             chamfer="tr-bl"
             chamferSize="20px"

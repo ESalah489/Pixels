@@ -60,19 +60,19 @@ export function StatsPhilosophySection(): JSX.Element {
       id="stats"
       ref={sectionRef}
       aria-labelledby="stats-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#1C1C1C] py-14 text-[#FFFFFF] sm:py-20 lg:py-24"
+      className="relative border-b border-[#1C1C1C] bg-[#1C1C1C] py-14 text-[#FFFFFF] sm:py-20 lg:py-24 2xl:py-32"
     >
       <BlueprintGrid tone="dark" />
 
-      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:mb-10 sm:text-xs">
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 font-mono text-[11px] tracking-[0.16em] text-[#C8C8C8] uppercase sm:mb-10 sm:text-xs 2xl:mb-12 2xl:text-[13px]">
           <span>01 // DIGITAL CREATIVE STUDIO</span>
           <span className="hidden sm:inline">DESIGNING · DEVELOPING · DELIVERING</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 2xl:gap-10">
           {/* Left 2x2 Grid of #69984b Chamfered Cards with Pure #FFFFFF Numbers & Labels */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6 2xl:gap-5">
             {STATS_METRICS.map((stat, idx) => (
               <motion.div
                 key={stat.id}
@@ -90,9 +90,9 @@ export function StatsPhilosophySection(): JSX.Element {
                   as="article"
                   chamfer={chamferCorners[idx]}
                   chamferSize="22px"
-                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-terracotta p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-full sm:p-7"
+                  className="on-terracotta relative flex min-h-[185px] flex-col justify-between bg-terracotta p-5 text-[#FFFFFF] transition-shadow duration-200 hover:shadow-lg sm:min-h-full sm:p-7 xl:p-8 2xl:p-10"
                 >
-                  <div className="   flex items-center justify-between border-b border-[#FFFFFF]/35  font-mono text-[11px] font-bold text-[#FFFFFF] sm:text-xs ">
+                  <div className="flex items-center justify-between border-b border-[#FFFFFF]/35 pb-2.5 font-mono text-[11px] font-bold text-[#FFFFFF] sm:text-xs">
                     <span>METRIC // {stat.index}</span>
                     <span>VERIFIED</span>
                   </div>
@@ -103,7 +103,7 @@ export function StatsPhilosophySection(): JSX.Element {
                         counterRefs.current[idx] = el;
                       }}
                       aria-label={`${stat.numericTarget}${stat.suffix}`}
-                      className="block font-display text-4xl leading-none font-bold tracking-tight text-[#FFFFFF] sm:text-5xl xl:text-6xl"
+                      className="block font-display text-4xl leading-none font-bold tracking-tight text-[#FFFFFF] sm:text-5xl xl:text-6xl 2xl:text-7xl"
                     >
                       {stat.numericTarget}
                       {stat.suffix}
@@ -111,10 +111,10 @@ export function StatsPhilosophySection(): JSX.Element {
                   </div>
 
                   <div className="">
-                    <p className="font-display text-sm font-bold tracking-wider text-[#FFFFFF] uppercase sm:text-base">
+                    <p className="font-display text-sm font-bold tracking-wider text-[#FFFFFF] uppercase sm:text-base 2xl:text-lg">
                       {stat.label}
                     </p>
-                    <p className="mt-1 font-mono text-[10px] tracking-wider text-[#FFFFFF] uppercase sm:text-[11px]">
+                    <p className="mt-1 font-mono text-[10px] tracking-wider text-[#FFFFFF] uppercase sm:text-[11px] 2xl:text-xs">
                       {stat.sublabel}
                     </p>
                   </div>
@@ -134,7 +134,7 @@ export function StatsPhilosophySection(): JSX.Element {
             <ChamferedBox
               chamfer="tl-br"
               chamferSize="32px"
-              className="relative flex h-full flex-col justify-between bg-[#C8C8C8] p-6 text-[#1C1C1C] sm:p-10 xl:p-12"
+              className="relative flex h-full flex-col justify-between bg-[#C8C8C8] p-6 text-[#1C1C1C] sm:p-10 xl:p-12 2xl:p-14"
             >
               <BlueprintGrid tone="light" showCorners />
 
@@ -146,12 +146,12 @@ export function StatsPhilosophySection(): JSX.Element {
 
                 <h2
                   id="stats-heading"
-                  className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-5xl"
+                  className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-5xl 2xl:text-6xl"
                 >
                   CREATIVE THINKING. ENGINEERED DIGITAL EXPERIENCES.
                 </h2>
 
-                <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/90 sm:text-sm">
+                <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/90 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
                   PIXELS TECH bridges creative thinking with technology and software engineering.
                   We combine purposeful design, thoughtful user experiences,
                   and reliable development to transform ideas into digital

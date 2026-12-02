@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 function resolveSiteUrl(): string {
-  const envUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+  const envUrl = process.env.SITE_URL;
   if (envUrl) {
     return envUrl.startsWith("http") ? envUrl : `https://${envUrl}`;
   }
@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
   email: "PIXLES.INQUIRY@GMAIL.COM",
   phones: ["+201017244898", "+201011654789"] as const,
   locale: "en_US",
-  themeColor: "#69984b",
+  themeColor: "#52773b",
   canvasColor: "#F4F4F2",
   foundingYear: "2026",
 } as const;

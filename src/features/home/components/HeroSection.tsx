@@ -67,18 +67,18 @@ export function HeroSection(): JSX.Element {
       className="relative overflow-hidden bg-[#1C1C1C]"
       aria-label="PIXELS Studio Hero"
     >
-      <div className="relative mx-auto max-w-[1920px] md:h-[780px] lg:h-[940px] xl:h-[1050px]">
+      <div className="relative mx-auto max-w-[1920px] md:h-[780px] lg:h-[940px] xl:h-[1050px] 2xl:h-[1160px]">
 
         {/* Upper Full-Bleed Interactive 3D Pixel Matrix & Wave Visual */}
-        <div className="relative h-[300px] w-full overflow-hidden bg-[#1C1C1C] sm:h-[360px] md:h-[440px] lg:h-[560px] xl:h-[650px]">
+        <div className="relative h-[280px] w-full overflow-hidden bg-[#1C1C1C] sm:h-[360px] md:h-[440px] lg:h-[560px] xl:h-[650px] 2xl:h-[720px]">
           <InteractivePixelHero />
         </div>
 
         {/* Lower Left Off-White (#F4F4F2) Canvas Panel */}
-        <div className="relative z-10 flex flex-col justify-between bg-[#F4F4F2] px-5 pt-7 pb-6 sm:px-8 sm:pt-8 sm:pb-7 md:h-[340px] md:w-[60%] md:px-8 md:pt-8 md:pb-7 lg:h-[380px] lg:w-[62.5%] lg:px-10 lg:pt-9 lg:pb-8 xl:h-[400px] xl:px-12">
+        <div className="relative z-10 flex flex-col justify-between bg-[#F4F4F2] px-4 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-7 md:h-[340px] md:w-[60%] md:px-8 md:pt-8 md:pb-7 lg:h-[380px] lg:w-[62.5%] lg:px-10 lg:pt-9 lg:pb-8 xl:h-[400px] xl:px-12 2xl:h-[440px] 2xl:px-16 2xl:pt-11 2xl:pb-10">
           <BlueprintGrid tone="light" />
           <h1
-            className="relative z-10 font-display text-[24px] leading-[1.04] font-semibold tracking-[-0.02em] text-[#1C1C1C] uppercase sm:text-[34px] md:text-[30px] lg:text-[40px] xl:text-[52px] 2xl:text-[60px]"
+            className="relative z-10 font-display text-[24px] leading-[1.04] font-semibold tracking-[-0.02em] text-[#1C1C1C] uppercase sm:text-[34px] md:text-[30px] lg:text-[40px] xl:text-[52px] 2xl:text-[62px]"
           >
             BUILDING WITH PRECISION.
             <br />
@@ -88,13 +88,13 @@ export function HeroSection(): JSX.Element {
           {/* Bottom-Left Studio Summary + Bottom-Right VOL. Index on Same Baseline */}
           <div
             data-hero-reveal
-            className="relative z-10 mt-7 flex items-end justify-between gap-4 sm:mt-8 md:mt-0"
+            className="relative z-10 mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-8 sm:flex-nowrap sm:gap-4 md:mt-0"
           >
-            <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs">
+            <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs 2xl:max-w-[480px] 2xl:text-[13px]">
               From innovative ideas to powerful digital products, PIXELS TECH transforms concepts into smart technology solutions that drive growth.
             </p>
 
-            <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1C1C1C] uppercase sm:text-xs">
+            <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-[#1C1C1C] uppercase sm:text-xs 2xl:text-[13px]">
               VOL. 2026
             </span>
           </div>
@@ -107,13 +107,13 @@ export function HeroSection(): JSX.Element {
             className="on-terracotta relative z-20 flex flex-col text-[#FFFFFF]"
           >
             {/* Full-Width Edge-to-Edge Top Metadata Row */}
-            <div className="flex items-center justify-between border-b border-[#FFFFFF]/25 px-5 py-3.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#FFFFFF] uppercase sm:px-8 sm:py-4 sm:text-xs">
+            <div className="flex items-center justify-between border-b border-[#FFFFFF]/25 px-4 py-3.5 font-mono text-[11px] font-bold tracking-[0.12em] text-[#FFFFFF] uppercase sm:px-8 sm:py-4 sm:text-xs">
               <span>DIGITAL STUDIO</span>
               <span>EST.2026</span>
             </div>
 
             {/* Body Copy */}
-            <div className="px-5 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7">
+            <div className="px-4 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-7">
               <p className="max-w-lg font-mono text-xs leading-[1.65] font-medium text-[#FFFFFF] sm:text-[13px]">
                 Every project is powered by smart technology, thoughtful design, and seamless execution — delivering scalable software solutions that turn complex ideas into meaningful digital experiences.
               </p>
@@ -125,17 +125,17 @@ export function HeroSection(): JSX.Element {
         <div
           data-hero-reveal
           style={{ ...HERO_SPLIT_POLYGON_STYLE, backgroundColor: "#52773b" }}
-          className="on-terracotta hidden text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px]"
+          className="on-terracotta hidden text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px] 2xl:top-[280px]"
         >
           {/* Upper Portion of Orange Polygon (Ends Precisely at Photo/White-Panel Horizon Line) */}
-          <div className="flex shrink-0 items-start justify-between border-b border-[#FFFFFF]/25 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-bold tracking-[0.08em] text-[#FFFFFF] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs">
+          <div className="flex shrink-0 items-start justify-between border-b border-[#FFFFFF]/25 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-bold tracking-[0.08em] text-[#FFFFFF] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs 2xl:h-[440px] 2xl:pt-7 2xl:pr-16 2xl:pl-[calc(var(--hero-tl)+18px)] 2xl:text-[13px]">
             <span>DIGITAL STUDIO</span>
             <span>EST.2026</span>
           </div>
 
           {/* Lower Portion of Orange Polygon (Below Horizon Line, Aligned with Left #F4F4F2 Panel) */}
-          <div className="flex flex-1 flex-col justify-between px-6 pt-7 pb-7 lg:px-8 lg:pt-8 lg:pb-8 xl:px-9 xl:pt-9">
-            <p className="max-w-[440px] font-mono text-[11px] leading-[1.6] font-medium text-[#FFFFFF] lg:text-xs xl:text-[13px]">
+          <div className="flex flex-1 flex-col justify-between px-5 pt-6 pb-6 md:px-6 md:pt-7 md:pb-7 lg:px-8 lg:pt-8 lg:pb-8 xl:px-9 xl:pt-9 2xl:px-12 2xl:pt-11 2xl:pb-10">
+            <p className="max-w-[440px] font-mono text-[11px] leading-[1.6] font-medium text-[#FFFFFF] lg:text-xs xl:text-[13px] 2xl:max-w-[520px] 2xl:text-sm">
               Every project runs on a unified digital framework — shared engineering
               standards, strategic design, and strict execution — ensuring websites,
               mobile apps, and brand systems all ship with absolute precision.

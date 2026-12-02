@@ -1,5 +1,4 @@
 import type { JSX } from "react";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
@@ -15,11 +14,11 @@ export default function NotFound(): JSX.Element {
       <BlueprintGrid tone="light" />
 
       {/* Central Brutalist 404 Diagnostic Panel (Header & SplitFooter provided by RootLayout) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 items-center px-4 pt-28 pb-16 sm:px-8 sm:pt-36 lg:pt-48">
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 items-center px-4 pt-28 pb-16 sm:px-8 sm:pt-36 lg:pt-48 2xl:max-w-5xl 2xl:pt-56">
         <ChamferedBox
           chamfer="tr-bl"
           chamferSize="36px"
-          className="w-full border border-[#1C1C1C] bg-[#FFFFFF] p-8 shadow-xl sm:p-12"
+          className="w-full border border-[#1C1C1C] bg-[#FFFFFF] p-5 shadow-xl sm:p-12 2xl:p-14"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C] pb-4 font-mono text-xs">
             <span className="bg-[#1C1C1C] px-3 py-1 font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
@@ -28,7 +27,7 @@ export default function NotFound(): JSX.Element {
             <span className="text-[#1C1C1C]/70">GRID REF: NULL_VECTOR</span>
           </div>
 
-          <h1 className="mt-8 font-display text-4xl leading-[0.96] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-6xl">
+          <h1 className="mt-8 font-display text-3xl leading-[0.96] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-5xl lg:text-6xl 2xl:text-7xl">
             404 // COORDINATES NOT FOUND
           </h1>
 

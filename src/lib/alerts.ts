@@ -64,6 +64,7 @@ export async function sendTelegramAlert(
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(5000),
       body: JSON.stringify({
         chat_id: chatId,
         text: html,
@@ -115,6 +116,7 @@ export async function sendContactLeadAlert(lead: {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(5000),
       body: JSON.stringify({
         chat_id: chatId,
         text: html,

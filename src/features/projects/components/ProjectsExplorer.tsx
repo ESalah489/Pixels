@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type JSX } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   parseAsString,
   parseAsStringLiteral,
@@ -27,8 +27,6 @@ const categoryParser =
   parseAsStringLiteral(PROJECT_CATEGORIES).withDefault("ALL");
 
 export function ProjectsExplorer(): JSX.Element {
-  const prefersReducedMotion = useReducedMotion();
-
   const [activeCategory, setActiveCategory] = useQueryState(
     "category",
     categoryParser,
@@ -56,13 +54,14 @@ export function ProjectsExplorer(): JSX.Element {
     );
   }, [activeProjectParam]);
 
-  const [hasOpenedModal, setHasOpenedModal] = useState(false);
+  const [hasOpenedModal, setHasOpenedModal] = useState(Boolean(selectedProject));
+
+  if (selectedProject && !hasOpenedModal) {
+    setHasOpenedModal(true);
+  }
 
   useEffect(() => {
     setSelectedProjectId(selectedProject ? selectedProject.id : null);
-    if (selectedProject) {
-      setHasOpenedModal(true);
-    }
   }, [selectedProject, setSelectedProjectId]);
 
   const filteredProjects = useMemo(() => {
@@ -89,7 +88,7 @@ export function ProjectsExplorer(): JSX.Element {
         <div
           role="tablist"
           aria-label="Filter featured projects by sector"
-          className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+          className="flex flex-wrap items-center gap-2"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;
@@ -134,7 +133,7 @@ export function ProjectsExplorer(): JSX.Element {
       </div>
 
       {/* Monochrome Chamfered Cards Grid with Light Framer Motion Filtering */}
-      <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 2xl:gap-7">
         <AnimatePresence mode="popLayout" initial={false}>
           {filteredProjects.map((project) => (
             <ProjectCard

@@ -15,7 +15,7 @@ export function ServicesGridSection(): JSX.Element {
       <div className="relative z-10 mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Heading Column with 1px Right Structural Grid Border */}
 
-        <div className="border-b border-[#1C1C1C] p-5 py-12 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
+        <div className="border-b border-[#1C1C1C] p-4 py-12 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12 2xl:p-16">
           <div className="lg:sticky lg:top-24">
             <div id="services-heading">
               <SectionHeader
@@ -38,9 +38,8 @@ export function ServicesGridSection(): JSX.Element {
           </div>
         </div>
 
-
         {/* Right 2x2 Chamfered Cards with Blueprint Overlays, Custom Wireframe SVGs & Bottom Caption Tags */}
-        <div className="grid grid-cols-1 gap-5 p-5 py-12 sm:grid-cols-2 sm:gap-6 sm:p-10 lg:col-span-8 lg:p-10 xl:p-12">
+        <div className="grid grid-cols-1 gap-5 p-4 py-12 sm:grid-cols-2 sm:gap-6 sm:p-10 lg:col-span-8 lg:p-10 xl:p-12 2xl:gap-8 2xl:p-16">
           {SERVICES_LIST.map((service, idx) => (
             <ServiceCardItem
               key={service.id}

@@ -38,16 +38,16 @@ export function CtaBannerSection(): JSX.Element {
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto flex min-h-[460px] max-w-[1920px] flex-col justify-between px-5 pt-10 pb-16 sm:min-h-[560px] sm:px-10 sm:pt-14 sm:pb-22 lg:min-h-[620px] lg:px-12 lg:pb-24">
+      <div className="relative z-10 mx-auto flex min-h-[460px] max-w-[1920px] flex-col justify-between px-4 pt-10 pb-16 sm:min-h-[560px] sm:px-10 sm:pt-14 sm:pb-22 lg:min-h-[620px] lg:px-12 lg:pb-24 2xl:min-h-[720px] 2xl:px-16 2xl:pt-16 2xl:pb-28">
         {/* Top-Left */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-sm"
+          className="max-w-sm 2xl:max-w-md"
         >
-          <p className="font-mono text-[11px] leading-[1.7] tracking-[0.12em] text-[#FFFFFF]/90 uppercase sm:text-xs">
+          <p className="font-mono text-[11px] leading-[1.7] tracking-[0.12em] text-[#FFFFFF]/90 uppercase sm:text-xs 2xl:text-[13px]">
             WE COMBINE CREATIVE THINKING, STRATEGIC DESIGN, AND SMART TECHNOLOGY TO BUILD WHAT&apos;S NEXT.
           </p>
         </motion.div>
@@ -62,7 +62,7 @@ export function CtaBannerSection(): JSX.Element {
         >
           <h2
             id="cta-heading"
-            className="max-w-3xl font-display text-3xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl xl:text-[60px]"
+            className="max-w-3xl font-display text-3xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl xl:text-[60px] 2xl:max-w-4xl 2xl:text-[72px]"
           >
             LET&apos;S TURN YOUR <br />  IDEAS INTO SOMETHING <br /> EXTRAORDINARY.
           </h2>

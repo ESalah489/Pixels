@@ -39,7 +39,7 @@ export function ServiceCardItem({
         chamfer="tr-bl"
         chamferSize="24px"
         className={cn(
-          "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-lg sm:p-7 xl:p-8",
+          "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-lg sm:p-7 xl:p-8 2xl:p-10",
           isFeatured
             ? "on-terracotta bg-terracotta text-[#FFFFFF] hover:bg-[#1C1C1C] hover:text-[#FFFFFF]"
             : "bg-[#1C1C1C] text-[#FFFFFF] hover:bg-terracotta hover:text-[#FFFFFF]",
@@ -58,21 +58,21 @@ export function ServiceCardItem({
         </div>
 
         {/* SVGs or Images */}
-        <div className="relative z-10 border bordedr-1 my-5 flex items-center justify-center py-2 transition-transform duration-300 group-hover:scale-[1.04] sm:my-6">
+        <div className="relative z-10 my-5 flex items-center justify-center border border-[#FFFFFF]/15 py-2 transition-transform duration-300 group-hover:scale-[1.04] sm:my-6 2xl:my-8">
           <ServiceWireframe
             kind={service.wireframe}
             strokeColor="#FFFFFF"
-            className="h-24 w-36 text-[#FFFFFF] sm:h-28 sm:w-40"
+            className="h-24 w-36 text-[#FFFFFF] sm:h-28 sm:w-40 xl:h-32 xl:w-44 2xl:h-36 2xl:w-48"
           />
         </div>
 
         <div className="relative z-10 space-y-3">
-          <h3 className="font-display text-xl font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-2xl">
+          <h3 className="font-display text-xl font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-2xl 2xl:text-3xl">
             {service.title}
           </h3>
           <p
             className={cn(
-              "font-mono text-xs leading-relaxed",
+              "font-mono text-xs leading-relaxed sm:text-[13px] 2xl:text-sm",
               isFeatured ? "text-[#FFFFFF]" : "text-[#C8C8C8]",
             )}
           >

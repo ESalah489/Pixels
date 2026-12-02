@@ -18,10 +18,10 @@ export function LegalDocumentView({
   return (
     <main id="main-content" className="flex-1 bg-[#F4F4F2] text-[#1C1C1C]">
       {/* Top Brutalist Legal Hero Header */}
-      <section className="relative overflow-hidden border-b border-[#1C1C1C] bg-[#1C1C1C] pt-28 pb-14 text-[#FFFFFF] sm:pt-36 sm:pb-20 lg:pt-48">
+      <section className="relative overflow-hidden border-b border-[#1C1C1C] bg-[#1C1C1C] pt-28 pb-14 text-[#FFFFFF] sm:pt-36 sm:pb-20 lg:pt-48 2xl:pt-56 2xl:pb-24">
         <BlueprintGrid tone="dark" />
 
-        <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12 2xl:max-w-[1760px] 2xl:px-16">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-8">
               <Link
@@ -75,11 +75,11 @@ export function LegalDocumentView({
       </section>
 
       {/* Two-Column Architectural Document Body */}
-      <section className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
+      <section className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12 2xl:max-w-[1760px]">
         {/* Left Sticky Table of Contents */}
         <aside
           aria-label="Document clauses index"
-          className="border-b border-[#1C1C1C] p-5 py-10 sm:p-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12"
+          className="border-b border-[#1C1C1C] p-4 py-10 sm:p-8 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-10 xl:p-12 2xl:p-16"
         >
           <div className="lg:sticky lg:top-24">
             <p className="font-mono text-xs font-bold tracking-[0.18em] text-[#1C1C1C] uppercase">

@@ -83,10 +83,10 @@ export function Header(): JSX.Element {
     >
       <div
         className={cn(
-          "relative mx-auto flex max-w-[1920px] items-center justify-between px-4 transition-all duration-250 sm:px-8 md:px-8 lg:px-10 xl:px-12",
+          "relative mx-auto flex max-w-[1920px] items-center justify-between px-4 transition-all duration-250 sm:px-8 md:px-8 lg:px-10 xl:px-12 2xl:px-16",
           isScrolled
-            ? "h-16 sm:h-[70px]"
-            : "h-20 items-start pt-4 sm:h-24 sm:pt-5 md:h-36 md:pt-6 lg:h-48 lg:pt-8"
+            ? "h-16 sm:h-[70px] xl:h-[74px] 2xl:h-20"
+            : "h-20 items-start pt-4 sm:h-24 sm:pt-5 md:h-36 md:pt-6 lg:h-48 lg:pt-8 xl:h-52 xl:pt-9 2xl:h-56 2xl:pt-10"
         )}
       >
         {/* Top-left: Bold orange (#69984b) geometric chamfered P monogram SVG */}
@@ -106,8 +106,8 @@ export function Header(): JSX.Element {
             className={cn(
               "transition-all duration-250",
               isScrolled
-                ? "h-9 w-8 sm:h-10 sm:w-9"
-                : "h-11 w-9 sm:h-14 sm:w-12 md:h-20 md:w-[70px] lg:h-28 lg:w-24 xl:h-36 xl:w-[122px]"
+                ? "h-9 w-8 sm:h-10 sm:w-9 2xl:h-11 2xl:w-10"
+                : "h-11 w-9 sm:h-14 sm:w-12 md:h-20 md:w-[70px] lg:h-28 lg:w-24 xl:h-36 xl:w-[122px] 2xl:h-40 2xl:w-[136px]"
             )}
           />
         </Link>
@@ -116,10 +116,10 @@ export function Header(): JSX.Element {
         <nav
           aria-label="Primary actions"
           className={cn(
-            "pointer-events-auto flex items-center gap-2 sm:gap-2.5 md:absolute md:right-8 md:left-[60%] md:justify-between md:pl-3 lg:right-10 lg:left-[62.5%] lg:pl-4 xl:right-12",
+            "pointer-events-auto flex items-center gap-2 sm:gap-2.5 md:absolute md:right-8 md:left-[60%] md:justify-between md:pl-3 lg:right-10 lg:left-[62.5%] lg:pl-4 xl:right-12 2xl:right-16 2xl:pl-6",
             isScrolled
               ? "md:top-1/2 md:-translate-y-1/2"
-              : "md:top-6 lg:top-8"
+              : "md:top-6 lg:top-8 xl:top-9 2xl:top-10"
           )}
         >
           {/* GSAP Dual-Chamfer #69984b button MENU */}
@@ -131,7 +131,7 @@ export function Header(): JSX.Element {
             technicalCorners
             onClick={openMenu}
             aria-label="Open studio navigation menu"
-            className="sm:min-w-[116px] lg:min-w-[128px] xl:min-w-[144px]"
+            className="sm:min-w-[116px] lg:min-w-[128px] xl:min-w-[144px] 2xl:min-w-[164px]"
             icon={
               <span className="flex flex-col gap-[4px]" aria-hidden="true">
                 <span className="block h-[2px] w-3.5 bg-current" />
@@ -152,7 +152,7 @@ export function Header(): JSX.Element {
             technicalCorners
             onClick={() => openContact()}
             aria-label="Open project inquiry drawer"
-            className="sm:min-w-[122px] lg:min-w-[134px] xl:min-w-[156px]"
+            className="sm:min-w-[122px] lg:min-w-[134px] xl:min-w-[156px] 2xl:min-w-[176px]"
             icon={<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
             iconPosition="right"
           >

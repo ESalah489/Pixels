@@ -58,12 +58,12 @@ export function FoundersSection(): JSX.Element {
       id="team"
       ref={sectionRef}
       aria-labelledby="founders-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28"
+      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28 2xl:py-32"
     >
       <BlueprintGrid tone="light" />
 
-      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end 2xl:mb-14">
           <div id="founders-heading">
             <SectionHeader
               index="05"
@@ -84,7 +84,7 @@ export function FoundersSection(): JSX.Element {
         </div>
 
         {/* 2-Column Brutalist Co-Founders Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 2xl:gap-10">
           {FOUNDERS_LIST.map((founder) => {
             const isFeatured = Boolean(founder.featured);
 
@@ -99,7 +99,7 @@ export function FoundersSection(): JSX.Element {
                   chamfer="tr-bl"
                   chamferSize="28px"
                   className={cn(
-                    "relative flex flex-1 flex-col justify-between p-6 transition-all duration-200 group-hover:shadow-xl sm:p-8 xl:p-10",
+                    "relative flex flex-1 flex-col justify-between p-5 transition-all duration-200 group-hover:shadow-xl sm:p-8 xl:p-10 2xl:p-12",
                     "bg-[#1C1C1C] text-[#FFFFFF]"
                   )}
                 >
@@ -159,16 +159,16 @@ export function FoundersSection(): JSX.Element {
                     </p>
 
                     {/* 3-Column Metrics Strip */}
-                    <div className="grid grid-cols-3 gap-2 border-y border-[#FFFFFF]/15 py-3.5">
+                    <div className="grid grid-cols-3 gap-1.5 border-y border-[#FFFFFF]/15 py-3.5 sm:gap-2.5">
                       {founder.metrics.map((metric) => (
                         <div
                           key={metric.label}
-                          className="bg-[#FFFFFF]/5 px-3 py-2"
+                          className="bg-[#FFFFFF]/5 px-2 py-2 sm:px-3"
                         >
-                          <span className="block truncate font-mono text-[9px] tracking-[0.12em] text-[#C8C8C8] uppercase">
+                          <span className="block truncate font-mono text-[8px] tracking-[0.1em] text-[#C8C8C8] uppercase sm:text-[9px] sm:tracking-[0.12em]">
                             {metric.label}
                           </span>
-                          <span className="font-display text-xs font-bold text-[#FFFFFF] sm:text-sm">
+                          <span className="font-display text-[11px] font-bold text-[#FFFFFF] sm:text-sm 2xl:text-base">
                             {metric.value}
                           </span>
                         </div>
@@ -188,17 +188,17 @@ export function FoundersSection(): JSX.Element {
                     </ul>
 
                     {/* Direct Founder Communication Actions */}
-                    <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center">
+                    <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2 xl:flex xl:flex-wrap xl:items-center">
                       <Button
                         variant="terracotta"
-                        size="md"
+                        size="sm"
                         chamfer
                         technicalCorners
                         href={founder.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Chat directly on WhatsApp with ${founder.name}`}
-                        className="flex-1"
+                        className="w-full xl:flex-1"
                         icon={
                           <MessageSquare
                             className="h-3.5 w-3.5"
@@ -212,13 +212,13 @@ export function FoundersSection(): JSX.Element {
 
                       <Button
                         variant="canvas"
-                        size="md"
+                        size="sm"
                         chamfer
                         technicalCorners
                         href={formatPhoneHref(founder.phone)}
                         target="_self"
                         aria-label={`Call ${founder.name} directly at ${founder.phone}`}
-                        className="flex-1"
+                        className="w-full xl:flex-1"
                         icon={
                           <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                         }
@@ -230,13 +230,14 @@ export function FoundersSection(): JSX.Element {
                       {founder.githubUrl ? (
                         <Button
                           variant="charcoal"
-                          size="md"
+                          size="sm"
                           chamfer
                           technicalCorners
                           href={founder.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View GitHub profile of ${founder.name}`}
+                          className="w-full sm:col-span-2 xl:w-auto xl:shrink-0"
                           icon={
                             <ArrowUpRight
                               className="h-3.5 w-3.5"

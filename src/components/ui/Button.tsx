@@ -3,7 +3,6 @@
 import {
   forwardRef,
   useCallback,
-  useEffect,
   useRef,
   type ButtonHTMLAttributes,
   type CSSProperties,

@@ -70,7 +70,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
       <BlueprintGrid tone="light" />
       <div className="relative z-10 mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-12">
         {/* Left Dynamic Column: Both Text (Title + Description + Badge) AND Image Update on Tab Click */}
-        <div className="flex flex-col justify-between border-b border-[#1C1C1C] p-5 py-12 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
+        <div className="flex flex-col justify-between border-b border-[#1C1C1C] p-4 py-12 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10 xl:p-12 2xl:p-16">
           <div>
             {/* Section Eyebrow Header */}
             <div className="flex items-center justify-between gap-3 font-mono text-xs tracking-[0.18em] uppercase">
@@ -86,7 +86,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
             </div>
 
             {/* Dynamic Animated Text Block */}
-            <div className="mt-5 min-h-[168px] sm:min-h-[184px]">
+            <div className="mt-5 min-h-[168px] sm:min-h-[184px] 2xl:min-h-[210px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activePrinciple.id}
@@ -103,11 +103,11 @@ export function PrinciplesAccordionSection(): JSX.Element {
                   </p>
                   <h2
                     id="principles-heading"
-                    className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-[42px]"
+                    className="font-display text-2xl leading-[0.98] font-bold tracking-tight text-[#1C1C1C] uppercase sm:text-4xl xl:text-[42px] 2xl:text-5xl"
                   >
                     {activePrinciple.leftHeadline}
                   </h2>
-                  <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/80 sm:text-sm">
+                  <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/80 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
                     {activePrinciple.leftDescription}
                   </p>
                 </motion.div>

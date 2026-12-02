@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type JSX } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -35,7 +34,7 @@ export function SplitFooter(): JSX.Element {
 
   return (
     <footer className="on-terracotta relative bg-terracotta text-[#FFFFFF]">
-      <div className="mx-auto grid max-w-[1920px] grid-cols-1 px-5 pt-10 pb-9 sm:px-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pt-16">
+      <div className="mx-auto grid max-w-[1920px] grid-cols-1 px-4 pt-10 pb-9 sm:px-10 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-12 lg:px-12 lg:pt-16 2xl:gap-16 2xl:px-16 2xl:pt-20 2xl:pb-16">
         {/* Left Column: Brand Spaced Label, Mission Text, Dark CONTACT US Button, Contacts, & Large P Monogram */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div className="space-y-5 sm:space-y-6">
@@ -43,7 +42,7 @@ export function SplitFooter(): JSX.Element {
               PIXELS
             </p>
 
-            <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#FFFFFF] uppercase sm:text-[15px]">
+            <p className="max-w-sm font-display text-sm leading-[1.45] font-bold tracking-[0.04em] text-[#FFFFFF] uppercase sm:text-[15px] 2xl:max-w-md 2xl:text-base">
               WE TURN CREATIVE IDEAS INTO DIGITAL EXPERIENCES, SMART SOLUTIONS,
               AND MEANINGFUL BUSINESS GROWTH.
             </p>
@@ -83,7 +82,7 @@ export function SplitFooter(): JSX.Element {
           <div className="mt-10 pt-4 sm:mt-16 lg:mt-24">
             <PixelsMonogram
               variant="white"
-              className="h-28 w-24 sm:h-40 sm:w-34 lg:h-48 lg:w-40"
+              className="h-28 w-24 sm:h-40 sm:w-34 lg:h-48 lg:w-40 2xl:h-56 2xl:w-48"
               aria-label="PIXELS Geometric Monogram"
             />
           </div>

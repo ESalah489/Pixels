@@ -31,7 +31,7 @@ export const metadata: Metadata = buildRootMetadata();
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#69984b",
+  themeColor: "#52773b",
 };
 
 export interface RootLayoutProps {
@@ -47,14 +47,6 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
       suppressHydrationWarning
       className={`${chakraPetch.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <head>
-        <style
-          dangerouslySetInnerHTML={{
-            __html:
-              "html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;}::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important;}",
-          }}
-        />
-      </head>
       <body
         suppressHydrationWarning
         className="relative flex min-h-screen select-none flex-col bg-[#F4F4F2] text-[#1C1C1C]"

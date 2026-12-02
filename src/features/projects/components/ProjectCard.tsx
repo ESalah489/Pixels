@@ -40,7 +40,7 @@ export function ProjectCard({
             src={project.imageSrc}
             alt={project.imageAlt}
             fill
-            sizes="(max-width: 768px) 70vw, (max-width: 1280px) 50vw, 33vw"
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, (max-width: 1535px) 33vw, 25vw"
             placeholder="blur"
             blurDataURL={project.blurDataURL}
             className="  contrast-125 transition-transform duration-500 group-hover:scale-105"
@@ -58,18 +58,18 @@ export function ProjectCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div className="flex flex-1 flex-col justify-between p-4 sm:p-6 2xl:p-7">
           <div>
             <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.13em] text-[#1C1C1C]/75 uppercase sm:text-[11px]">
               <span className="truncate">{project.location}</span>
               <span className="shrink-0">{project.year}</span>
             </div>
 
-            <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#1C1C1C] uppercase transition-colors duration-200 group-hover:text-terracotta sm:text-2xl">
+            <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#1C1C1C] uppercase transition-colors duration-200 group-hover:text-terracotta sm:text-xl xl:text-2xl">
               {project.title}
             </h3>
 
-            <p className="mt-2.5 font-mono text-xs leading-relaxed text-[#1C1C1C]/80">
+            <p className="mt-2.5 font-mono text-xs leading-relaxed text-[#1C1C1C]/80 2xl:text-[13px]">
               {project.summary}
             </p>
           </div>
@@ -77,8 +77,8 @@ export function ProjectCard({
           <div className="mt-5 border-t border-[#C8C8C8] pt-4 sm:mt-6">
             <div className="mb-4 grid grid-cols-3 gap-1.5 sm:gap-2">
               {project.metrics.map((metric) => (
-                <div key={metric.label} className="bg-[#F4F4F2] p-2">
-                  <span className="block truncate font-mono text-[9px] tracking-[0.1em] text-[#1C1C1C]/75 uppercase">
+                <div key={metric.label} className="bg-[#F4F4F2] p-1.5 sm:p-2">
+                  <span className="block truncate font-mono text-[8px] tracking-[0.1em] text-[#1C1C1C]/75 uppercase sm:text-[9px]">
                     {metric.label}
                   </span>
                   <span className="font-display text-xs font-bold text-[#1C1C1C] sm:text-sm">
@@ -88,16 +88,16 @@ export function ProjectCard({
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Button
                 type="button"
                 variant="charcoal"
-                size="md"
+                size="sm"
                 chamfer
                 technicalCorners
                 onClick={() => onInspect(project)}
                 aria-label={`Inspect technical dossier for ${project.title}`}
-                className="flex-1"
+                className="w-full sm:flex-1"
                 icon={<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
                 iconPosition="right"
               >
@@ -107,14 +107,14 @@ export function ProjectCard({
               {project.demoUrl ? (
                 <Button
                   variant="terracotta"
-                  size="md"
+                  size="sm"
                   chamfer
                   technicalCorners
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Launch live demo for ${project.title}`}
-                  className="flex-1"
+                  className="w-full sm:flex-1"
                   icon={<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
                   iconPosition="right"
                 >

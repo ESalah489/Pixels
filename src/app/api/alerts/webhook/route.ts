@@ -1,17 +1,44 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
+import { z } from "zod";
 import { dispatchAlert } from "@/lib/alerts";
 
 export const dynamic = "force-dynamic";
+
+const MAX_WEBHOOK_BODY_BYTES = 32 * 1024;
+
+const genericAlertSchema = z.object({
+  title: z.string().trim().min(1).max(200).optional(),
+  message: z.string().trim().min(1).max(2000).optional(),
+  severity: z.enum(["CRITICAL", "HIGH", "WARNING", "INFO"]).optional(),
+  context: z.record(z.string(), z.unknown()).optional(),
+});
+
+function isSecretMatch(provided: string | null, expected: string): boolean {
+  if (!provided) return false;
+  const a = Buffer.from(provided, "utf8");
+  const b = Buffer.from(expected, "utf8");
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.ALERTS_WEBHOOK_SECRET;
   const authHeader = request.headers.get("x-alerts-secret");
 
-  // Protect alert webhook endpoint: require configured secret and matching header
-  if (!secret || authHeader !== secret) {
+  // Protect alert webhook endpoint with constant-time secret verification
+  if (!secret || !isSecretMatch(authHeader, secret)) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > MAX_WEBHOOK_BODY_BYTES) {
+    return NextResponse.json(
+      { ok: false, error: "Payload too large" },
+      { status: 413, headers: { "Cache-Control": "no-store" } }
     );
   }
 
@@ -57,16 +84,26 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   // Handle Generic Incident or Uptime Monitor Payloads
-  const title = String(body.title ?? "Site Incident Detected");
-  const message = String(body.message ?? JSON.stringify(body));
-  const severity = (body.severity as "CRITICAL" | "HIGH" | "WARNING" | "INFO") ?? "HIGH";
+  const parsedGeneric = genericAlertSchema.safeParse(body);
+  const title = parsedGeneric.success
+    ? (parsedGeneric.data.title ?? "Site Incident Detected")
+    : "Site Incident Detected";
+  const message = parsedGeneric.success
+    ? (parsedGeneric.data.message ?? JSON.stringify(body).slice(0, 2000))
+    : JSON.stringify(body).slice(0, 2000);
+  const severity = parsedGeneric.success
+    ? (parsedGeneric.data.severity ?? "HIGH")
+    : "HIGH";
 
   await dispatchAlert({
     title,
     severity,
     message,
-    context: body.context as Record<string, unknown> | undefined,
+    context: parsedGeneric.success ? parsedGeneric.data.context : undefined,
   });
 
-  return NextResponse.json({ ok: true, delivered: true });
+  return NextResponse.json(
+    { ok: true, delivered: true },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

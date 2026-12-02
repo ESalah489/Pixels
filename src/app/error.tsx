@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type JSX } from "react";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
@@ -27,7 +26,11 @@ function extractDigest(err: unknown): string {
 }
 
 function extractMessage(err: unknown): string {
-  if (err instanceof Error && err.message) {
+  if (
+    process.env.NODE_ENV !== "production" &&
+    err instanceof Error &&
+    err.message
+  ) {
     return err.message;
   }
   return "An unexpected runtime exception interrupted segment rendering.";

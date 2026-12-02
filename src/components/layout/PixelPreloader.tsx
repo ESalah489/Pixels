@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type JSX } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type JSX,
+} from "react";
 import { acquireOverlayLenisLock, forceReleaseAllLenisLocks } from "@/lib/lenis";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -333,11 +340,6 @@ const LETTERS_CONFIG: readonly LetterMatrixConfig[] = [
   },
 ];
 
-const TOTAL_PIXELS_ACROSS_ALL = LETTERS_CONFIG.reduce(
-  (acc, l) => acc + l.pixels.length,
-  0,
-);
-
 type PreloaderPhase =
   | "pixel-assembly"
   | "word-hold"
@@ -403,9 +405,29 @@ function buildDeterministicPixelDelays(): Map<string, number> {
 
 const PIXEL_DELAYS_MAP = buildDeterministicPixelDelays();
 
+const PRELOADER_SESSION_KEY = "pixels_preloader_seen";
+const emptySubscribe = (): (() => void) => () => {};
+
+function getPreloaderClientSnapshot(): boolean {
+  try {
+    return window.sessionStorage.getItem(PRELOADER_SESSION_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+function getPreloaderServerSnapshot(): boolean {
+  return false;
+}
+
 export function PixelPreloader(): JSX.Element | null {
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
+  );
+  const canShowInSession = useSyncExternalStore(
+    emptySubscribe,
+    getPreloaderClientSnapshot,
+    getPreloaderServerSnapshot,
   );
   const [phase, setPhase] = useState<PreloaderPhase>("pixel-assembly");
   const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
@@ -418,7 +440,7 @@ export function PixelPreloader(): JSX.Element | null {
   const statusRef = useRef<HTMLSpanElement | null>(null);
   const pctRef = useRef<HTMLSpanElement | null>(null);
 
-  const releaseLenis = () => {
+  const releaseLenis = useCallback(() => {
     if (typeof document !== "undefined") {
       document.documentElement.removeAttribute("data-pixels-loading");
       document.documentElement.classList.remove("pixels-loading");
@@ -431,12 +453,21 @@ export function PixelPreloader(): JSX.Element | null {
       releaseLockRef.current = null;
     }
     forceReleaseAllLenisLocks();
-  };
+  }, []);
 
-  const dismiss = () => {
+  const markPreloaderSeen = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage access errors in private browsing
+    }
+  }, []);
+
+  const dismiss = useCallback(() => {
     releaseLenis();
+    markPreloaderSeen();
     setPhase("completed");
-  };
+  }, [markPreloaderSeen, releaseLenis]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -446,7 +477,7 @@ export function PixelPreloader(): JSX.Element | null {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [dismiss]);
 
   useEffect(() => {
     const isBotOrLighthouse =
@@ -456,9 +487,14 @@ export function PixelPreloader(): JSX.Element | null {
           navigator.userAgent
         ));
 
-    if (prefersReducedMotion || isBotOrLighthouse) {
+    if (!canShowInSession || prefersReducedMotion || isBotOrLighthouse) {
       releaseLenis();
-      setPhase("completed");
+      if (prefersReducedMotion || isBotOrLighthouse) {
+        const skipRaf = window.requestAnimationFrame(() => {
+          setPhase("completed");
+        });
+        return () => window.cancelAnimationFrame(skipRaf);
+      }
       return;
     }
 
@@ -525,6 +561,7 @@ export function PixelPreloader(): JSX.Element | null {
 
     const completeTimer = setTimeout(() => {
       releaseLenis();
+      markPreloaderSeen();
       setPhase("completed");
     }, completeDelay);
 
@@ -539,7 +576,7 @@ export function PixelPreloader(): JSX.Element | null {
         releaseLockRef.current = null;
       }
     };
-  }, [prefersReducedMotion]);
+  }, [canShowInSession, markPreloaderSeen, prefersReducedMotion, releaseLenis]);
 
   useEffect(() => {
     const measure = () => {
@@ -567,7 +604,7 @@ export function PixelPreloader(): JSX.Element | null {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  if (phase === "completed") {
+  if (!canShowInSession || phase === "completed") {
     return null;
   }
 
