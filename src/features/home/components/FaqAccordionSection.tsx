@@ -132,7 +132,7 @@ export function FaqAccordionSection(): JSX.Element {
                       : "TRANSPARENT CONTRACTS. PREDICTABLE ENGINEERING."}
                   </h3>
 
-                  <p className="font-mono text-xs leading-relaxed text-[#C8C8C8] sm:text-sm 2xl:text-[15px]">
+                  <p className="font-sans text-[13px] leading-relaxed text-[#C8C8C8] sm:text-sm 2xl:text-[15px]">
                     {activeFaq
                       ? activeFaq.leftSummary
                       : "We eliminate agency ambiguity with fixed milestone deliverables, direct founder communication, and full source-code ownership from day one."}

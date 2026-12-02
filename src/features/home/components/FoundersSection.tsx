@@ -154,7 +154,7 @@ export function FoundersSection(): JSX.Element {
 
                   {/* Bio & Technical Specs */}
                   <div className="relative z-10 space-y-5">
-                    <p className="font-mono text-xs leading-relaxed text-[#C8C8C8] sm:text-sm">
+                    <p className="font-sans text-[13px] leading-relaxed text-[#C8C8C8] sm:text-sm 2xl:text-[15px]">
                       {founder.bio}
                     </p>
 

@@ -127,8 +127,9 @@ export function ProjectsExplorer(): JSX.Element {
         </div>
 
         <p className="font-mono text-[10px] tracking-[0.15em] text-[#1C1C1C]/70 uppercase sm:text-[11px]">
-          URL SYNC // ?CATEGORY={activeCategory} ({filteredProjects.length}{" "}
-          RECORDS)
+          SHOWING {filteredProjects.length}{" "}
+          {filteredProjects.length === 1 ? "PROJECT" : "PROJECTS"} {"//"}{" "}
+          {activeCategory}
         </p>
       </div>
 

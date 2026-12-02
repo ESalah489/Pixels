@@ -151,7 +151,7 @@ export function StatsPhilosophySection(): JSX.Element {
                   CREATIVE THINKING. ENGINEERED DIGITAL EXPERIENCES.
                 </h2>
 
-                <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/90 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
+                <p className="max-w-xl font-sans text-[13px] leading-relaxed text-[#1C1C1C]/90 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
                   PIXELS TECH bridges creative thinking with technology and software engineering.
                   We combine purposeful design, thoughtful user experiences,
                   and reliable development to transform ideas into digital

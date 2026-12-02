@@ -89,7 +89,7 @@ export function HeroSection(): JSX.Element {
             data-hero-reveal
             className="relative z-10 mt-6 flex flex-wrap items-end justify-between gap-3 sm:mt-8 sm:flex-nowrap sm:gap-4 md:mt-0"
           >
-            <p className="max-w-[420px] font-mono text-[11px] leading-[1.58] text-[#1C1C1C] sm:text-xs 2xl:max-w-[480px] 2xl:text-[13px]">
+            <p className="max-w-[420px] font-sans text-[13px] leading-[1.58] text-[#1C1C1C] sm:text-sm 2xl:max-w-[480px] 2xl:text-[15px]">
               From innovative ideas to powerful digital products, PIXELS TECH transforms concepts into smart technology solutions that drive growth.
             </p>
 
@@ -100,7 +100,7 @@ export function HeroSection(): JSX.Element {
         </div>
 
         {/* Mobile (< 768px) Clean Stacked Terracotta Block with Edge-to-Edge Divider & Bottom-Right Step */}
-        <div className="bg-[#1C1C1C] md:hidden">
+        <div className="bg-[#1C1C1C] select-none md:hidden">
           <div
             style={{ ...HERO_MOBILE_STEP_STYLE, backgroundColor: "#52773b" }}
             className="on-terracotta relative z-20 flex flex-col text-[#FFFFFF]"
@@ -123,7 +123,7 @@ export function HeroSection(): JSX.Element {
         {/* Tablet & Desktop (md: 768px+) Precision Intersecting Polygon */}
         <div
           style={{ ...HERO_SPLIT_POLYGON_STYLE, backgroundColor: "#52773b" }}
-          className="on-terracotta hidden text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px] 2xl:top-[280px]"
+          className="on-terracotta hidden select-none text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px] 2xl:top-[280px]"
         >
           {/* Upper Portion of Orange Polygon (Ends Precisely at Photo/White-Panel Horizon Line) */}
           <div className="flex shrink-0 items-start justify-between border-b border-[#FFFFFF]/25 pt-4 pr-6 pl-[calc(var(--hero-tl)+12px)] font-mono text-[10px] font-bold tracking-[0.08em] text-[#FFFFFF] uppercase md:h-[275px] lg:h-[345px] lg:pt-6 lg:pr-8 lg:pl-[calc(var(--hero-tl)+14px)] lg:text-[11px] lg:tracking-[0.1em] xl:h-[400px] xl:pr-12 xl:text-xs 2xl:h-[440px] 2xl:pt-7 2xl:pr-16 2xl:pl-[calc(var(--hero-tl)+18px)] 2xl:text-[13px]">

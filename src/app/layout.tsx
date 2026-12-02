@@ -49,7 +49,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
     >
       <body
         suppressHydrationWarning
-        className="relative flex min-h-screen select-none flex-col bg-[#F4F4F2] text-[#1C1C1C]"
+        className="relative flex min-h-screen flex-col bg-[#F4F4F2] text-[#1C1C1C]"
       >
         <script
           type="application/ld+json"

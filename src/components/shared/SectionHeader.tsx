@@ -41,7 +41,7 @@ export function SectionHeader({
       {description ? (
         <p
           className={cn(
-            "max-w-xl font-mono text-xs leading-relaxed sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]",
+            "max-w-xl font-sans text-[13px] leading-relaxed sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]",
             isDark ? "text-[#C8C8C8]" : "text-[#1C1C1C]/80"
           )}
         >

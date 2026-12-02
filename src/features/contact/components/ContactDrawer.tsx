@@ -45,9 +45,9 @@ function ContactDrawerContent(): JSX.Element {
           <p className="font-bold tracking-[0.14em] text-[#1C1C1C] uppercase">
             DIRECT STUDIO ENGINEERING DESK
           </p>
-          <p className="mt-1 text-[#1C1C1C]/75">
-            All submissions undergo automated schema verification and route
-            directly to PIXELS principal architects within 24 hours.
+          <p className="mt-1 font-sans text-[13px] leading-relaxed text-[#1C1C1C]/80">
+            Every project brief is reviewed directly by PIXELS co-founders, with
+            a tailored response within 24 hours.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#C8C8C8] pt-2.5 text-[11px] font-semibold">
             <a

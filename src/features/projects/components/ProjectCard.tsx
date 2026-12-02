@@ -49,10 +49,7 @@ export function ProjectCard({
             <span className="bg-[#1C1C1C] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.code}
             </span>
-            <span
-              style={{ backgroundColor: "#69984b" }}
-              className="px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#1C1C1C] uppercase"
-            >
+            <span className="bg-terracotta px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] text-[#FFFFFF] uppercase">
               {project.category}
             </span>
           </div>
@@ -69,7 +66,7 @@ export function ProjectCard({
               {project.title}
             </h3>
 
-            <p className="mt-2.5 font-mono text-xs leading-relaxed text-[#1C1C1C]/80 2xl:text-[13px]">
+            <p className="mt-2.5 font-sans text-[13px] leading-relaxed text-[#1C1C1C]/85 sm:text-sm">
               {project.summary}
             </p>
           </div>

@@ -539,7 +539,7 @@ export function InteractivePixelHero(): JSX.Element {
         fill
         priority
         fetchPriority="high"
-        quality={75}
+        quality={100}
         sizes="100vw"
         placeholder="blur"
         blurDataURL={MONOCHROME_BLUR_DATA_URL}

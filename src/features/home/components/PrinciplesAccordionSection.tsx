@@ -27,7 +27,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
     title: principle.title,
     content: (
       <div className="space-y-4">
-        <p className="font-mono text-xs leading-relaxed text-[#1C1C1C] sm:text-sm">
+        <p className="font-sans text-[13px] leading-relaxed text-[#1C1C1C] sm:text-sm">
           {principle.summary}
         </p>
 
@@ -107,7 +107,7 @@ export function PrinciplesAccordionSection(): JSX.Element {
                   >
                     {activePrinciple.leftHeadline}
                   </h2>
-                  <p className="max-w-xl font-mono text-xs leading-relaxed text-[#1C1C1C]/80 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
+                  <p className="max-w-xl font-sans text-[13px] leading-relaxed text-[#1C1C1C]/80 sm:text-sm 2xl:max-w-2xl 2xl:text-[15px]">
                     {activePrinciple.leftDescription}
                   </p>
                 </motion.div>

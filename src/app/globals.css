@@ -50,15 +50,15 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 img,
 svg,
 picture,
 video,
-canvas {
+canvas,
+button,
+[role="button"] {
   -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
@@ -95,33 +95,39 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
 }
 
-body,
-* {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+/* Firefox fallback (Chrome/Edge 121+ ignore ::-webkit-scrollbar if scrollbar-color is set) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #52773b #f4f4f2;
+  }
 }
 
 ::-webkit-scrollbar {
-  display: none !important;
-  width: 0px !important;
-  height: 0px !important;
-  background: transparent !important;
+  width: 6px;
+  height: 6px;
 }
 
-html::-webkit-scrollbar {
+::-webkit-scrollbar-button {
   display: none !important;
-  width: 0px !important;
-  height: 0px !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
-body::-webkit-scrollbar {
-  display: none !important;
-  width: 0px !important;
-  height: 0px !important;
+::-webkit-scrollbar-track {
+  background: #f4f4f2;
+  border-left: 1px solid rgba(28, 28, 28, 0.12);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #52773b;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #43622f;
 }
 
 html.lenis,
@@ -283,7 +289,43 @@ body,
     default !important;
 }
 
-/* 2. Interactive Clickable Elements: Custom Brutalist Pixel Pointer Hand */
+/* 2. Selectable Text & Text Inputs: Custom Brutalist I-Beam Cursor */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+blockquote,
+pre,
+code,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+input:not([type]),
+textarea,
+[contenteditable="true"] {
+  caret-color: #52773b !important;
+  cursor:
+    url("/cursors/cursor-text.png") 12 12,
+    url("/cursors/cursor-text.svg") 12 12,
+    text !important;
+}
+
+/* Keep default arrow on non-selectable blocks (e.g. Hero green panel) */
+.select-none,
+.select-none * {
+  cursor:
+    url("/cursors/cursor-default.png") 1 1,
+    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBklEQVR4nO2X2w3CMAxFG8tjNDOwCMyBxAx8dgYk5iiLMIMHCTJSkGljmggnkRD3I2oerY+vm6gdQghh6CjgpicEcOO9f0L0AIF4wRCs1hAoOxLCOeeaOsA6nHdD65LgckBCtHADtYmlG7UgYGsBgzDEOI5VSoI5i2q6ASWLGeR03Zu6gVsL5umeHLdyA3Lt1yDYDXOAWcla0zclcXxj3POcrQwus78cb3kPLCwJ5GYeId2GSoKvAKSIKOmG9VmAWnCpCDJPfjVnDkBErzrK90PK8jACLbimFJAJACWCc1+z3OpdAC14KxeAm0/Ba7uAJZlb7wBWdnCZbavvxTf1/oH566/f1QPfzpt2ePPTHgAAAABJRU5ErkJggg==") 1 1,
+    default !important;
+}
+
+/* 3. Interactive Clickable Elements: Custom Brutalist Pixel Pointer Hand */
 a,
 a *,
 button,
@@ -295,34 +337,13 @@ button *,
 summary,
 summary *,
 label,
-label * {
+label *,
+select,
+select:focus {
   cursor:
     url("/cursors/cursor-pointer.png") 11 4,
     url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFMElEQVR4AdRVXUwcVRS+d2Z2gIKUDUQMASwipqbaFFBLrDGQVAipUSj/QUVjpCFo9EUSEogboZAAPvpgBA2iQeCFmMCDiYCKBO1DwwOGn/LzgArlZzYQoOvOzPU7A6u7sGt3bdV0cr899+fcc757zrl3JfY/f/cWAYdwSAQhBL9bgQspAg7uMAmcc/GfEfCcFjJqaW12cPbXqRH0zxEByJAOQHuOIhQDtomZr/PHl77KgZFYgNodpyIUAjiwcO7u7BvwrAN3pYVCgMmqLIedUGR4vuOTw4bVQiLw288auzFx09p4+MMRFguH45BFSAR+mXay+R/+IoDboAOC4PEcKqGQCCiqzGwR1hZKgwJnMYAdiAIBDjAiQ6B+MLCsBaMIHW6aJrMpKrpsGz96R0dHV1tb28L8/PxnGIOHkPFDhOyjo6MK5hjGNEfw68vvJG30Az0sLIzNzMywioqK2sTEREdra2tme3u7fWJi4oHk5GR7XV1dfmNj48Lk5ORCdnb2BdiQEA3jECbGx5oPAbClgiK2Fg61rdCinxQfHx85PT0txsfHqyRJei8qKurByMhI0dTU9IRhGAtf4mtubrZDxw59F2DC5rNADnAKY4qIxx4NmQ8BMKWC8jA2HA4HrVO+Sfn+xcXFcFVVhaIoBtKhAwKO+f7+vg177UBkQkKC2d3dLTIyMj5MSkoaLSsr+7ahoWFkfX39DTIyNjbmsUfDAwJgZ7FyOp2UP2JLeBIETBh19/f306ZTWKcTQF3QmHJs7UM0yJggQrIsS0gTX11dzcB89uDgoHt4eNjc3d39nZSOgk5Ic5Y8efJkJgYjLpdrZGdn5yd46gUeLS0tNTCfgnAzcoK+v0ZkKIUsIiKCIUpQNY2YmBgOgItE68f2WY69Zt1TU1N6WlqanpWVZVZWVpb39fX9ODc39y50zkKy8PBwywnGARs8U6TINtUS03Wd4PcflJS8DYVFR0crGxsbXNM0aWhoyKipqbmvvLy8DbJgeXmZ4SbI5MB7U6A+0sdQI0yWZREbG2vd36O6HgKItODb29uLKSkpWk9Pj4ycUfhkpEWsrKwYvb29DHNk7KiNgGMigHSy+vp6DjuzpIjr6RMJiwAU6Y6S0o29vb28oqIirbOzU97a2jJxAo6wy8gjvXJkgzHK5t+BMWaz2dja2ppRW1ur5ObmfoOpL3BKCb6onjA8aNKBYAwLdGdlFNq1zc3NvJKSEq2rq0tC5dM85ZTRJ0zBhBEYJtYkSWaIpkhPT2ctLS072HcF9n0cY85qfxKgESmBpRIXF+eXhCRLTI1QmHoiMMKjbEww0zoQCljGVw+7C7ArQ5rkxxs+BGgBSjqUfUl80iVtbm4ZptBFdvVp8dzbj4mLb54RF9/yAsZ57zwunqlKEzfX1/SrzVdlPETXc3JyPhLCejeOOSd/xwjQ5DESxSXa5yjM6JhoziN0bqq3uFBdkN64xXmki2+tbfPy4kql+kq1jnp6HS+fDpv0wvoUH+as5pcArXiTcLvdeYWXC5e+G/t+68XzVVr+2UrtUvpL2qVzkId4PuMVLeeRYs1R88FG16cfO2HjfdTTdTo9bPk9PXQOnmLq+AM2UjokVVWvDQwMnIm1xz38wlMvP3Q567XUgqxXUwshPSg4X5Va8nR1aubpC2nIewr2NsE5BPdbfB5/ASPgUYAFugUSnuN99DXACZAMBFqnCFAh+g27xzbJ2xIgJTgkEpxOFCxoXzAIigAZAgmrkIKVtCcYBE0gGGP/ROdfJ3A7Un8AAAD//zBkZI0AAAAGSURBVAMAQuPZX4f1pxIAAAAASUVORK5CYII=") 11 4,
     pointer !important;
-}
-
-/* 3. Text Inputs & Form Fields: Stay 100% as custom Brutalist cursor on hover, focus, and typing */
-input,
-input:focus,
-input:focus-visible,
-input:focus-within,
-input:active,
-input:hover,
-textarea,
-textarea:focus,
-textarea:focus-visible,
-textarea:focus-within,
-textarea:active,
-textarea:hover,
-select,
-select:focus,
-[contenteditable="true"] {
-  caret-color: #52773b !important;
-  cursor:
-    url("/cursors/cursor-default.png") 1 1,
-    url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBklEQVR4nO2X2w3CMAxFG8tjNDOwCMyBxAx8dgYk5iiLMIMHCTJSkGljmggnkRD3I2oerY+vm6gdQghh6CjgpicEcOO9f0L0AIF4wRCs1hAoOxLCOeeaOsA6nHdD65LgckBCtHADtYmlG7UgYGsBgzDEOI5VSoI5i2q6ASWLGeR03Zu6gVsL5umeHLdyA3Lt1yDYDXOAWcla0zclcXxj3POcrQwus78cb3kPLCwJ5GYeId2GSoKvAKSIKOmG9VmAWnCpCDJPfjVnDkBErzrK90PK8jACLbimFJAJACWCc1+z3OpdAC14KxeAm0/Ba7uAJZlb7wBWdnCZbavvxTf1/oH566/f1QPfzpt2ePPTHgAAAABJRU5ErkJggg==") 1 1,
-    default !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

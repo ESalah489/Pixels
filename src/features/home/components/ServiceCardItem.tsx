@@ -72,7 +72,7 @@ export function ServiceCardItem({
           </h3>
           <p
             className={cn(
-              "font-mono text-xs leading-relaxed sm:text-[13px] 2xl:text-sm",
+              "font-sans text-[13px] leading-relaxed sm:text-sm 2xl:text-[15px]",
               isFeatured ? "text-[#FFFFFF]" : "text-[#C8C8C8]",
             )}
           >
