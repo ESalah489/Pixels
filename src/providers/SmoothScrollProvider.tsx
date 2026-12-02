@@ -34,6 +34,14 @@ export function SmoothScrollProvider({
   useSectionHashSync(pathname);
 
   useEffect(() => {
+    // Keep native 120Hz touch scrolling on mobile/coarse-pointer devices; run Lenis on desktop
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
+    ) {
+      return;
+    }
+
     const gsapInstance = ensureGsapRegistered();
     const lenis = createStudioLenis({ prefersReducedMotion });
     lenisRef.current = lenis;

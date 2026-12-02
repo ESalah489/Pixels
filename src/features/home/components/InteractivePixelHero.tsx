@@ -49,6 +49,7 @@ export function InteractivePixelHero(): JSX.Element {
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
   );
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Animation & interaction state
@@ -109,7 +110,7 @@ export function InteractivePixelHero(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !isDesktop) return;
 
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -120,26 +121,6 @@ export function InteractivePixelHero(): JSX.Element {
 
     const s = stateRef.current;
     s.dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    // Preload image directly for instant pixel grid rendering on both mobile and desktop
-    const preloadImg = new window.Image();
-    preloadImg.src = IMAGE_SRC;
-    preloadImg.onload = () => {
-      imgRef.current = preloadImg;
-      buildGrid();
-      setIsLoaded(true);
-      wakeLoopRef.current?.();
-      // Gentle initial ripple to reveal the animated squares
-      const isMobile = (s.width || container.clientWidth) < 768;
-      triggerRipple(
-        (s.width || container.clientWidth) * (isMobile ? 0.35 : 0.45),
-        (s.height || container.clientHeight) * 0.45,
-        0.75
-      );
-    };
-    if (preloadImg.complete && preloadImg.naturalWidth > 0) {
-      imgRef.current = preloadImg;
-    }
 
     // Load user noise texture (compressed WebP for zero LCP penalty)
     const noiseImg = new window.Image();
@@ -490,7 +471,7 @@ export function InteractivePixelHero(): JSX.Element {
       if (resizeObserver) resizeObserver.disconnect();
       if (intersectionObserver) intersectionObserver.disconnect();
     };
-  }, [prefersReducedMotion, triggerRipple]);
+  }, [isDesktop, prefersReducedMotion, triggerRipple]);
 
   // Pointer event handlers
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -571,8 +552,8 @@ export function InteractivePixelHero(): JSX.Element {
         className="object-cover object-[0%_48%] md:object-center"
       />
 
-      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active across all screen sizes */}
-      {!prefersReducedMotion && (
+      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active on desktop (>= 768px) */}
+      {!prefersReducedMotion && isDesktop && (
         <canvas
           ref={canvasRef}
           className={`absolute inset-0 block h-full w-full pointer-events-none md:pointer-events-auto transition-opacity duration-500 ease-out ${

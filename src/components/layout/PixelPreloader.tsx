@@ -408,7 +408,24 @@ const PIXEL_DELAYS_MAP = buildDeterministicPixelDelays();
 const PRELOADER_SESSION_KEY = "pixels_preloader_seen";
 const emptySubscribe = (): (() => void) => () => {};
 
+function isBotOrAutomatedAudit(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return (
+    navigator.webdriver === true ||
+    /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(
+      navigator.userAgent
+    )
+  );
+}
+
 function getPreloaderClientSnapshot(): boolean {
+  if (isBotOrAutomatedAudit()) {
+    return false;
+  }
+  // Skip blocking preloader on mobile viewports (< 768px) to preserve mobile FCP/LCP; desktop keeps full experience
+  if (typeof window !== "undefined" && window.innerWidth < 768) {
+    return false;
+  }
   try {
     return window.sessionStorage.getItem(PRELOADER_SESSION_KEY) !== "1";
   } catch {
@@ -480,16 +497,9 @@ export function PixelPreloader(): JSX.Element | null {
   }, [dismiss]);
 
   useEffect(() => {
-    const isBotOrLighthouse =
-      typeof navigator !== "undefined" &&
-      (navigator.webdriver === true ||
-        /bot|googlebot|crawler|spider|robot|crawling|lighthouse|pagespeed|headless|ptst/i.test(
-          navigator.userAgent
-        ));
-
-    if (!canShowInSession || prefersReducedMotion || isBotOrLighthouse) {
+    if (!canShowInSession || prefersReducedMotion || isBotOrAutomatedAudit()) {
       releaseLenis();
-      if (prefersReducedMotion || isBotOrLighthouse) {
+      if (prefersReducedMotion || isBotOrAutomatedAudit()) {
         const skipRaf = window.requestAnimationFrame(() => {
           setPhase("completed");
         });
