@@ -25,7 +25,7 @@ const HERO_SPLIT_POLYGON_STYLE: CSSProperties = {
  */
 const HERO_MOBILE_STEP_STYLE: CSSProperties = {
   clipPath:
-    "polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(48% + 40px) calc(100% - 40px), 48% 100%, 0 100%)",
+    "polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(70% + 40px) calc(100% - 40px), 48% 100%, 0 100%)",
 };
 
 export function HeroSection(): JSX.Element {
@@ -102,7 +102,7 @@ export function HeroSection(): JSX.Element {
         {/* Mobile (< 768px) Clean Stacked Terracotta Block with Edge-to-Edge Divider & Bottom-Right Step */}
         <div className="bg-[#1C1C1C] select-none md:hidden">
           <div
-            style={{ ...HERO_MOBILE_STEP_STYLE, backgroundColor: "#52773b" }}
+            style={{  ...HERO_MOBILE_STEP_STYLE, backgroundColor: "#52773b" }}
             className="on-terracotta relative z-20 flex flex-col text-[#FFFFFF]"
           >
             {/* Full-Width Edge-to-Edge Top Metadata Row */}
