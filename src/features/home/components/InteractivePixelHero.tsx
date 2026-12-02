@@ -525,9 +525,9 @@ export function InteractivePixelHero(): JSX.Element {
       className="relative h-full w-full select-none overflow-hidden bg-[#1C1C1C] cursor-crosshair md:touch-none touch-auto"
       aria-label="Interactive Pixel Matrix Hero with Image Tiles and Hover Waves"
     >
-      {/* Dark Film Grain Noise Texture Background */}
+      {/* Dark Film Grain Noise Texture Background (desktop only to avoid competing with mobile LCP) */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 bg-repeat opacity-40 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 z-0 hidden bg-repeat opacity-40 mix-blend-screen md:block"
         style={{ backgroundImage: "url('/images/hero-noise.webp')" }}
         aria-hidden="true"
       />
@@ -539,7 +539,7 @@ export function InteractivePixelHero(): JSX.Element {
         fill
         priority
         fetchPriority="high"
-        quality={85}
+        quality={75}
         sizes="100vw"
         placeholder="blur"
         blurDataURL={MONOCHROME_BLUR_DATA_URL}
@@ -556,7 +556,7 @@ export function InteractivePixelHero(): JSX.Element {
       {!prefersReducedMotion && isDesktop && (
         <canvas
           ref={canvasRef}
-          className={`absolute inset-0 block h-full w-full pointer-events-none md:pointer-events-auto transition-opacity duration-500 ease-out ${
+          className={`absolute inset-0 block h-full w-full pointer-events-none md:pointer-events-auto transition-opacity duration-150 ease-out ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
         />

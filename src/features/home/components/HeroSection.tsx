@@ -41,12 +41,11 @@ export function HeroSection(): JSX.Element {
       ctx = gsap.context(() => {
         gsap.fromTo(
           "[data-hero-reveal]",
-          { y: 16, opacity: 0 },
+          { y: 10 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.45,
+            stagger: 0.06,
             ease: "power3.out",
             clearProps: "transform",
           }
@@ -123,7 +122,6 @@ export function HeroSection(): JSX.Element {
 
         {/* Tablet & Desktop (md: 768px+) Precision Intersecting Polygon */}
         <div
-          data-hero-reveal
           style={{ ...HERO_SPLIT_POLYGON_STYLE, backgroundColor: "#52773b" }}
           className="on-terracotta hidden text-[#FFFFFF] md:absolute md:top-[165px] md:right-0 md:bottom-0 md:left-[60%] md:z-20 md:flex md:flex-col lg:top-[215px] lg:left-[62.5%] xl:top-[250px] 2xl:top-[280px]"
         >
