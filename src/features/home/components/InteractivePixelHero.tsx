@@ -49,7 +49,6 @@ export function InteractivePixelHero(): JSX.Element {
   const prefersReducedMotion = useMediaQuery(
     "(prefers-reduced-motion: reduce)",
   );
-  const isDesktop = useMediaQuery("(min-width: 768px)");
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Animation & interaction state
@@ -110,7 +109,7 @@ export function InteractivePixelHero(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion || !isDesktop) return;
+    if (prefersReducedMotion) return;
 
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -121,6 +120,25 @@ export function InteractivePixelHero(): JSX.Element {
 
     const s = stateRef.current;
     s.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Load source image for exact 1920x1080 cluster coordinates on both mobile and desktop
+    const preloadImg = new window.Image();
+    preloadImg.src = IMAGE_SRC;
+    preloadImg.onload = () => {
+      imgRef.current = preloadImg;
+      buildGrid();
+      setIsLoaded(true);
+      wakeLoopRef.current?.();
+      const isMobile = (s.width || container.clientWidth) < 768;
+      triggerRipple(
+        (s.width || container.clientWidth) * (isMobile ? 0.5 : 0.45),
+        (s.height || container.clientHeight) * (isMobile ? 0.5 : 0.45),
+        0.75
+      );
+    };
+    if (preloadImg.complete && preloadImg.naturalWidth > 0) {
+      imgRef.current = preloadImg;
+    }
 
     // Load user noise texture (compressed WebP for zero LCP penalty)
     const noiseImg = new window.Image();
@@ -154,8 +172,8 @@ export function InteractivePixelHero(): JSX.Element {
       const clusterX = 682.5;
       const clusterY = 520;
 
-      // Calculate scale to cover
-      const scale = Math.max(w / iw, h / ih);
+      // Calculate scale to cover (1.08x on mobile avoids edge clamping when centering 682.5,520)
+      const scale = Math.max(w / iw, h / ih) * (isMobile ? 1.08 : 1);
 
       // On mobile, center voxel cubes cluster DEAD-CENTER at (w / 2, h / 2)
       // On desktop, keep cluster at left-center (w * 0.38) leaving space for the brutalist polygon
@@ -471,7 +489,7 @@ export function InteractivePixelHero(): JSX.Element {
       if (resizeObserver) resizeObserver.disconnect();
       if (intersectionObserver) intersectionObserver.disconnect();
     };
-  }, [isDesktop, prefersReducedMotion, triggerRipple]);
+  }, [prefersReducedMotion, triggerRipple]);
 
   // Pointer event handlers
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -522,12 +540,12 @@ export function InteractivePixelHero(): JSX.Element {
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerDown={handlePointerDown}
-      className="relative h-full w-full select-none overflow-hidden bg-[#1C1C1C] cursor-crosshair md:touch-none touch-auto"
+      className="relative h-full w-full select-none overflow-hidden bg-[#1C1C1C] cursor-crosshair touch-pan-y md:touch-none"
       aria-label="Interactive Pixel Matrix Hero with Image Tiles and Hover Waves"
     >
-      {/* Dark Film Grain Noise Texture Background (desktop only to avoid competing with mobile LCP) */}
+      {/* Dark Film Grain Noise Texture Background */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 hidden bg-repeat opacity-40 mix-blend-screen md:block"
+        className="pointer-events-none absolute inset-0 z-0 bg-repeat opacity-40 mix-blend-screen"
         style={{ backgroundImage: "url('/images/hero-noise.webp')" }}
         aria-hidden="true"
       />
@@ -544,19 +562,18 @@ export function InteractivePixelHero(): JSX.Element {
         placeholder="blur"
         blurDataURL={MONOCHROME_BLUR_DATA_URL}
         onLoad={(e) => {
-          imgRef.current = e.currentTarget;
-          buildGridRef.current?.();
-          setIsLoaded(true);
-          wakeLoopRef.current?.();
+          if (!imgRef.current) {
+            imgRef.current = e.currentTarget;
+          }
         }}
-        className="object-cover object-[0%_48%] md:object-center"
+        className="object-cover object-[35%_48%] md:object-center"
       />
 
-      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active on desktop (>= 768px) */}
-      {!prefersReducedMotion && isDesktop && (
+      {/* Interactive GSAP/HTML5 Pixel Grid Canvas: active across all screen sizes */}
+      {!prefersReducedMotion && (
         <canvas
           ref={canvasRef}
-          className={`absolute inset-0 block h-full w-full pointer-events-none md:pointer-events-auto transition-opacity duration-150 ease-out ${
+          className={`absolute inset-0 block h-full w-full pointer-events-auto transition-opacity duration-500 ease-out ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
         />
