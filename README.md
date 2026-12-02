@@ -12,8 +12,8 @@
 | **Canvas** | `#F4F4F2` | Primary architectural light-mode surface |
 | **Charcoal** | `#1C1C1C` | Structural typography, borders, and dark monolith panels |
 | **Concrete** | `#C8C8C8` | Secondary structural panels and hairline dividers |
-| **Terracotta** | `#69984b` | Primary brand accent (strictly paired with `#FFFFFF` foregrounds) |
-| **Pure White** | `#FFFFFF` | High-contrast foreground over `#69984b` and `#1C1C1C` |
+| **Terracotta / Olive** | `#52773b` | Primary brand accent (WCAG AA calibrated, strictly paired with `#FFFFFF` foregrounds) |
+| **Pure White** | `#FFFFFF` | High-contrast foreground over `#52773b` and `#1C1C1C` |
 
 - **Typography:** `Chakra Petch` (uppercase display headings) + `JetBrains Mono` (technical coordinates, indices, and telemetry metadata) loaded via `next/font/google` with `display: "swap"`.
 - **Geometry:** Custom 45-degree CSS `clip-path` chamfers (`chamfer-tl`, `chamfer-tr`, `chamfer-br`, `chamfer-bl`, `chamfer-tl-br`, `chamfer-tr-bl`, `chamfer-all`) and 1px structural blueprint grids.
@@ -27,9 +27,12 @@
 - **UI Runtime:** React `19.3.0` + TypeScript `5` (`"strict": true`, zero `any`)
 - **Styling:** Tailwind CSS `v4` (`@tailwindcss/turbopack`)
 - **Motion & Smooth Scroll:**
-  - **Lenis:** Synchronized with GSAP `ScrollTrigger` and automatically locked whenever any modal or drawer opens (`acquireOverlayLenisLock`).
+  - **Lenis:** Synchronized with GSAP `ScrollTrigger` on desktop and automatically locked whenever any modal or drawer opens (`acquireOverlayLenisLock`); bypassed on mobile/coarse-pointer devices for native 120Hz touch scrolling.
   - **GSAP + ScrollTrigger:** GPU-composited hero reveals and scroll-triggered telemetry counters wrapped in `gsap.context()`.
   - **Framer Motion:** Accessible accordion transitions, filter animations, smart-scroll header, and subtle hover micro-interactions (`prefers-reduced-motion` aware).
+- **Mobile-First Performance:**
+  - `PixelPreloader` uses `useSyncExternalStore` + `sessionStorage` (`pixels_preloader_seen`) to play once per desktop session while skipping mobile (`< 768px`) and automated audits/bots with zero render flash.
+  - `InteractivePixelHero` runs its 60fps HTML5 `<canvas>` pixel matrix on desktop (`>= 768px`) and renders the `priority` / `fetchPriority="high"` Next.js `<Image>` directly on mobile.
 - **State & URL Synchronization:**
   - **Zustand:** Lightweight global UI store (`MenuDrawer`, `ContactDrawer`, active project modal state).
   - **`paramsync` (`paramsync/next`):** Zero-latency bidirectional URL search-parameter sync for project category filters (`?category=COMMERCIAL`) and shareable project dossiers (`?project=monolith-civic-atrium`).
@@ -52,9 +55,14 @@ pixels/
 │   └── manifest.webmanifest        # Web App Manifest
 ├── src/
 │   ├── app/                        # Routing, Metadata, Sitemap, Robots, Error Boundaries
-│   │   ├── api/contact/route.ts    # Validated, sanitized & rate-limited POST endpoint
+│   │   ├── api/
+│   │   │   ├── alerts/webhook/route.ts # Constant-time secret-verified incident/Vercel webhook
+│   │   │   ├── contact/route.ts    # Validated, sanitized & rate-limited POST endpoint
+│   │   │   └── health/route.ts     # Runtime health check endpoint
+│   │   ├── privacy-policy/page.tsx # Studio Privacy Policy route
+│   │   ├── terms/page.tsx          # Studio Terms of Service route
 │   │   ├── apple-icon.png          # Apple Touch Icon (180x180)
-│   │   ├── error.tsx               # Segment runtime error boundary
+│   │   ├── error.tsx               # Segment runtime error boundary (production-safe)
 │   │   ├── favicon.ico             # Multi-size PIXELS favicon (16/32/48)
 │   │   ├── global-error.tsx        # Root layout fallback error boundary
 │   │   ├── globals.css             # Tailwind v4 tokens, chamfers & blueprint utilities
@@ -67,15 +75,16 @@ pixels/
 │   │   └── sitemap.ts              # XML Sitemap generator
 │   ├── assets/                     # Custom inline SVGs (PixelsMonogram, ServiceWireframes)
 │   ├── components/
-│   │   ├── layout/                 # Smart-scroll Header, full-screen MenuDrawer, SplitFooter
+│   │   ├── layout/                 # Header, MenuDrawer, PixelPreloader, QuickCommsDock, SplitFooter
 │   │   ├── shared/                 # ChamferedBox, BlueprintGrid, SectionHeader, ErrorBoundary
 │   │   └── ui/                     # Zero-dependency accessible Button, Input, Drawer, Modal, Accordion
 │   ├── features/
 │   │   ├── contact/                # ContactDrawer quote brief form (Zod + TanStack Query)
-│   │   ├── home/                   # HomeView + Hero, Stats, Services, Principles, Projects, CTA
+│   │   ├── home/                   # HomeView + Hero, Stats, Services, Principles, Founders, FAQ, CTA
+│   │   ├── legal/                  # LegalDocumentView & structured clauses data
 │   │   └── projects/               # URL-synced ProjectsExplorer, ProjectCard, lazy ProjectModal
-│   ├── hooks/                      # useMediaQuery, useDebounce, useScrollProgress
-│   ├── lib/                        # lenis.ts, gsap-registry.ts, security.ts
+│   ├── hooks/                      # useMediaQuery, useDebounce, useScrollProgress, hash/nav hooks
+│   ├── lib/                        # alerts.ts, lenis.ts, gsap-registry.ts, security.ts
 │   ├── providers/                  # QueryProvider, SmoothScrollProvider, AppProviders
 │   ├── services/                   # Typed API client wrapper (api.ts)
 │   ├── store/                      # Zustand UI store (useUiStore.ts)
@@ -105,12 +114,24 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
-### Environment Variables (Optional)
+### Environment Variables
 
-Create a `.env.local` file in the project root to customize the canonical deployment URL used in Open Graph tags, `sitemap.xml`, `robots.txt`, and JSON-LD:
+Create a `.env.local` file in the project root (and configure the same keys in Vercel Project Settings for Production):
 
 ```env
-SITE_URL=https://pixelstechbeta.vercel.app
+# Canonical production URL (used in Open Graph, sitemap.xml, robots.txt, JSON-LD)
+NEXT_PUBLIC_SITE_URL=https://pixelstechbeta.vercel.app
+
+# Telegram Lead & Incident Notifications
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Shared secret for authenticating POST /api/alerts/webhook (x-alerts-secret header)
+ALERTS_WEBHOOK_SECRET=
+
+# Optional Search Engine Verification
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
+NEXT_PUBLIC_BING_SITE_VERIFICATION=
 ```
 
 ### Production Verification & Build
@@ -130,9 +151,12 @@ npm run start
 
 ## 5. SEO, AI Readiness & API Endpoints
 
-- **`/`** — Studio overview, animated telemetry, services matrix, interactive execution principles, and URL-synced project archive.
-- **`/?category=COMMERCIAL|INDUSTRIAL|DIGITAL`** — Deep-linkable sector filtering powered by `paramsync/next`.
-- **`POST /api/contact`** — Protected inquiry dispatch endpoint with honeypot detection, XSS escaping, Zod validation, and sliding-window IP rate limiting (`5 req / 60s`).
+- **`/`** — Studio overview, animated telemetry, services matrix, interactive execution principles, founders, FAQ, and URL-synced project archive.
+- **`/?category=WEBSITE+DEVELOPMENT|MOBILE+APPS|UI/UX+DESIGN|BRANDING+%26+IDENTITY`** — Deep-linkable sector filtering powered by `paramsync/next`.
+- **`/privacy-policy`** & **`/terms`** — Legal documentation views.
+- **`POST /api/contact`** — Protected inquiry dispatch endpoint with honeypot detection, XSS escaping, Zod validation, Telegram lead alerts (`5s` timeout), and sliding-window IP rate limiting (`5 req / 60s`).
+- **`POST /api/alerts/webhook`** — Incident & Vercel deployment webhook secured via `crypto.timingSafeEqual` (`x-alerts-secret`), `32KB` payload limit, and Zod validation.
+- **`GET /api/health`** — Non-cached runtime health check endpoint.
 - **`/llms.txt`** — Structured Markdown index for AI search engines (Gemini, ChatGPT, Perplexity, Claude).
 - **`/opengraph-image`**, **`/sitemap.xml`**, **`/robots.txt`** — Automated social cards and crawler discovery routes.
 
