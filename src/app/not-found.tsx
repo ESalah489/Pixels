@@ -60,7 +60,7 @@ export default function NotFound(): JSX.Element {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button
               variant="terracotta"
-              size="lg"
+              size="sm"
               chamfer
               technicalCorners
               href="/"

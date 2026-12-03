@@ -1,7 +1,7 @@
 export type ProjectCategory =
   | "ALL"
   | "WEBSITE DEVELOPMENT"
-  | "MOBILE APPS"
+  | "SAAS DASHBOARD"
   | "UI/UX DESIGN"
   | "BRANDING & IDENTITY";
 

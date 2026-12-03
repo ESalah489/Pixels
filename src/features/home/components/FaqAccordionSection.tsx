@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type JSX } from "react";
-import { Calendar, MessageSquare, Plus } from "lucide-react";
+import { Calendar, MessageSquare, Plus, ShieldCheck } from "lucide-react";
 import { BlueprintGrid } from "@/components/shared/BlueprintGrid";
 import { ChamferedBox } from "@/components/shared/ChamferedBox";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -75,12 +75,12 @@ export function FaqAccordionSection(): JSX.Element {
       id="faq"
       ref={sectionRef}
       aria-labelledby="faq-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28 2xl:py-32"
+      className="relative bg-[#F4F4F2]  py-14 2xl:py-24"
     >
       <BlueprintGrid tone="light" />
 
-      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end 2xl:mb-14">
+      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#1C1C1C] pb-7 sm:mb-12 sm:pb-8 lg:flex-row lg:items-end">
           <div id="faq-heading">
             <SectionHeader
               index="06"
@@ -100,13 +100,13 @@ export function FaqAccordionSection(): JSX.Element {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 2xl:gap-16">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left 5-Column Architectural SLA & Direct Comms Card */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 ">
             <ChamferedBox
               chamfer="tr-bl"
               chamferSize="28px"
-              className="relative flex h-full flex-col justify-between bg-[#1C1C1C] p-5 text-[#FFFFFF] sm:p-8 2xl:p-10"
+              className="relative flex h-full flex-col justify-between bg-[#1C1C1C] p-6 text-[#FFFFFF] sm:p-8"
             >
               <BlueprintGrid tone="dark" showCorners className="opacity-70" />
 
@@ -114,25 +114,35 @@ export function FaqAccordionSection(): JSX.Element {
                 ref={leftCardContentRef}
                 className="relative z-10 space-y-6 will-change-transform"
               >
-                <div className="flex items-center justify-between border-b border-[#FFFFFF]/20 pb-3.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase">
+                <div className="flex items-center justify-between border-b border-[#FFFFFF]/20 pb-3.5 font-mono text-[11px] font-bold tracking-[0.16em] uppercase">
                   <span className="text-[#C8C8C8]">
                     {activeFaq
                       ? activeFaq.code
                       : "PROTOCOL // STANDARD SLA"}
                   </span>
-                  <span className="bg-terracotta px-2 py-1 text-[10px] font-bold text-[#FFFFFF]">
-                    [{activeFaq ? activeFaq.index : "01"} / 0{FAQ_LIST.length}]
+                  <span className="bg-terracotta px-1 sm:px-2 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
+                    [{activeFaq ? activeFaq.index : "01"}/0{FAQ_LIST.length}]
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-display text-2xl leading-[1.06] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-3xl 2xl:text-4xl">
+                  <div className="inline-flex items-center gap-2 border border-[#69984b]/60 bg-[#69984b]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
+                    <ShieldCheck
+                      className="h-3.5 w-3.5 text-[#69984b]"
+                      aria-hidden="true"
+                    />
+                    {activeFaq
+                      ? activeFaq.slaHighlight
+                      : "100% PRINCIPAL GUARANTEE"}
+                  </div>
+
+                  <h3 className="font-display text-2xl leading-[1.06] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-3xl">
                     {activeFaq
                       ? activeFaq.leftHeadline
                       : "TRANSPARENT CONTRACTS. PREDICTABLE ENGINEERING."}
                   </h3>
 
-                  <p className="font-sans text-[13px] leading-relaxed text-[#C8C8C8] sm:text-sm 2xl:text-[15px]">
+                  <p className="font-mono text-xs leading-relaxed text-[#C8C8C8] sm:text-sm">
                     {activeFaq
                       ? activeFaq.leftSummary
                       : "We eliminate agency ambiguity with fixed milestone deliverables, direct founder communication, and full source-code ownership from day one."}
@@ -145,7 +155,7 @@ export function FaqAccordionSection(): JSX.Element {
                     { label: "RESPONSE SLA", value: "< 2 HOURS" },
                     { label: "WARRANTY WINDOW", value: "30 DAYS FREE" },
                   ]).map((metric) => (
-                    <div key={metric.label} className="bg-[#FFFFFF]/5 p-3">
+                    <div key={metric.label} className="bg-[#FFFFFF]/5 p-3 flex flex-col gap-2">
                       <span className="block text-[9px] tracking-[0.14em] text-[#C8C8C8] uppercase">
                         {metric.label}
                       </span>
@@ -158,22 +168,22 @@ export function FaqAccordionSection(): JSX.Element {
               </div>
 
               {/* Direct Action Buttons */}
-              <div className="relative z-10 mt-8 space-y-3 pt-4">
+              <div className="relative z-10 mt-8  space-y-3 pt-4">
                 <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#C8C8C8] uppercase">
                   HAVE A CUSTOM REQUIREMENT? TALK TO US NOW:
                 </p>
-                <div className="flex flex-wrap items-center flex-col gap-2.5 sm:flex-row">
+                <div className="flex flex-col gap-2.5 sm:flex-row">
                   <Button
                     variant="terracotta"
-                    size="md"
+                    size="sm"
                     chamfer
                     technicalCorners
                     href={STUDIO_DIRECT_CHANNELS.whatsappPrimaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Ask a question directly on WhatsApp"
-                    className="flex-1"
-                    icon={
+                    className="flex-none md:flex-1"
+                     icon={
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
                     }
                     iconPosition="right"
@@ -183,15 +193,15 @@ export function FaqAccordionSection(): JSX.Element {
 
                   <Button
                     variant="canvas"
-                    size="md"
+                    size="sm"
                     chamfer
                     technicalCorners
                     href={STUDIO_DIRECT_CHANNELS.discoveryCallUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Book a 15-minute discovery call"
-                    className="flex-1"
-                    icon={<Calendar className="h-4 w-4" aria-hidden="true" />}
+                    className="flex-none md:flex-1"
+                     icon={<Calendar className="h-4 w-4" aria-hidden="true" />}
                     iconPosition="right"
                   >
                     BOOK 15-MIN CALL
@@ -200,7 +210,6 @@ export function FaqAccordionSection(): JSX.Element {
               </div>
             </ChamferedBox>
           </div>
-
           {/* Right 7-Column GSAP-Powered Brutalist Accordion */}
           <div className="lg:col-span-7">
             <div className="divide-y divide-[#1C1C1C] border-y border-[#1C1C1C]">
@@ -244,7 +253,7 @@ export function FaqAccordionSection(): JSX.Element {
                             className={cn(
                               "chamfer-tr-bl inline-flex h-9 min-w-9 shrink-0 items-center justify-center px-2 font-mono text-xs font-bold transition-colors",
                               isOpen
-                                ? "bg-terracotta text-[#FFFFFF]"
+                                ? "bg-terracotta text-[#1C1C1C]"
                                 : "border border-[#1C1C1C] bg-[#FFFFFF] text-[#1C1C1C]"
                             )}
                             style={{ ["--chamfer-size" as string]: "8px" }}
@@ -275,7 +284,7 @@ export function FaqAccordionSection(): JSX.Element {
                           className={cn(
                             "chamfer-tr-bl inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors will-change-transform",
                             isOpen
-                              ? "bg-terracotta text-[#FFFFFF]"
+                              ? "bg-terracotta text-[#1C1C1C]"
                               : "border border-[#1C1C1C] text-[#1C1C1C] group-hover:bg-[#1C1C1C] group-hover:text-[#FFFFFF]"
                           )}
                           style={{ ["--chamfer-size" as string]: "8px" }}
@@ -308,7 +317,7 @@ export function FaqAccordionSection(): JSX.Element {
                         </p>
 
                         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#C8C8C8] pt-4 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
-                          <span className="bg-terracotta px-2.5 py-1 text-[#FFFFFF]">
+                          <span className="bg-terracotta px-2.5 py-1 text-[#1C1C1C]">
                             {item.deliverablesTag}
                           </span>
                           <button

@@ -80,7 +80,7 @@ export default function ErrorBoundaryPage({
           <Button
             type="button"
             variant="terracotta"
-            size="md"
+            size="sm"
             chamfer
             technicalCorners
             onClick={() => reset()}
@@ -90,7 +90,7 @@ export default function ErrorBoundaryPage({
 
           <Button
             variant="canvas"
-            size="md"
+            size="sm"
             chamfer
             technicalCorners
             href="/"

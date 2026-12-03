@@ -234,13 +234,13 @@ export const FOUNDERS_LIST: readonly FounderItem[] = [
     githubUrl: "https://github.com/3b3zeem",
     featured: true,
   },
-  {
+ {
     id: "founder-ebrahim",
     index: "02",
     code: "PRINCIPAL // 02 — PRODUCT & ENGINEERING",
-    name: "EBRAHIM SALAH",
-    role: "CO-FOUNDER & PRODUCT SYSTEMS ENGINEER",
-    focusTag: "ARCH.02 // PRODUCT, MOBILE & UI/UX SYSTEMS",
+    name: "EBRAHIM SALAH SWIDAN",
+    role: "CO-FOUNDER & PRODUCT ENGINEER",
+    focusTag: "ARCH.02 // PRODUCT & UI/UX SYSTEMS",
     bio: "Leading end-to-end product engineering, cross-platform mobile applications, brutalist-geometric design systems, and seamless API integrations from initial blueprint to production launch.",
     specs: [
       "WEB & MOBILE APPLICATIONS",
@@ -250,7 +250,7 @@ export const FOUNDERS_LIST: readonly FounderItem[] = [
     ],
     metrics: [
       { label: "PLATFORMS", value: "WEB // APP" },
-      { label: "UPTIME SLA", value: "99.9%" },
+      { label: "UPTIME SLA", value: "100%" },
       { label: "EXECUTION", value: "PRINCIPAL" },
     ],
     phone: "+201017244898",
