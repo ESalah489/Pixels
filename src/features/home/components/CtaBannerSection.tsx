@@ -62,7 +62,7 @@ export function CtaBannerSection(): JSX.Element {
         >
           <h2
             id="cta-heading"
-            className="max-w-3xl font-display text-3xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl xl:text-[60px] 2xl:max-w-4xl 2xl:text-[72px]"
+            className="max-w-3xl font-display text-3xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl xl:text-[55px] 2xl:max-w-4xl 2xl:text-[72px]"
           >
             LET&apos;S TURN YOUR <br />  IDEAS INTO SOMETHING <br /> EXTRAORDINARY.
           </h2>
@@ -71,7 +71,7 @@ export function CtaBannerSection(): JSX.Element {
             <Button
               type="button"
               variant="terracotta"
-              size="lg"
+              size="sm"
               chamfer
               technicalCorners
               onClick={() => openContact()}

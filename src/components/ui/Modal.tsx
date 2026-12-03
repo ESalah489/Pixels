@@ -115,12 +115,12 @@ export function Modal({
               transition: { duration: 0.2, ease: [0.32, 0, 0.67, 0] },
             }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="chamfer-tr-bl relative z-10 max-h-[90vh] w-full max-w-5xl overflow-y-auto border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] shadow-2xl 2xl:max-w-6xl"
+            className="chamfer-tr-bl relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#1C1C1C] bg-[#F4F4F2] text-[#1C1C1C] shadow-2xl"
           >
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-[#1C1C1C] bg-[#F4F4F2] px-4 py-3.5 sm:px-8 sm:py-4">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="sticky top-0 z-20 flex items-start justify-between bg-[#F4F4F2] px-4 py-4 ">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-3">
                 {badge ? (
-                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#FFFFFF] uppercase">
+                  <span className="bg-terracotta px-2.5 py-1 font-mono text-[9px] sm:text-[11px] font-bold tracking-[0.16em] text-[#1C1C1C] uppercase">
                     {badge}
                   </span>
                 ) : null}
@@ -142,7 +142,7 @@ export function Modal({
               </Button>
             </div>
 
-            <div className="p-4 sm:p-8">{children}</div>
+            <div className="p-0 ">{children}</div>
           </motion.div>
         </motion.div>
       ) : null}

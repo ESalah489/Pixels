@@ -51,7 +51,7 @@ export function SplitFooter(): JSX.Element {
               <Button
                 type="button"
                 variant="charcoal"
-                size="md"
+                size="sm"
                 chamfer
                 technicalCorners
                 onClick={() => openContact()}
@@ -212,10 +212,52 @@ export function SplitFooter(): JSX.Element {
                 ))}
               </ul>
             </nav>
+
+            <div className="mt-8 flex items-center gap-2.5 sm:mt-10">
+              {/* <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="PIXELS on LinkedIn"
+                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.65)] bg-transparent font-mono text-[11px] font-bold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]/15"
+              >
+                IN
+              </a> */}
+              {/* <a
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="PIXELS on X"
+                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.65)] bg-transparent font-mono text-[11px] font-bold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]/15"
+              >
+                X
+              </a> */}
+              <a
+                href="https://www.instagram.com/pixels.tech?cnvx=MWN4dXJheWwweGhoMg%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="PIXELS on Instagram"
+                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.65)] bg-transparent font-mono text-[11px] font-bold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]/15"
+              >
+                IG
+              </a>
+
+              {/* Facebook */}
+              <a
+                href="https://www.facebook.com/YOUR_USERNAME"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="PIXELS on Facebook"
+                className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.65)] bg-transparent font-mono text-[11px] font-bold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]/15"
+              >
+                FB
+              </a>
+            </div>
+
           </div>
 
           {/* Bottom Legal & Copyright Divider Row */}
-          <div className="mt-10 flex flex-col justify-end gap-3 border-t border-[#FFFFFF]/30 pt-5 font-mono text-[10px] font-bold tracking-[0.12em] text-[#FFFFFF] uppercase sm:mt-12 sm:flex-row sm:items-center sm:text-[11px]">
+          <div className="mt-8 flex flex-col justify-end gap-3 border-t border-[#FFFFFF]/30 pt-5 font-mono text-[10px] font-bold tracking-[0.12em] text-[#FFFFFF] uppercase  sm:flex-row sm:items-center sm:text-[11px]">
             <span>© 2026 PIXELS. ALL RIGHTS RESERVED.</span>
           </div>
         </div>

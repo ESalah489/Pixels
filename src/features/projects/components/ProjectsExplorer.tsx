@@ -88,7 +88,8 @@ export function ProjectsExplorer(): JSX.Element {
         <div
           role="tablist"
           aria-label="Filter featured projects by sector"
-          className="flex flex-wrap items-center gap-2"
+                    className="grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:items-center"
+
         >
           {PROJECT_CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;

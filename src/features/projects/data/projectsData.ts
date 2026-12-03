@@ -4,12 +4,40 @@ import { MONOCHROME_BLUR_DATA_URL } from "@/features/home/data/studioData";
 export const PROJECT_CATEGORIES: readonly ProjectCategory[] = [
   "ALL",
   "WEBSITE DEVELOPMENT",
-  "MOBILE APPS",
+  "SAAS DASHBOARD",
   "UI/UX DESIGN",
   "BRANDING & IDENTITY",
 ];
 
 export const FEATURED_PROJECTS: readonly ProjectItem[] = [
+  {
+    id: "beehive-corporate-gifting-platform",
+    code: "PRJ // 04",
+    title: "Beehive",
+    category: "WEBSITE DEVELOPMENT",
+    location: "REGIONAL // GCC",
+    year: "2026",
+    client: "Beehive",
+    summary:
+      "B2B digital storefront, custom catalog engine, and bulk quote workflow for a corporate giveaways and branding agency operating across the MENA and GCC region.",
+    architecturalBrief:
+      "Engineered a high-speed Next.js commerce platform with segmented regional storefronts (MENA & GCC), instant B2B quote requests, multi-category gift filtering, and bilingual Arabic/English support.",
+    deliverables: [
+      "Next.js B2B Commerce & Catalog Platform",
+      "Custom Gift & Branding Quote Engine",
+      "Regional Storefront Routing (MENA & GCC)",
+      "Arabic / English Localization & Brand System",
+    ],
+    metrics: [
+      { label: "LCP SPEED", value: "0.78s" },
+      { label: "SKU CATALOG", value: "1,200+" },
+      { label: "QUOTE CONVERSION", value: "+64%" },
+    ],
+    imageSrc: "/images/Projects/project-01.webp",
+    imageAlt: "Monochrome brutalist architectural composition representing modular digital commerce",
+    blurDataURL: MONOCHROME_BLUR_DATA_URL,
+    demoUrl: "https://beehivegifts.com/",
+  },
   {
     id: "dinamo-travel-mobility-platform",
     code: "PRJ // 01",
@@ -67,6 +95,34 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     demoUrl: "https://almaabartravel.com/",
   },
   {
+    id: "betr-studio-digital-experience",
+    code: "PRJ // 05",
+    title: "BETR. STUDIO",
+    category: "WEBSITE DEVELOPMENT",
+    location: "GLOBAL // REMOTE",
+    year: "2026",
+    client: "Betr. Studio",
+    summary:
+      "Interactive digital portfolio and creative studio platform crafted to deliver engaging, intuitive, and memorable web experiences.",
+    architecturalBrief:
+      "Engineered a motion-driven Next.js & Vercel showcase pairing fluid micro-interactions and responsive typography with zero-jank 60fps rendering across desktop and mobile devices.",
+    deliverables: [
+      "Interactive Studio Web Platform",
+      "Custom Motion & Micro-Interaction System",
+      "Responsive Design & Component Kit",
+      "Vercel Edge Deployment & Performance Tuning",
+    ],
+    metrics: [
+      { label: "LIGHTHOUSE", value: "99/100" },
+      { label: "FRAME RATE", value: "60 FPS" },
+      { label: "AVG. SESSION", value: "+58%" },
+    ],
+    imageSrc: "/images/Projects/project-02.webp",
+    imageAlt: "Monochrome brutalist 3D architectural render representing interactive digital design",
+    blurDataURL: MONOCHROME_BLUR_DATA_URL,
+    demoUrl: "https://betr-studio.vercel.app/",
+  },
+  {
     id: "media-edge-group-portfolios",
     code: "PRJ // 03",
     title: "MEDIA EDGE GROUP",
@@ -95,66 +151,10 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     demoUrl: "https://mediaedgegroup.com/",
   },
   {
-    id: "beehive-corporate-gifting-platform",
-    code: "PRJ // 04",
-    title: "Beehive",
-    category: "WEBSITE DEVELOPMENT",
-    location: "REGIONAL // GCC",
-    year: "2026",
-    client: "Beehive",
-    summary:
-      "B2B digital storefront, custom catalog engine, and bulk quote workflow for a corporate giveaways and branding agency operating across the MENA and GCC region.",
-    architecturalBrief:
-      "Engineered a high-speed Next.js commerce platform with segmented regional storefronts (MENA & GCC), instant B2B quote requests, multi-category gift filtering, and bilingual Arabic/English support.",
-    deliverables: [
-      "Next.js B2B Commerce & Catalog Platform",
-      "Custom Gift & Branding Quote Engine",
-      "Regional Storefront Routing (MENA & GCC)",
-      "Arabic / English Localization & Brand System",
-    ],
-    metrics: [
-      { label: "LCP SPEED", value: "0.78s" },
-      { label: "SKU CATALOG", value: "1,200+" },
-      { label: "QUOTE CONVERSION", value: "+64%" },
-    ],
-    imageSrc: "/images/Projects/project-01.webp",
-    imageAlt: "Monochrome brutalist architectural composition representing modular digital commerce",
-    blurDataURL: MONOCHROME_BLUR_DATA_URL,
-    demoUrl: "https://beehivegifts.com/",
-  },
-  {
-    id: "betr-studio-digital-experience",
-    code: "PRJ // 05",
-    title: "BETR. STUDIO",
-    category: "UI/UX DESIGN",
-    location: "GLOBAL // REMOTE",
-    year: "2026",
-    client: "Betr. Studio",
-    summary:
-      "Interactive digital portfolio and creative studio platform crafted to deliver engaging, intuitive, and memorable web experiences.",
-    architecturalBrief:
-      "Engineered a motion-driven Next.js & Vercel showcase pairing fluid micro-interactions and responsive typography with zero-jank 60fps rendering across desktop and mobile devices.",
-    deliverables: [
-      "Interactive Studio Web Platform",
-      "Custom Motion & Micro-Interaction System",
-      "Responsive Design & Component Kit",
-      "Vercel Edge Deployment & Performance Tuning",
-    ],
-    metrics: [
-      { label: "LIGHTHOUSE", value: "99/100" },
-      { label: "FRAME RATE", value: "60 FPS" },
-      { label: "AVG. SESSION", value: "+58%" },
-    ],
-    imageSrc: "/images/Projects/project-02.webp",
-    imageAlt: "Monochrome brutalist 3D architectural render representing interactive digital design",
-    blurDataURL: MONOCHROME_BLUR_DATA_URL,
-    demoUrl: "https://betr.studio",
-  },
-  {
     id: "a-cup-of-change-b2b-tea-platform",
     code: "PRJ // 06",
     title: "CUP OF CHANGE",
-    category: "BRANDING & IDENTITY",
+    category: "WEBSITE DEVELOPMENT",
     location: "REGIONAL // B2B",
     year: "2026",
     client: "Cup of Change",
@@ -178,32 +178,32 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
     blurDataURL: MONOCHROME_BLUR_DATA_URL,
     demoUrl: "https://cupofchange.com",
   },
-  {
-    id: "denty-white-dental-platform",
-    code: "PRJ // 07",
-    title: "DENTY WHITE",
-    category: "MOBILE APPS",
-    location: "DIGITAL // MOBILE",
-    year: "2026",
-    client: "Denty White",
-    summary:
-      "Modern dental care and teeth whitening mobile application and web portal showcasing clinical treatments, product solutions, and streamlined patient booking.",
-    architecturalBrief:
-      "Engineered a cross-platform mobile app and responsive web application deployed on Vercel, combining high-trust medical UI, interactive treatment showcases, and fast appointment/inquiry conversion.",
-    deliverables: [
-      "Mobile Booking Application (iOS & Android)",
-      "Next.js Web Application & Responsive UI",
-      "Treatments & Whitening Solutions Showcase",
-      "Direct Patient Consultation Inquiry Flow",
-    ],
-    metrics: [
-      { label: "LCP SPEED", value: "0.75s" },
-      { label: "LIGHTHOUSE", value: "99/100" },
-      { label: "BOOKING RATE", value: "+62%" },
-    ],
-    imageSrc: "/images/Projects/project-04.webp",
-    imageAlt: "Denty White modern dental care and teeth whitening digital platform interface",
-    blurDataURL: MONOCHROME_BLUR_DATA_URL,
-    demoUrl: "https://dentywhite.com",
-  },
+  // {
+  //   id: "denty-white-dental-platform",
+  //   code: "PRJ // 07",
+  //   title: "DENTY WHITE",
+  //   category: "MOBILE APPS",
+  //   location: "DIGITAL // MOBILE",
+  //   year: "2026",
+  //   client: "Denty White",
+  //   summary:
+  //     "Modern dental care and teeth whitening mobile application and web portal showcasing clinical treatments, product solutions, and streamlined patient booking.",
+  //   architecturalBrief:
+  //     "Engineered a cross-platform mobile app and responsive web application deployed on Vercel, combining high-trust medical UI, interactive treatment showcases, and fast appointment/inquiry conversion.",
+  //   deliverables: [
+  //     "Mobile Booking Application (iOS & Android)",
+  //     "Next.js Web Application & Responsive UI",
+  //     "Treatments & Whitening Solutions Showcase",
+  //     "Direct Patient Consultation Inquiry Flow",
+  //   ],
+  //   metrics: [
+  //     { label: "LCP SPEED", value: "0.75s" },
+  //     { label: "LIGHTHOUSE", value: "99/100" },
+  //     { label: "BOOKING RATE", value: "+62%" },
+  //   ],
+  //   imageSrc: "/images/Projects/project-04.png",
+  //   imageAlt: "Denty White modern dental care and teeth whitening digital platform interface",
+  //   blurDataURL: MONOCHROME_BLUR_DATA_URL,
+  //   demoUrl: "https://dentywhite.com",
+  // },
 ];

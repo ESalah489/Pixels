@@ -170,7 +170,7 @@ export function StatsPhilosophySection(): JSX.Element {
                 <Button
                   type="button"
                   variant="charcoal"
-                  size="md"
+                  size="sm"
                   chamfer
                   technicalCorners
                   onClick={() => openContact()}

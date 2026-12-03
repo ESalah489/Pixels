@@ -30,7 +30,7 @@ export function ProjectsSection(): JSX.Element {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-b border-[#1C1C1C] bg-[#F4F4F2] py-14 sm:py-20 lg:py-28 2xl:py-32"
+      className="relative bg-[#F4F4F2] py-14 2xl:py-24"
     >
       <BlueprintGrid tone="light" />
       <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16">

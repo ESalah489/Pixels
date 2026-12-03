@@ -137,7 +137,7 @@ export function QuickCommsDock(): JSX.Element | null {
       <Button
         type="button"
         variant={"charcoal"}
-        size="md"
+        size="sm"
         chamfer
         technicalCorners
         onClick={() => setIsExpanded((prev) => !prev)}

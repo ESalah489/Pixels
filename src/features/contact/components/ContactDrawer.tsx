@@ -208,7 +208,7 @@ function ContactDrawerContent(): JSX.Element {
             <Button
               type="submit"
               variant="terracotta"
-              size="lg"
+              size="sm"
               chamfer
               disabled={isPending}
               className="w-full"
