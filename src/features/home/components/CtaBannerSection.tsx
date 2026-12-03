@@ -18,18 +18,19 @@ export function CtaBannerSection(): JSX.Element {
       aria-labelledby="cta-heading"
       className="relative overflow-hidden bg-[#161616] text-[#FFFFFF]"
     >
-      <div className="absolute inset-0">
+       <div className="absolute inset-0">
         <Image
-          src="/images/cta-architecture.webp"
+          src="/images/cta-architectures.jpg"
           alt="Brutalist architectural perspective"
           fill
           sizes="100vw"
           placeholder="blur"
           blurDataURL={MONOCHROME_BLUR_DATA_URL}
-          className="object-cover object-center opacity-75 grayscale contrast-125"
+          className="object-cover object-[center_30%] opacity-75 grayscale contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1C1C]/45 via-[#1C1C1C]/35 to-[#141414]/80" />
       </div>
+
 
       {/* Architectural Crosslines */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
