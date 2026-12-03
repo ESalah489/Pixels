@@ -243,7 +243,7 @@ export function SplitFooter(): JSX.Element {
               </a>
 
               {/* Facebook */}
-              <a
+              {/* <a
                 href="https://www.facebook.com/YOUR_USERNAME"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -251,7 +251,7 @@ export function SplitFooter(): JSX.Element {
                 className="focus-white inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.65)] bg-transparent font-mono text-[11px] font-bold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]/15"
               >
                 FB
-              </a>
+              </a> */}
             </div>
 
           </div>
